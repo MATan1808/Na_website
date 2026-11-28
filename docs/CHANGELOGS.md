@@ -10,6 +10,16 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.2 (2026-11-28)
+
+### Cấu Hình Tài Khoản VietQR Vietcombank Chính Thức Cho Manh Dao Dao
+- `[NEW]` **Thanh toán VietQR (`wbh_payment_vietqr`, `wbh_core`)**:
+  - Gắn thông tin tài khoản nhận tiền chính thức của shop: Ngân hàng **Vietcombank (VCB, BIN `970436`)**, số tài khoản **`1044819384`**, tên chủ tài khoản chuẩn hóa không dấu **`DAO DRUH SI MANH`**.
+  - Cổng thanh toán tự động sinh mã VietQR EMVCo / Napas 24/7 theo từng đơn hàng với số tiền chính xác và cú pháp đối soát `WBH...`.
+  - Cập nhật dữ liệu mặc định trong `addons/wbh_payment_vietqr/data/payment_provider_data.xml` và script đồng bộ DB `addons/wbh_core/scripts/apply_cr_manhdaodao.py`.
+
+---
+
 ## v0.4.1 (2026-11-28)
 
 ### Triển Khai Trọn Bộ Yêu Cầu Khách Hàng Manh Dao Dao (`CR-01` ➜ `CR-10` cho Web 1)

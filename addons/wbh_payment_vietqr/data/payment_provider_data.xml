@@ -12,6 +12,9 @@
         <field name="inline_form_view_id" ref="wbh_payment_vietqr.vietqr_inline_form"/>
         <field name="wbh_vietqr_gateway">sepay</field>
         <field name="wbh_vietqr_prefix">WBH</field>
+        <field name="wbh_vietqr_bank_bin">970436</field>
+        <field name="wbh_vietqr_account_no">1044819384</field>
+        <field name="wbh_vietqr_account_name">DAO DRUH SI MANH</field>
         <field name="payment_method_ids"
                eval="[Command.set([ref('wbh_payment_vietqr.payment_method_vietqr')])]"/>
         <field name="pending_msg" type="html">

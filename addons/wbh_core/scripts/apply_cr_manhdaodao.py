@@ -261,11 +261,15 @@ def _sync_payment_providers(env):
         vals = {
             'state': 'enabled',
             'is_published': True,
+            'wbh_vietqr_bank_bin': '970436',
+            'wbh_vietqr_account_no': '1044819384',
+            'wbh_vietqr_account_name': 'DAO DRUH SI MANH',
+            'wbh_custom_qr_image': False,
         }
         if vietqr_method:
             vals['payment_method_ids'] = [Command.link(vietqr_method.id)]
         vietqr_provider.write(vals)
-        print(f"[PAYMENT] Enabled VietQR provider ID={vietqr_provider.id}")
+        print(f"[PAYMENT] Enabled VietQR provider ID={vietqr_provider.id} (VCB - 1044819384 - DAO DRUH SI MANH)")
 
 
 def _sync_website_branding_and_assets(env, gift_website):
