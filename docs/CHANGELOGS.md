@@ -10,6 +10,17 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.3 (2026-11-28)
+
+### Tích Hợp Ngân Hàng Giả Lập (Local Mock Bank Sandbox) Cho Kiểm Thử Thanh Toán
+- `[NEW]` **Mô phỏng ngân hàng chuyển tiền trên Local (`wbh_payment_vietqr` `v19.0.1.2.0`, `scripts/*`)**:
+  - Bổ sung nút bấm 1-click **`⚡ Mô phỏng chuyển tiền thành công (Test Local)`** ngay trên giao diện `/payment/status`.
+  - Bổ sung endpoint backend `POST /payment/vietqr/mock_bank_transfer` kiểm tra quyền phiên truy cập, tự động xác nhận giao dịch `_set_done()` kèm mã giao dịch giả lập `MOCK_VCB_...`, gọi `_post_process()` để chuyển `sale.order` sang trạng thái `sale` (chính thức thành Đơn hàng bán) và tạo phiếu xuất kho `stock.picking` giữ chỗ tồn kho.
+  - Tự động điều hướng trình duyệt sang `/shop/confirmation` qua tương tác tương tác realtime của `vietqr_checkout.js`.
+  - Cung cấp 2 script CLI 1-click tiện dụng: `scripts/mock_bank_payment.py` (Python) và `scripts/mock_bank_payment.ps1` (PowerShell) để test trực tiếp từ dòng lệnh máy tính Windows/Linux mà không cần chuyển khoản tiền thật.
+
+---
+
 ## v0.4.2 (2026-11-28)
 
 ### Cấu Hình Tài Khoản VietQR Vietcombank Chính Thức Cho Manh Dao Dao

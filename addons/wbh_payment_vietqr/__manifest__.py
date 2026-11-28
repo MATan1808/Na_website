@@ -1,13 +1,17 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Payment VietQR & COD Rules',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Accounting/Payment Providers',
     'sequence': 355,
     'summary': 'Chuyển khoản trước VietQR / QR riêng chủ shop, Upload ảnh bill CK bảo mật và tắt COD trên Web 1 thuần Odoo 19.0 Community.',
     'description': """
 WBH Payment VietQR & COD Rules — Changelog
 ==========================================
+
+v19.0.1.2.0 (2026-11-28)
+------------------------
+- [NEW] Tích hợp Ngân hàng giả lập Vietcombank (Sandbox Test Local): nút bấm 1-click `⚡ Mô phỏng chuyển tiền thành công (Test Local)` ngay trên `/payment/status` và script CLI `scripts/mock_bank_payment.py` / `scripts/mock_bank_payment.ps1`. Tự động đối soát giao dịch, cập nhật đơn hàng thành `sale`, sinh phiếu xuất kho `stock.picking` và tự động điều hướng trình duyệt sang `/shop/confirmation`.
 
 v19.0.1.1.0 (2026-11-28)
 ------------------------

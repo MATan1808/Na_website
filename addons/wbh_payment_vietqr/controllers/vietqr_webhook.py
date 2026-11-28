@@ -262,6 +262,74 @@ class VietQRController(Controller):
             'landing_route': tx.landing_route or '/shop/confirmation',
         }, status=200)
 
+    @route('/payment/vietqr/mock_bank_transfer', type='http', auth='public', methods=['POST'], csrf=False, website=True, sitemap=False)
+    def vietqr_mock_bank_transfer(self, **post):
+        """Giả lập biến động số dư ngân hàng (Sandbox / Test Mode) cho môi trường dev/local."""
+        raw_body = request.httprequest.get_data(as_text=True) or ''
+        payload = {}
+        if raw_body:
+            try:
+                payload = json.loads(raw_body)
+            except Exception:
+                pass
+        reference = (payload.get('reference') or post.get('reference') or '').strip()
+        if not reference:
+            return self._json_response({'success': False, 'error': 'Thiếu mã tham chiếu đơn hàng'}, status=400)
+
+        tx = request.env['payment.transaction'].sudo().search([
+            '|',
+            ('reference', '=', reference),
+            ('wbh_vietqr_reference', '=', reference),
+        ], limit=1)
+        if not tx:
+            return self._json_response({'success': False, 'error': 'Không tìm thấy giao dịch tương ứng'}, status=404)
+
+        if not self._can_access_transaction(tx):
+            return self._json_response({'success': False, 'error': 'Không có quyền truy cập giao dịch này'}, status=403)
+
+        if tx.state == 'done':
+            return self._json_response({
+                'success': True,
+                'already_done': True,
+                'reference': tx.reference,
+                'landing_route': tx.landing_route or '/shop/confirmation',
+            }, status=200)
+
+        mock_tx_id = f"MOCK_VCB_{fields.Datetime.now().strftime('%Y%m%d%H%M%S')}"
+        tx.sudo().write({
+            'wbh_gateway_tx_id': mock_tx_id,
+            'provider_reference': mock_tx_id,
+        })
+        tx.sudo()._set_done(
+            state_message=_(
+                "Đã xác nhận thanh toán qua Ngân Hàng Giả Lập (Sandbox Test). "
+                "Số tiền: %(amount)s đ | Mã GD: %(tx_id)s"
+            ) % {
+                'amount': f"{int(round(tx.amount)):,}",
+                'tx_id': mock_tx_id,
+            }
+        )
+        tx.sudo()._post_process()
+
+        audit_body = Markup(
+            "<p><strong>[Ngân Hàng Giả Lập - Sandbox]</strong> "
+            "Đã mô phỏng chuyển khoản thành công đơn hàng <code>%s</code> "
+            "— Số tiền: <strong>%s đ</strong> — Mã GD: <code>%s</code>.</p>"
+        ) % (
+            escape(tx.reference),
+            escape(f"{int(round(tx.amount)):,}"),
+            escape(mock_tx_id),
+        )
+        for order in tx.sale_order_ids:
+            order.sudo().message_post(body=audit_body)
+
+        return self._json_response({
+            'success': True,
+            'reference': tx.reference,
+            'state': tx.state,
+            'landing_route': tx.landing_route or '/shop/confirmation',
+        }, status=200)
+
     @staticmethod
     def _can_access_transaction(tx, access_token=None):
         """Kiểm tra phiên trình duyệt, access_token hoặc chủ sở hữu giao dịch."""

@@ -281,6 +281,14 @@
                                 <i data-lucide="refresh-cw" class="wbh-lucide-icon"/>
                                 <span>Kiểm tra thanh toán ngay</span>
                             </button>
+                            <button t-if="tx.state == 'pending'"
+                                    type="button"
+                                    class="btn btn-outline-success wbh-vietqr-action-btn"
+                                    data-wbh-mock-payment="1"
+                                    title="Mô phỏng ngân hàng chuyển tiền thành công để test luồng đặt hàng trên máy">
+                                <i data-lucide="zap" class="wbh-lucide-icon"/>
+                                <span>⚡ Mô phỏng chuyển tiền thành công (Test Local)</span>
+                            </button>
                             <a t-if="tx.landing_route"
                                t-att-href="tx.landing_route"
                                class="btn btn-outline-secondary wbh-vietqr-action-btn">

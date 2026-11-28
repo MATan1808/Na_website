@@ -64,6 +64,7 @@ export class VietQRPaymentCard extends Interaction {
     dynamicContent = {
         '[data-wbh-copy]': { 't-on-click': this.onClickCopy },
         '[data-wbh-check-status]': { 't-on-click': this.onClickCheckStatus },
+        '[data-wbh-mock-payment]': { 't-on-click': this.onClickMockPayment },
     };
 
     setup() {
@@ -103,6 +104,37 @@ export class VietQRPaymentCard extends Interaction {
     async onClickCheckStatus(ev) {
         ev.preventDefault();
         await this._checkStatus(true);
+    }
+
+    async onClickMockPayment(ev) {
+        ev.preventDefault();
+        const btn = ev.currentTarget;
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span><span>Đang mô phỏng giao dịch...</span>';
+        try {
+            const resp = await this.waitFor(fetch('/payment/vietqr/mock_bank_transfer', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ reference: this.reference }),
+            }));
+            const data = await resp.json();
+            if (data.success) {
+                await this._checkStatus(true);
+            } else {
+                alert(data.error || 'Mô phỏng không thành công, vui lòng thử lại.');
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        } catch (err) {
+            alert('Lỗi kết nối khi mô phỏng: ' + (err.message || err));
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
     }
 
     async _checkStatus(manual = false) {
