@@ -1,7 +1,7 @@
 # LỘ TRÌNH PHÁT TRIỂN & THEO DÕI TIẾN ĐỘ — 4 GIAI ĐOẠN (`web_ban_hang`)
 
 > **Thương hiệu triển khai**: **Manh Dao Dao — Anime Goods & Quà Tặng** *(hệ sinh thái Multi-Website Odoo 19.0 Community LGPL-3)*  
-> **Phiên bản tài liệu**: `v0.4.0` · **Cập nhật lần cuối**: `2026-11-28`  
+> **Phiên bản tài liệu**: `v0.4.3` · **Cập nhật lần cuối**: `2026-11-28`  
 > **Môi trường đang chạy live**: Local Server `http://100.64.56.52:1901` (LAN: `http://192.168.1.37:1901`)  
 > **Repository GitHub**: `https://github.com/MATan1808/Na_website.git` (nhánh `main`)  
 > **Bộ công cụ UI/UX chuẩn (`360-frontend-polish`)**: `GSAP 3.15.1 (ScrollTrigger)` · `Lucide 1.82.0` · `Impeccable 4.11.1` · `Front-End Checklist` · `UI UX Pro Max`
@@ -150,6 +150,10 @@
 - [x] Thiết kế & xây dựng module `wbh_delivery_vn` (`v19.0.1.0.0`, `LGPL-3`): Địa giới VN 3 cấp (`wbh.vn.province`/`district`/`ward` + cascade checkout), Đồng giá/Freeship/Gom đơn 0đ (`wbh_is_hold_order`) và API GHN Sandbox/Prod kèm fallback.
 - [x] Sẵn sàng hook mở rộng GHTK / Viettel Post & tra cứu mã vận đơn + trạng thái Gom đơn 0đ ngay trên trang tài khoản khách hàng (Portal `/my/orders/<id>`).
 - [x] Kiểm thử unit tests (`test_vietqr.py`, `test_delivery_vn.py`) & luồng checkout đạt chuẩn **Lucide**, vùng chạm `>= 44px` và `Impeccable` `0` lỗi trên code mới.
+- [x] **Triển khai trọn bộ CR-01..CR-10 Manh Dao Dao (`v0.4.1`)**: Form checkout 3 ô tối giản, Phí gói 5.000đ thay thuế, ĐVVC Viettel Post duy nhất (12k–20k), tắt hoàn toàn COD, hỗ trợ Upload bill CK.
+- [x] **Cấu hình VietQR Vietcombank chính thức (`v0.4.2`)**: Gắn tài khoản VCB `1044819384` (BIN `970436`), chủ TK `DAO DRUH SI MANH`, tự động sinh mã VietQR Napas 247 chính xác số tiền và cú pháp `WBH...`.
+- [x] **Tích hợp Ngân hàng giả lập Test Sandbox 1-Click (`v0.4.3`)**: Nút test `⚡ Mô phỏng chuyển tiền thành công (Test Local)` trên `/payment/status`, endpoint backend `POST /payment/vietqr/mock_bank_transfer`, và bộ script test 1-click `scripts/mock_bank_payment.ps1` / `scripts/mock_bank_payment.py`.
+- [x] **Tự động hóa triển khai Linux 1 lệnh**: File `scripts/deploy_linux_server.sh` tự động pull, migrate DB, đồng bộ logo/favicon và dọn asset cache.
 
 ---
 

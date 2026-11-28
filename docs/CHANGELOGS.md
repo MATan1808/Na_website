@@ -10,6 +10,23 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.4 (2026-11-29)
+
+### Tối Ưu Hóa Cơ Sở Dữ Liệu PostgreSQL 15 Theo Chuẩn AIaC `360-pg-tuning`
+- `[IMPROVE]` **Cấu hình tham số PostgreSQL 15 (`docker-compose.yml`)**:
+  - `shared_buffers = 1024MB` (tăng gấp 8 lần từ 128MB mặc định, cache dữ liệu Odoo trong RAM).
+  - `effective_cache_size = 4096MB` (hướng dẫn Query Planner ước lượng kích thước cache hệ điều hành).
+  - `work_mem = 32MB` (tăng gấp 8 lần từ 4MB, xử lý sắp xếp `ORDER BY` và `DISTINCT` hoàn toàn trong RAM).
+  - `maintenance_work_mem = 256MB` (tăng tốc độ `VACUUM`, `CREATE INDEX` và migrate module Odoo).
+  - `random_page_cost = 1.1` (chuẩn hóa chi phí I/O cho ổ cứng SSD/NVMe, loại bỏ tình trạng Query Planner chuyển nhầm sang Sequential Scan).
+  - `effective_io_concurrency = 200` (cho phép đọc I/O đĩa song song nhiều khối trên SSD).
+  - `wal_buffers = 16MB`, `checkpoint_completion_target = 0.9`, `max_wal_size = 2GB`, `min_wal_size = 512MB` (giảm thiểu I/O spike ghi đĩa).
+  - `log_min_duration_statement = 1000` (tự động ghi log chẩn đoán các câu truy vấn chạy trên 1.000ms).
+- `[NEW]` **Bổ sung extension xử lý tiếng Việt (`unaccent`, `pg_trgm`)**:
+  - Kích hoạt extension `unaccent` trên database `web_ban_hang_dev` phục vụ tìm kiếm tiếng Việt không dấu/có dấu trên thanh tìm kiếm sản phẩm.
+
+---
+
 ## v0.4.3 (2026-11-28)
 
 ### Tích Hợp Ngân Hàng Giả Lập (Local Mock Bank Sandbox) Cho Kiểm Thử Thanh Toán
