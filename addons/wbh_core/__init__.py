@@ -96,6 +96,22 @@ def post_init_hook(env):
         if m_contact2:
             m_contact2.write({'name': 'Liên Hệ', 'sequence': 50})
 
+    # 5. Việt hóa menu Backend cho Khuyến Mãi & Mã Giảm Giá
+    menu_loyalty = env.ref('website_sale_loyalty.menu_loyalty', raise_if_not_found=False)
+    if menu_loyalty:
+        menu_loyalty.write({'name': 'Khuyến Mãi & Giảm Giá'})
+    menu_discount = env.ref('website_sale_loyalty.menu_discount_loyalty_type_config', raise_if_not_found=False)
+    if menu_discount:
+        menu_discount.write({'name': 'Chương Trình Khuyến Mãi & Mã Giảm Giá'})
+    menu_sale_loyalty = env.ref('sale_loyalty.menu_discount_loyalty_type_config', raise_if_not_found=False)
+    if menu_sale_loyalty:
+        menu_sale_loyalty.write({'name': 'Chương Trình Khuyến Mãi & Mã Giảm Giá'})
+
+    # 6. Kích hoạt tính năng Đánh giá & Nhận xét sản phẩm 5 sao
+    comment_view = env.ref('website_sale.product_comment', raise_if_not_found=False)
+    if comment_view:
+        comment_view.write({'active': True})
+
 
 def uninstall_hook(env):
     """Khôi phục record rule mặc định của website_sale khi gỡ cài đặt wbh_core."""

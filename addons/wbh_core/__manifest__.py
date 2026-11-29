@@ -1,12 +1,22 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'category': 'Website/Website',
     'summary': 'Hạ tầng lõi Multi-Website thuần Odoo 19.0 Community cho 2 cửa hàng Quà tặng & Thời trang.',
     'description': """
 WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang — Changelog
 ================================================================
+
+v19.0.1.6.0 (2026-11-29)
+------------------------
+- [NEW] Triển khai hệ thống Mã Giảm Giá (Discount & Loyalty) chuẩn Odoo 19 Community: Nạp 4 chương trình thực tế (MANHDAO10 giảm 10% max 50k cho Web 1, FASHION10 giảm 10% max 100k cho Web 2, FREESHIP miễn phí vận chuyển từ 250k, GIAM30K giảm 30k từ 150k).
+- [IMPROVE] Việt hóa toàn diện thanh menu Backend Odoo Core thành 'Chương Trình Khuyến Mãi & Mã Giảm Giá' và bổ sung shortcut điều hướng trong menu root '2 Cửa Hàng (WBH)'.
+- [NEW] Kích hoạt và đồng bộ hệ thống Đánh giá 5 sao sản phẩm ('website_sale.product_comment') qua preset và init hook trên cả 2 website.
+- [NEW] Xây dựng trang Tra cứu đơn hàng nhanh cho khách vãng lai ('/tra-cuu-don-hang'): Tìm kiếm linh hoạt theo Mã đơn + 9 số cuối SĐT nhận hàng, bảo vệ quyền riêng tư bằng cách ẩn 3 chữ số giữa ('098***4321'), hiển thị timeline 4 bước và nút CSKH 1 chạm.
+- [NEW] Xây dựng bộ 4 trang Chính sách thương mại điện tử chuẩn pháp lý Việt Nam: Đổi trả & hoàn tiền ('/chinh-sach-doi-tra'), Vận chuyển & gom đơn 0đ ('/chinh-sach-van-chuyen'), Bảo mật thông tin NĐ 13/2023 ('/chinh-sach-bao-mat'), Điều khoản dịch vụ ('/dieu-khoan-dich-vu').
+- [IMPROVE] Gắn liên kết Tra cứu đơn hàng và 4 trang Chính sách vào Footer của cả 2 Storefront (Theme Gift Store & Theme Fashion Store).
+- [TEST] Xây dựng suite kiểm thử tự động 10 test cases ('test_ecommerce_features_suite.py'), đạt 100% PASS.
 
 v19.0.1.5.0 (2026-11-29)
 ------------------------
@@ -68,6 +78,7 @@ v19.0.1.0.0 (2026-11-26)
         'base',
         'website',
         'website_sale',
+        'website_sale_loyalty',
         'website_sale_wishlist',
         'website_sale_comparison',
         'website_sale_stock',
@@ -84,6 +95,7 @@ v19.0.1.0.0 (2026-11-26)
         'security/ir.model.access.csv',
         'data/website_data.xml',
         'data/blog_data.xml',
+        'data/loyalty_data.xml',
         'data/wbh_packaging_data.xml',
         'data/product_public_category_data.xml',
         'data/product_attribute_data.xml',
@@ -94,6 +106,8 @@ v19.0.1.0.0 (2026-11-26)
         'views/product_template_views.xml',
         'views/wbh_menus.xml',
         'views/website_sale_vi_templates.xml',
+        'views/order_tracking_templates.xml',
+        'views/policy_pages_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [

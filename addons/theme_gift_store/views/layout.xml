@@ -69,39 +69,52 @@
                 data-name="Chân Trang Manh Dao Dao"
             >
                 <div class="container">
-                    <div class="row g-4 align-items-center">
-                        <div class="col-lg-5">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-lg-4">
                             <h2 class="h5 wbh-gift-footer-band__title mb-2">
                                 <t t-out="website.name or 'Manh Dao Dao - Boku no Hero Academia Anime Goods Shop'"/>
                             </h2>
-                            <p class="wbh-gift-footer-band__desc mb-0">
+                            <p class="wbh-gift-footer-band__desc mb-3">
                                 <t t-if="website.wbh_brand_tagline" t-out="website.wbh_brand_tagline"/>
                                 <t t-else="">Tiền trao tay, quýt về ngay</t>
                             </p>
-                        </div>
-                        <div class="col-lg-4">
-                            <h3 class="h6 wbh-gift-footer-band__heading mb-2">Khám phá nhanh</h3>
-                            <ul class="list-inline mb-0 wbh-gift-footer-band__links">
-                                <li class="list-inline-item"><a href="/shop">Tất cả goods</a></li>
-                                <li class="list-inline-item"><a href="/shop?search=Doll">Doll</a></li>
-                                <li class="list-inline-item"><a href="/shop?search=Card">Card &amp; Postcard</a></li>
-                                <li class="list-inline-item"><a href="/shop?search=Standee">Standee &amp; Key</a></li>
-                                <li class="list-inline-item"><a href="/shop?search=Badge">Badge &amp; Clear File</a></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-3 text-lg-end">
-                            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                            <div class="d-flex flex-wrap gap-2">
                                 <a
                                     t-if="website.wbh_support_facebook_url"
                                     t-att-href="website.wbh_support_facebook_url"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="btn btn-sm wbh-gift-btn-primary"
+                                    class="btn btn-sm wbh-gift-btn-primary d-inline-flex align-items-center gap-1"
                                 >
                                     <i data-lucide="send" class="wbh-lucide-icon" aria-hidden="true"/>
-                                    <span>Nhắn Facebook</span>
+                                    <span>Nhắn Facebook CSKH</span>
                                 </a>
                             </div>
+                        </div>
+                        <div class="col-6 col-lg-4">
+                            <h3 class="h6 wbh-gift-footer-band__heading mb-2">Khám phá nhanh</h3>
+                            <ul class="list-unstyled mb-0 wbh-gift-footer-band__links d-flex flex-column gap-1 small">
+                                <li><a href="/shop" class="text-decoration-none">Tất cả anime goods</a></li>
+                                <li><a href="/shop?search=Doll" class="text-decoration-none">Búp bê Cotton Doll 20cm</a></li>
+                                <li><a href="/shop?search=Card" class="text-decoration-none">Card bo góc &amp; Postcard</a></li>
+                                <li><a href="/shop?search=Standee" class="text-decoration-none">Standee &amp; Móc khóa</a></li>
+                                <li><a href="/blog" class="text-decoration-none">Cẩm nang &amp; Góc chia sẻ Otaku</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-4">
+                            <h3 class="h6 wbh-gift-footer-band__heading mb-2">Tra cứu &amp; Chính sách</h3>
+                            <ul class="list-unstyled mb-0 wbh-gift-footer-band__links d-flex flex-column gap-1 small">
+                                <li>
+                                    <a href="/tra-cuu-don-hang" class="text-decoration-none fw-semibold text-primary d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="search" class="wbh-lucide-icon" style="width: 14px; height: 14px;" aria-hidden="true"/>
+                                        <span>Tra cứu đơn hàng</span>
+                                    </a>
+                                </li>
+                                <li><a href="/chinh-sach-doi-tra" class="text-decoration-none">Đổi trả &amp; Video unbox</a></li>
+                                <li><a href="/chinh-sach-van-chuyen" class="text-decoration-none">Vận chuyển &amp; Gom đơn 0đ</a></li>
+                                <li><a href="/chinh-sach-bao-mat" class="text-decoration-none">Bảo mật dữ liệu cá nhân</a></li>
+                                <li><a href="/dieu-khoan-dich-vu" class="text-decoration-none">Điều khoản dịch vụ</a></li>
+                            </ul>
                         </div>
                     </div>
                 </div>

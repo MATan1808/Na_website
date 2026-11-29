@@ -11,12 +11,12 @@
                 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
                     <div>
                         <p class="wbh-gift-kicker mb-1">
-                            <i data-lucide="sparkles" class="wbh-lucide-icon me-1 text-primary" aria-hidden="true"/>
+                            <i data-lucide="box" class="wbh-lucide-icon me-1 text-primary" aria-hidden="true"/>
                             Bộ sưu tập 3D không gian
                         </p>
-                        <h2 class="h4 fw-bold mb-1">✦ Xoay 3D &amp; Ngắm Bé Cưng Boku no Hero</h2>
+                        <h2 class="h4 fw-bold mb-1">Xoay 3D &amp; Ngắm Bé Cưng Boku no Hero</h2>
                         <p class="small wbh-gift-subtext mb-0">
-                            Vuốt nhẹ để xoay góc 360° — Doll bông xinh xắn, card bo góc lấp lánh và standee mica sẵn sàng về tay bạn 🍊
+                            Vuốt nhẹ để xoay góc 360° — Doll bông, card bo góc và standee mica sẵn sàng giao ngay.
                         </p>
                     </div>
                     <div class="d-none d-md-flex align-items-center gap-2">

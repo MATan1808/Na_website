@@ -22,7 +22,7 @@
             <div t-if="not no_header and website and website.wbh_store_type == 'fashion'"
                  class="wbh-fashion-topbar o_not_editable">
                 <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
-                    <span class="wbh-fashion-topbar-tagline text-uppercase">
+                    <span class="wbh-fashion-topbar-tagline">
                         <t t-out="website.wbh_brand_tagline or 'Tối giản hiện đại — Chuẩn form từng khoảnh khắc'"/>
                     </span>
                     <div class="d-flex align-items-center gap-3 wbh-fashion-topbar-contacts">
@@ -83,15 +83,18 @@
                             <ul class="list-unstyled wbh-fashion-footer-links mb-0">
                                 <li><a href="/shop">Tất cả sản phẩm</a></li>
                                 <li><a href="/lookbook">Lookbook mới nhất</a></li>
+                                <li><a href="/blog">Cẩm nang &amp; Xu hướng</a></li>
                                 <li><a href="/shop?order=create_date+desc">Hàng mới về</a></li>
                             </ul>
                         </div>
                         <div class="col-6 col-lg-4">
-                            <h6 class="wbh-fashion-footer-heading text-uppercase mb-3">Hỗ trợ khách hàng</h6>
+                            <h6 class="wbh-fashion-footer-heading text-uppercase mb-3">Hỗ trợ &amp; Chính sách</h6>
                             <ul class="list-unstyled wbh-fashion-footer-links mb-0">
-                                <li><a href="/my/home">Tài khoản &amp; Đơn hàng</a></li>
-                                <li><a href="/shop/cart">Giỏ hàng của bạn</a></li>
-                                <li><a href="/contactus">Liên hệ &amp; Đổi size</a></li>
+                                <li><a href="/tra-cuu-don-hang" class="fw-semibold text-white">Tra cứu đơn hàng</a></li>
+                                <li><a href="/chinh-sach-doi-tra">Đổi trả &amp; Đổi size miễn phí</a></li>
+                                <li><a href="/chinh-sach-van-chuyen">Chính sách vận chuyển</a></li>
+                                <li><a href="/chinh-sach-bao-mat">Bảo mật dữ liệu cá nhân</a></li>
+                                <li><a href="/dieu-khoan-dich-vu">Điều khoản dịch vụ</a></li>
                             </ul>
                         </div>
                     </div>

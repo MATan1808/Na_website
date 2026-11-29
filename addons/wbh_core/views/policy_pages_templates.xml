@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================================================= -->
+    <!-- 1. CHÍNH SÁCH ĐỔI TRẢ & HOÀN TIỀN (/chinh-sach-doi-tra)                    -->
+    <!-- ========================================================================= -->
+    <template id="policy_return_page" name="Chính Sách Đổi Trả &amp; Hoàn Tiền">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Header Banner -->
+                <section class="py-4 bg-light border-bottom">
+                    <div class="container">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-2 small">
+                                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang Chủ</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Chính Sách Đổi Trả &amp; Hoàn Tiền</li>
+                            </ol>
+                        </nav>
+                        <h1 class="h3 fw-bold mb-1">
+                            <i data-lucide="refresh-cw" class="wbh-lucide-icon text-primary me-2 align-middle" aria-hidden="true"/>
+                            <span>Chính Sách Đổi Trả &amp; Hoàn Tiền</span>
+                        </h1>
+                        <p class="text-muted mb-0 small">
+                            Quy định bảo vệ quyền lợi người mua hàng, cam kết minh bạch và xử lý đổi trả trong vòng 7 ngày làm việc.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Nội dung chính sách -->
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-9">
+                                <!-- Điểm cốt lõi -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <div class="card border-0 shadow-sm rounded-3 p-3 text-center h-100 bg-white">
+                                            <div class="text-primary mb-2">
+                                                <i data-lucide="calendar" class="wbh-lucide-icon" style="width: 32px; height: 32px;" aria-hidden="true"/>
+                                            </div>
+                                            <h6 class="fw-bold mb-1">Thời Hạn 7 Ngày</h6>
+                                            <p class="small text-muted mb-0">Hỗ trợ đổi trả trong vòng 7 ngày kể từ khi nhận kiện hàng.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card border-0 shadow-sm rounded-3 p-3 text-center h-100 bg-white">
+                                            <div class="text-success mb-2">
+                                                <i data-lucide="video" class="wbh-lucide-icon" style="width: 32px; height: 32px;" aria-hidden="true"/>
+                                            </div>
+                                            <h6 class="fw-bold mb-1">Video Unbox Liền Mạch</h6>
+                                            <p class="small text-muted mb-0">Video quay rõ mã vận đơn và tình trạng mở gói hàng ban đầu.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card border-0 shadow-sm rounded-3 p-3 text-center h-100 bg-white">
+                                            <div class="text-info mb-2">
+                                                <i data-lucide="credit-card" class="wbh-lucide-icon" style="width: 32px; height: 32px;" aria-hidden="true"/>
+                                            </div>
+                                            <h6 class="fw-bold mb-1">Hoàn Tiền 24h – 48h</h6>
+                                            <p class="small text-muted mb-0">Chuyển khoản hoàn tiền nhanh chóng qua VietQR sau khi nhận lại hàng.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chi tiết điều kiện -->
+                                <div class="card border-0 shadow-sm rounded-3 p-4 p-md-5 bg-white mb-4">
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="check-circle" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>1. Điều Kiện Áp Dụng Đổi Trả</span>
+                                    </h4>
+                                    <p class="text-muted mb-3">Shop tiếp nhận và xử lý đổi trả cho các trường hợp sau:</p>
+                                    <ul class="text-secondary mb-4 ps-3">
+                                        <li class="mb-2">Sản phẩm bị giao sai mẫu mã, sai phân loại (sai character/bias, nhầm outfit hoặc size).</li>
+                                        <li class="mb-2">Sản phẩm bị hư hỏng, rách nát, móp méo nặng do quá trình vận chuyển bưu cục.</li>
+                                        <li class="mb-2">Thiếu số lượng món đồ hoặc thiếu phụ kiện đi kèm so với đơn đặt hàng.</li>
+                                        <li class="mb-2"><strong>Đối với Web 2 Thời Trang:</strong> Hỗ trợ đổi size 01 lần miễn phí nếu khách mặc không vừa form (quần áo giữ nguyên tag mác, chưa qua giặt ủi).</li>
+                                    </ul>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="alert-triangle" class="wbh-lucide-icon text-warning" aria-hidden="true"/>
+                                        <span>2. Quy Định Video Mở Hàng (Unbox Video)</span>
+                                    </h4>
+                                    <div class="alert alert-warning border-0 rounded-3 mb-4">
+                                        <div class="fw-semibold mb-1">Lưu ý bắt buộc đối với Anime Goods &amp; Hàng Sưu Tầm:</div>
+                                        <p class="small mb-0">
+                                            Vì đặc thù goods anime (doll bông, card bo góc, can badge, standee acrylic) có giá trị sưu tầm cao và dễ trầy xước,
+                                            quý khách vui lòng <strong>quay video clip mở kiện hàng</strong> từ lúc tem niêm phong bưu cục Viettel Post / GHN còn nguyên vẹn,
+                                            không cắt ghép hay dừng video giữa chừng. Video là bằng chứng duy nhất để shop khiếu nại bưu cục hoặc hoàn tiền 100%.
+                                        </p>
+                                    </div>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="arrow-right-left" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>3. Quy Trình 3 Bước Đổi Trả &amp; Hoàn Tiền</span>
+                                    </h4>
+                                    <ol class="text-secondary mb-4 ps-3">
+                                        <li class="mb-2"><strong>Bước 1:</strong> Nhắn tin cho shop qua Facebook CSKH hoặc Zalo, gửi kèm Mã đơn hàng và Video mở kiện hàng.</li>
+                                        <li class="mb-2"><strong>Bước 2:</strong> Shop xác nhận trong vòng 30 phút và cung cấp mã gửi hoàn hàng hoặc nhân viên bưu cục đến tận nơi lấy hàng.</li>
+                                        <li class="mb-2"><strong>Bước 3:</strong> Sau khi shop nhận lại sản phẩm và kiểm tra, tiền sẽ được hoàn trả qua tài khoản ngân hàng (VietQR) trong vòng 24h.</li>
+                                    </ol>
+
+                                    <div class="border-top pt-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                        <span class="small text-muted">Cần hỗ trợ đổi trả ngay?</span>
+                                        <div class="d-flex gap-2">
+                                            <a t-if="website.wbh_support_facebook_url" t-att-href="website.wbh_support_facebook_url" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                                Nhắn Facebook Shop
+                                            </a>
+                                            <a t-if="website.wbh_support_zalo_url" t-att-href="website.wbh_support_zalo_url" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success">
+                                                Nhắn Zalo CSKH
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================================================= -->
+    <!-- 2. CHÍNH SÁCH VẬN CHUYỂN & GIAO NHẬN (/chinh-sach-van-chuyen)               -->
+    <!-- ========================================================================= -->
+    <template id="policy_shipping_page" name="Chính Sách Vận Chuyển &amp; Giao Nhận">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Header Banner -->
+                <section class="py-4 bg-light border-bottom">
+                    <div class="container">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-2 small">
+                                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang Chủ</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Chính Sách Vận Chuyển</li>
+                            </ol>
+                        </nav>
+                        <h1 class="h3 fw-bold mb-1">
+                            <i data-lucide="truck" class="wbh-lucide-icon text-primary me-2 align-middle" aria-hidden="true"/>
+                            <span>Chính Sách Vận Chuyển, Giao Nhận &amp; Gom Đơn</span>
+                        </h1>
+                        <p class="text-muted mb-0 small">
+                            Hợp tác vận chuyển Viettel Post &amp; GHN toàn quốc, biểu phí đồng giá minh bạch và chính sách Gom đơn 0đ đặc quyền.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-9">
+                                <!-- Khối chính sách -->
+                                <div class="card border-0 shadow-sm rounded-3 p-4 p-md-5 bg-white mb-4">
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="clock" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>1. Thời Gian Giao Hàng Toàn Quốc</span>
+                                    </h4>
+                                    <div class="table-responsive mb-4">
+                                        <table class="table table-bordered align-middle small mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Khu Vực Giao Nhận</th>
+                                                    <th>Đơn Vị Vận Chuyển</th>
+                                                    <th>Thời Gian Dự Kiến</th>
+                                                    <th>Cước Phí Đồng Giá</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Nội thành TP.HCM / Hà Nội</strong></td>
+                                                    <td>Viettel Post / GHN</td>
+                                                    <td>1 – 2 ngày làm việc</td>
+                                                    <td><strong class="text-primary">12.000đ – 15.000đ</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Các Tỉnh / Thành Phố Khác</strong></td>
+                                                    <td>Viettel Post chuyển phát nhanh</td>
+                                                    <td>2 – 4 ngày làm việc</td>
+                                                    <td><strong class="text-primary">18.000đ – 22.000đ</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Đơn hàng từ 250.000đ trở lên</strong></td>
+                                                    <td>Giao hàng tận nơi</td>
+                                                    <td>Theo tiến độ bưu cục</td>
+                                                    <td><span class="badge bg-success">MIỄN PHÍ VẬN CHUYỂN (0đ)</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="archive" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>2. Chính Sách "Gom Đơn / Giữ Hàng Tại Shop (0đ)"</span>
+                                    </h4>
+                                    <div class="p-3 border rounded-3 bg-light mb-4">
+                                        <p class="mb-2">
+                                            Nhằm phục vụ nhu cầu sưu tầm card bo góc, badge nhỏ lẻ của các bạn otaku muốn tiết kiệm chi phí vận chuyển,
+                                            shop hỗ trợ tùy chọn <strong>"Gom đơn / Giữ hàng tại shop"</strong>:
+                                        </p>
+                                        <ul class="mb-0 ps-3 small text-secondary">
+                                            <li class="mb-1"><strong>Phí ship 0đ:</strong> Bạn thanh toán tiền hàng để giữ món đồ mình ưng ý mà không mất phí ship ngay.</li>
+                                            <li class="mb-1"><strong>Thời gian lưu kho:</strong> Shop giữ hàng an toàn tại kho tối đa <strong>30 ngày</strong>.</li>
+                                            <li class="mb-0"><strong>Khi muốn ship:</strong> Nhắn tin cho shop báo Mã các đơn muốn gom, shop sẽ đóng gói chung vào 01 kiện duy nhất và chỉ thu 01 lần cước ship!</li>
+                                        </ul>
+                                    </div>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="box" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>3. Tiêu Chuẩn Đóng Gói An Toàn</span>
+                                    </h4>
+                                    <p class="text-secondary mb-3">Mọi đơn hàng từ shop đều được đóng gói theo quy chuẩn bảo vệ tối đa:</p>
+                                    <ul class="text-secondary mb-4 ps-3 small">
+                                        <li class="mb-2"><strong>Card Bo Góc / Postcard:</strong> Bọc sleeve bảo vệ ➔ Kẹp 2 lớp bìa carton lạnh chống gãy góc ➔ Bọc bóng khí ➔ Đặt trong hộp carton cứng.</li>
+                                        <li class="mb-2"><strong>Doll Bông 20cm / Outfit:</strong> Bọc túi OPP chống nước ➔ Bọc chống sốc ➔ Đóng hộp carton cứng.</li>
+                                        <li class="mb-2"><strong>Badge / Standee Acrylic:</strong> Bọc màng xốp nổ nhiều lớp chống xước xát và gãy vỡ.</li>
+                                        <li class="mb-0"><strong>Quần Áo Thời Trang:</strong> Đóng hộp carton thương hiệu, túi zipper chống bụi và bọc bảo quản form áo.</li>
+                                    </ul>
+
+                                    <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                                        <span class="small text-muted">Có mã vận đơn rồi?</span>
+                                        <a href="/tra-cuu-don-hang" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1">
+                                            <i data-lucide="search" class="wbh-lucide-icon" aria-hidden="true"/>
+                                            <span>Tra cứu đơn hàng ngay</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================================================= -->
+    <!-- 3. CHÍNH SÁCH BẢO MẬT THÔNG TIN (/chinh-sach-bao-mat)                       -->
+    <!-- ========================================================================= -->
+    <template id="policy_privacy_page" name="Chính Sách Bảo Mật Thông Tin">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Header Banner -->
+                <section class="py-4 bg-light border-bottom">
+                    <div class="container">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-2 small">
+                                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang Chủ</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Chính Sách Bảo Mật</li>
+                            </ol>
+                        </nav>
+                        <h1 class="h3 fw-bold mb-1">
+                            <i data-lucide="shield-check" class="wbh-lucide-icon text-primary me-2 align-middle" aria-hidden="true"/>
+                            <span>Chính Sách Bảo Mật Thông Tin Khách Hàng</span>
+                        </h1>
+                        <p class="text-muted mb-0 small">
+                            Cam kết tuân thủ quy định pháp luật Việt Nam (Nghị định 13/2023/NĐ-CP) về bảo vệ dữ liệu cá nhân.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-9">
+                                <div class="card border-0 shadow-sm rounded-3 p-4 p-md-5 bg-white mb-4">
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="user-check" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>1. Mục Đích Thu Thập Thông Tin Cá Nhân</span>
+                                    </h4>
+                                    <p class="text-muted mb-2">Shop chỉ thu thập các thông tin tối thiểu cần thiết để phục vụ đơn hàng của bạn:</p>
+                                    <ul class="text-secondary mb-4 ps-3 small">
+                                        <li class="mb-1"><strong>Họ tên, Số điện thoại và Địa chỉ nhận hàng:</strong> Dùng để in phiếu giao hàng và chuyển cho bưu tá giao hàng tận nơi.</li>
+                                        <li class="mb-1"><strong>Link Facebook hoặc Số Zalo (tùy chọn):</strong> Dùng để nhân viên CSKH gửi ảnh chụp tình trạng sản phẩm (check cond) và hỗ trợ chốt đơn nhanh.</li>
+                                        <li class="mb-1"><strong>Lịch sử giao dịch:</strong> Phục vụ việc đối soát thanh toán chuyển khoản và tra cứu bảo hành, đổi trả.</li>
+                                    </ul>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="lock" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>2. Cam Kết An Toàn &amp; Không Chia Sẻ Dữ Liệu</span>
+                                    </h4>
+                                    <div class="alert alert-success border-0 rounded-3 mb-4">
+                                        <ul class="mb-0 ps-3 small">
+                                            <li class="mb-1"><strong>Tuyệt đối không bán dữ liệu:</strong> Shop cam kết không bán, không cho thuê và không chia sẻ thông tin khách hàng cho bất kỳ bên thứ ba nào vì mục đích quảng cáo rác.</li>
+                                            <li class="mb-1"><strong>Mã hóa bảo mật:</strong> Mọi thông tin truyền tải trên website đều được mã hóa an toàn qua giao thức SSL/TLS.</li>
+                                            <li class="mb-0"><strong>Chỉ chia sẻ cho đối tác vận chuyển:</strong> Thông tin tên, SĐT và địa chỉ chỉ được cung cấp cho đơn vị bưu cục (Viettel Post, GHN) để thực hiện giao phát kiện hàng.</li>
+                                        </ul>
+                                    </div>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="user-x" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>3. Quyền Lợi Của Khách Hàng Đối Với Dữ Liệu</span>
+                                    </h4>
+                                    <p class="text-secondary small mb-3">
+                                        Theo quy định của Nghị định 13/2023/NĐ-CP, quý khách có toàn quyền:
+                                    </p>
+                                    <ul class="text-secondary mb-4 ps-3 small">
+                                        <li class="mb-1">Yêu cầu kiểm tra, cập nhật hoặc điều chỉnh thông tin cá nhân của mình.</li>
+                                        <li class="mb-1">Yêu cầu xóa bỏ hoàn toàn dữ liệu thông tin cá nhân khỏi hệ thống sau khi đơn hàng đã hoàn tất giao nhận.</li>
+                                        <li class="mb-0">Mọi yêu cầu xin vui lòng gửi tin nhắn đến kênh CSKH của shop để được xử lý trong vòng 24 giờ.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================================================= -->
+    <!-- 4. ĐIỀU KHOẢN DỊCH VỤ & QUY CHẾ HOẠT ĐỘNG (/dieu-khoan-dich-vu)              -->
+    <!-- ========================================================================= -->
+    <template id="policy_terms_page" name="Điều Khoản Dịch Vụ">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Header Banner -->
+                <section class="py-4 bg-light border-bottom">
+                    <div class="container">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-2 small">
+                                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang Chủ</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Điều Khoản Dịch Vụ</li>
+                            </ol>
+                        </nav>
+                        <h1 class="h3 fw-bold mb-1">
+                            <i data-lucide="file-text" class="wbh-lucide-icon text-primary me-2 align-middle" aria-hidden="true"/>
+                            <span>Điều Khoản Dịch Vụ &amp; Quy Chế Hoạt Động</span>
+                        </h1>
+                        <p class="text-muted mb-0 small">
+                            Các quy định và hướng dẫn chung khi tham quan, mua sắm và giao dịch trên hệ thống website của chúng tôi.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-9">
+                                <div class="card border-0 shadow-sm rounded-3 p-4 p-md-5 bg-white mb-4">
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="shopping-cart" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>1. Quy Định Đặt Hàng &amp; Xác Nhận Đơn</span>
+                                    </h4>
+                                    <p class="text-secondary small mb-3">
+                                        Khi bấm đặt hàng trên website, quý khách đồng ý cung cấp thông tin liên hệ chính xác (Họ tên, SĐT, Địa chỉ).
+                                        Hệ thống sẽ gửi thông báo xác nhận và nhân viên sẽ liên hệ đóng gói đơn hàng trong vòng 24 giờ làm việc.
+                                    </p>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="credit-card" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>2. Quy Định Thanh Toán Qua VietQR</span>
+                                    </h4>
+                                    <ul class="text-secondary mb-4 ps-3 small">
+                                        <li class="mb-1">Hệ thống hỗ trợ thanh toán chuyển khoản qua mã <strong>VietQR Napas 247</strong> chuẩn EMVCo tự động điền sẵn số tiền và mã đơn.</li>
+                                        <li class="mb-1">Quý khách vui lòng <strong>giữ nguyên nội dung chuyển khoản</strong> do mã QR sinh ra để hệ thống tự động đối soát đơn hàng.</li>
+                                        <li class="mb-1">Sau khi chuyển khoản, bạn có thể tải ảnh chụp màn hình giao dịch (bill CK) lên trang đơn hàng để shop xác nhận ngay.</li>
+                                    </ul>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="tag" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>3. Chính Sách Sử Dụng Mã Giảm Giá (Voucher)</span>
+                                    </h4>
+                                    <ul class="text-secondary mb-4 ps-3 small">
+                                        <li class="mb-1">Mỗi đơn hàng được áp dụng mã giảm giá hợp lệ theo đúng điều kiện giá trị đơn tối thiểu của từng chương trình.</li>
+                                        <li class="mb-1">Mã giảm giá không có giá trị quy đổi thành tiền mặt và không áp dụng cộng dồn trừ khi có quy định riêng.</li>
+                                    </ul>
+
+                                    <h4 class="h5 fw-bold mb-3 text-primary d-flex align-items-center gap-2">
+                                        <i data-lucide="scale" class="wbh-lucide-icon" aria-hidden="true"/>
+                                        <span>4. Giải Quyết Tranh Chấp &amp; Khiếu Nại</span>
+                                    </h4>
+                                    <p class="text-secondary small mb-0">
+                                        Mọi tranh chấp phát sinh trong quá trình mua hàng sẽ được ưu tiên giải quyết thông qua thương lượng hòa giải
+                                        trên tinh thần hợp tác, tôn trọng quyền lợi chính đáng của người tiêu dùng. Quý khách có thể liên hệ trực tiếp
+                                        hotline hoặc fanpage để được hỗ trợ kịp thời nhất.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

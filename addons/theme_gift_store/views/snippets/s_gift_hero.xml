@@ -10,7 +10,7 @@
                 <div class="row align-items-center g-4 g-lg-5">
                     <div class="col-lg-6">
                         <p class="wbh-gift-kicker d-flex align-items-center gap-2 mb-2">
-                            <span class="badge rounded-pill px-3 py-1 text-primary bg-primary-subtle border border-primary-subtle">✦ Tiệm Anime Goods</span>
+                            <span class="badge rounded-pill px-3 py-1 text-primary bg-primary-subtle border border-primary-subtle">Tiệm Anime Goods</span>
                             <span>Manh Dao Dao · Boku no Hero Academia</span>
                         </p>
                         <h1 class="wbh-gift-hero__title fw-bold mb-3">
@@ -22,7 +22,7 @@
                         <div class="d-flex flex-wrap gap-2">
                             <a href="/shop" class="btn btn-lg wbh-gift-btn-primary shadow-sm">
                                 <span>Rước bé cưng ngay</span>
-                                <i data-lucide="sparkles" class="wbh-lucide-icon" aria-hidden="true"/>
+                                <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
                             </a>
                             <a href="#wbh3DShowcase" class="btn btn-lg wbh-gift-btn-outline">
                                 <span>Xem 3D Showcase</span>
@@ -31,7 +31,7 @@
                         </div>
                         <div class="wbh-gift-hero__trust d-flex flex-wrap gap-3 gap-md-4 mt-4 pt-2">
                             <div class="d-flex align-items-center gap-2">
-                                <i data-lucide="sparkle" class="wbh-lucide-icon text-primary" aria-hidden="true"/>
+                                <i data-lucide="camera" class="wbh-lucide-icon text-primary" aria-hidden="true"/>
                                 <span>Ảnh chụp sản phẩm thật</span>
                             </div>
                             <div class="d-flex align-items-center gap-2">

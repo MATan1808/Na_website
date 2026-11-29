@@ -10,6 +10,38 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.11 (2026-11-29)
+
+### Triển Khai Trọn Bộ Tính Năng Bán Hàng Trực Tuyến Thiết Yếu (Mã Giảm Giá Thực Tế, Đánh Giá 5 Sao, Tra Cứu Đơn Hàng Vãng Lai & 4 Trang Chính Sách TMĐT)
+- `[NEW]` **Triển khai hệ thống Mã Giảm Giá (Discount & Loyalty) chuẩn Odoo 19 Community (`wbh_core` `v19.0.1.6.0`)**:
+  - Tích hợp dependency `website_sale_loyalty` (thuần LGPL-3), thiết lập 4 chương trình khuyến mãi thực tế sẵn sàng áp dụng tại checkout:
+    * `MANHDAO10`: Giảm 10% (tối đa 50.000đ) cho đơn từ 200.000đ, khóa phạm vi riêng Web 1 Manh Dao Dao.
+    * `FASHION10`: Giảm 10% (tối đa 100.000đ) cho đơn từ 300.000đ, khóa phạm vi riêng Web 2 Cửa Hàng Thời Trang.
+    * `FREESHIP`: Miễn phí vận chuyển toàn quốc cho đơn hàng từ 250.000đ.
+    * `GIAM30K`: Giảm trực tiếp 30.000đ tiền mặt cho đơn hàng từ 150.000đ trên Web 1.
+- `[IMPROVE]` **Việt Hóa & Tối Ưu Menu Backend Odoo Core Quản Lý Khuyến Mãi**:
+  - Ghi đè nhãn menu tiếng Anh `Discount & Loyalty` thành **`Chương Trình Khuyến Mãi & Mã Giảm Giá`**.
+  - Bổ sung shortcut trực tiếp `Chương Trình Khuyến Mãi & Giảm Giá` vào menu quản trị chính `2 Cửa Hàng (WBH)` để chủ shop truy cập tạo mã voucher nhanh chóng mà không cần tìm sâu trong Settings.
+- `[NEW]` **Kích Hoạt Hệ Thống Đánh Giá & Nhận Xét 5 Sao Cho Sản Phẩm (`website_sale.product_comment`)**:
+  - Kích hoạt view `website_sale.product_comment` qua preset XML `theme_gift_store` & `theme_fashion_store` và `post_init_hook`.
+  - Hiển thị đầy đủ khu vực chấm sao, viết bình luận, tải ảnh phản hồi (feedback) và cụm rating trung bình trên thẻ sản phẩm `/shop`.
+- `[NEW]` **Xây Dựng Trang Tra Cứu Đơn Hàng Nhanh Cho Khách Vãng Lai (`/tra-cuu-don-hang`)**:
+  - Controller `WbhOrderTrackingController` cho phép khách tra cứu tiến độ đơn hàng chỉ với **Mã đơn hàng** + **Số điện thoại nhận hàng** mà không cần tạo/đăng nhập tài khoản.
+  - Thuật toán chuẩn hóa số điện thoại, đối soát 9 chữ số cuối linh hoạt với mọi đầu số (`0...`, `+84...`, dấu chấm).
+  - Thuật toán che số điện thoại bảo vệ quyền riêng tư người mua (`098***4321`).
+  - Giao diện trực quan hiển thị timeline 4 bước (*Đặt hàng thành công ➔ Đã xác nhận & thanh toán ➔ Đang vận chuyển bưu cục ➔ Đã giao hàng thành công*), mã vận đơn bưu tá, bảng tóm tắt sản phẩm, tổng thanh toán và nút CSKH 1 chạm.
+- `[NEW]` **Xây Dựng Bộ 4 Trang Chính Sách TMĐT Chuẩn Pháp Lý Việt Nam**:
+  - `policy_return_page` (`/chinh-sach-doi-tra`): Quy định đổi trả 7 ngày, bắt buộc video mở hàng (unbox video) cho goods anime và đổi size 01 lần cho thời trang.
+  - `policy_shipping_page` (`/chinh-sach-van-chuyen`): Bảng cước đồng giá Viettel Post/GHN, quy chuẩn bọc chống sốc/carton lạnh và chính sách *"Gom đơn / Giữ hàng tại shop (0đ)"* lưu kho 30 ngày.
+  - `policy_privacy_page` (`/chinh-sach-bao-mat`): Cam kết bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP, không bán thông tin cho bên thứ ba.
+  - `policy_terms_page` (`/dieu-khoan-dich-vu`): Quy chế hoạt động, điều khoản đặt hàng, quy định thanh toán VietQR và giải quyết tranh chấp.
+- `[IMPROVE]` **Đồng Bộ Liên Kết Footer Cho Cả 2 Storefront**:
+  - Cập nhật dải Footer của Web 1 (`theme_gift_store`) và Web 2 (`theme_fashion_store`), bổ sung đầy đủ liên kết Tra cứu đơn hàng và 4 trang Chính sách & Hỗ trợ.
+- `[TEST]` **Nghiệm Thu Toàn Diện Bộ 10 Test Cases Độc Lập**:
+  - Tạo test suite `addons/wbh_core/scripts/test_ecommerce_features_suite.py`, chạy tự động qua môi trường Odoo Registry và kiểm tra HTTP route 200 OK, kết quả **10/10 PASS**.
+
+---
+
 ## v0.4.10 (2026-11-29)
 
 ### Lột Xác Giao Diện Web 1 Sang Hệ Kawaii Anime Blue Dành Riêng Cho Fangirls & Otaku

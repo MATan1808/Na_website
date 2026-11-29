@@ -193,10 +193,24 @@
               action="action_wbh_website_orders"
               sequence="50"/>
 
+    <menuitem id="menu_wbh_loyalty_programs"
+              name="Chương Trình Khuyến Mãi &amp; Giảm Giá"
+              parent="menu_wbh_root"
+              action="loyalty.loyalty_program_discount_loyalty_action"
+              sequence="55"/>
+
     <menuitem id="menu_wbh_websites"
               name="Cấu hình 2 Website"
               parent="menu_wbh_root"
               action="action_wbh_websites"
               groups="wbh_core.group_wbh_manager"
               sequence="60"/>
+
+    <!-- Việt hóa Menu Chương Trình Khuyến Mãi & Mã Giảm Giá của Odoo Core -->
+    <record id="website_sale_loyalty.menu_loyalty" model="ir.ui.menu">
+        <field name="name">Khuyến Mãi &amp; Giảm Giá</field>
+    </record>
+    <record id="website_sale_loyalty.menu_discount_loyalty_type_config" model="ir.ui.menu">
+        <field name="name">Chương Trình Khuyến Mãi &amp; Mã Giảm Giá</field>
+    </record>
 </odoo>

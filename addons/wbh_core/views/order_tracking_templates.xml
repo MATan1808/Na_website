@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template trang Tra cứu đơn hàng vãng lai không cần đăng nhập -->
+    <template id="order_tracking_page" name="Tra Cứu Đơn Hàng">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Breadcrumbs & Tiêu đề trang -->
+                <section class="py-4 bg-light border-bottom">
+                    <div class="container">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-2 small">
+                                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang Chủ</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Tra Cứu Đơn Hàng</li>
+                            </ol>
+                        </nav>
+                        <h1 class="h3 fw-bold mb-1">
+                            <i data-lucide="package-search" class="wbh-lucide-icon text-primary me-2 align-middle" aria-hidden="true"/>
+                            <span>Tra Cứu Hành Trình Đơn Hàng</span>
+                        </h1>
+                        <p class="text-muted mb-0 small">
+                            Nhập Mã đơn hàng và Số điện thoại nhận hàng để kiểm tra tiến độ xử lý, thanh toán và mã vận đơn giao nhận.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <!-- Form Tra Cứu -->
+                                <div class="card shadow-sm border-0 mb-4 rounded-3">
+                                    <div class="card-body p-4">
+                                        <form action="/tra-cuu-don-hang" method="get" class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="order_ref" class="form-label fw-semibold small">
+                                                    <i data-lucide="hash" class="wbh-lucide-icon me-1 text-muted" aria-hidden="true"/>
+                                                    <span>Mã đơn hàng</span>
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    id="order_ref"
+                                                    name="order_ref"
+                                                    placeholder="VD: S00012 hoặc WBH..."
+                                                    t-att-value="order_ref"
+                                                    required="required"
+                                                />
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="phone" class="form-label fw-semibold small">
+                                                    <i data-lucide="phone" class="wbh-lucide-icon me-1 text-muted" aria-hidden="true"/>
+                                                    <span>Số điện thoại nhận hàng</span>
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input
+                                                    type="tel"
+                                                    class="form-control"
+                                                    id="phone"
+                                                    name="phone"
+                                                    placeholder="VD: 0988 883 600"
+                                                    t-att-value="phone"
+                                                    required="required"
+                                                />
+                                            </div>
+                                            <div class="col-12 text-end pt-2">
+                                                <button type="submit" class="btn btn-primary px-4 fw-semibold d-inline-flex align-items-center gap-2">
+                                                    <i data-lucide="search" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                    <span>Tra cứu ngay</span>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Thông báo lỗi nếu không tìm thấy -->
+                                <div t-if="error" class="alert alert-warning d-flex align-items-start gap-3 shadow-sm border-0 rounded-3 mb-4" role="alert">
+                                    <i data-lucide="alert-circle" class="wbh-lucide-icon text-warning flex-shrink-0 mt-1" aria-hidden="true"/>
+                                    <div>
+                                        <div class="fw-semibold mb-1">Không tìm thấy thông tin đơn hàng</div>
+                                        <div class="small text-muted"><t t-out="error"/></div>
+                                    </div>
+                                </div>
+
+                                <!-- Chi tiết đơn hàng khi tìm thấy -->
+                                <div t-if="order" class="card shadow-sm border-0 rounded-3 mb-4">
+                                    <!-- Header Card Đơn Hàng -->
+                                    <div class="card-header bg-white p-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                        <div>
+                                            <span class="text-muted small">Mã đơn hàng:</span>
+                                            <span class="h5 fw-bold text-primary mb-0 ms-1"><t t-out="order.name"/></span>
+                                            <div class="text-muted small mt-1">
+                                                <i data-lucide="calendar" class="wbh-lucide-icon me-1" aria-hidden="true"/>
+                                                Ngày đặt: <span t-field="order.date_order" t-options="{'widget': 'datetime'}"/>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <t t-if="order.state == 'cancel'">
+                                                <span class="badge bg-danger fs-6 px-3 py-2">Đã Hủy</span>
+                                            </t>
+                                            <t t-elif="order.state == 'done'">
+                                                <span class="badge bg-success fs-6 px-3 py-2">Đã Hoàn Tất</span>
+                                            </t>
+                                            <t t-elif="order.state == 'sale'">
+                                                <span class="badge bg-primary fs-6 px-3 py-2">Đã Xác Nhận Đơn</span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="badge bg-info text-dark fs-6 px-3 py-2">Đang Xử Lý</span>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body p-4">
+                                        <!-- Timeline 4 Bước -->
+                                        <div class="row g-2 text-center mb-4 py-3 bg-light rounded-3">
+                                            <div class="col-3">
+                                                <div class="fw-bold text-success mb-1">
+                                                    <i data-lucide="check-circle" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                </div>
+                                                <div class="small fw-semibold">1. Đặt hàng</div>
+                                                <div class="text-muted" style="font-size: 0.75rem;">Thành công</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div t-attf-class="fw-bold mb-1 {{ 'text-success' if (is_paid or order.state in ('sale', 'done')) else 'text-warning' }}">
+                                                    <i t-attf-data-lucide="{{ 'check-circle' if (is_paid or order.state in ('sale', 'done')) else 'clock' }}" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                </div>
+                                                <div class="small fw-semibold">2. Thanh toán</div>
+                                                <div class="text-muted" style="font-size: 0.75rem;">
+                                                    <t t-if="is_paid">Đã thanh toán</t>
+                                                    <t t-else="">Chờ thanh toán</t>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div t-attf-class="fw-bold mb-1 {{ 'text-success' if order.state in ('sale', 'done') else 'text-muted' }}">
+                                                    <i data-lucide="package" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                </div>
+                                                <div class="small fw-semibold">3. Đóng gói</div>
+                                                <div class="text-muted" style="font-size: 0.75rem;">
+                                                    <t t-if="hasattr(order, 'wbh_is_hold_order') and order.wbh_is_hold_order">Gom đơn / Giữ hàng</t>
+                                                    <t t-elif="order.state in ('sale', 'done')">Sẵn sàng gửi</t>
+                                                    <t t-else="">Chờ xác nhận</t>
+                                                </div>
+                                            </div>
+                                            <div class="col-3">
+                                                <div t-attf-class="fw-bold mb-1 {{ 'text-success' if order.state == 'done' else ('text-primary' if (hasattr(order, 'wbh_tracking_code') and order.wbh_tracking_code) else 'text-muted') }}">
+                                                    <i data-lucide="truck" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                </div>
+                                                <div class="small fw-semibold">4. Vận chuyển</div>
+                                                <div class="text-muted" style="font-size: 0.75rem;">
+                                                    <t t-if="order.state == 'done'">Đã nhận hàng</t>
+                                                    <t t-elif="hasattr(order, 'wbh_tracking_code') and order.wbh_tracking_code">Đang giao</t>
+                                                    <t t-else="">Chờ giao vận</t>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hàng Thông Tin Người Nhận & Vận Chuyển -->
+                                        <div class="row g-3 mb-4">
+                                            <div class="col-md-6">
+                                                <div class="p-3 border rounded-3 h-100 bg-white">
+                                                    <div class="fw-semibold text-muted small mb-2 text-uppercase">
+                                                        <i data-lucide="map-pin" class="wbh-lucide-icon text-primary me-1" aria-hidden="true"/>
+                                                        <span>Địa chỉ giao hàng</span>
+                                                    </div>
+                                                    <div class="fw-bold">
+                                                        <t t-out="order.partner_shipping_id.name or order.partner_id.name"/>
+                                                    </div>
+                                                    <div class="small text-muted mb-1">
+                                                        <i data-lucide="phone" class="wbh-lucide-icon me-1" aria-hidden="true"/>
+                                                        <t t-set="p_phone" t-value="order.partner_shipping_id.phone or order.partner_shipping_id.mobile or order.partner_id.phone or order.partner_id.mobile or ''"/>
+                                                        <t t-if="len(p_phone) >= 7">
+                                                            <t t-out="p_phone[:3] + '***' + p_phone[-3:]"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-out="p_phone"/>
+                                                        </t>
+                                                    </div>
+                                                    <div class="small text-secondary">
+                                                        <t t-out="order.partner_shipping_id.contact_address or order.partner_id.contact_address"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="p-3 border rounded-3 h-100 bg-white">
+                                                    <div class="fw-semibold text-muted small mb-2 text-uppercase">
+                                                        <i data-lucide="truck" class="wbh-lucide-icon text-primary me-1" aria-hidden="true"/>
+                                                        <span>Trạng thái giao hàng</span>
+                                                    </div>
+                                                    <t t-if="hasattr(order, 'wbh_is_hold_order') and order.wbh_is_hold_order">
+                                                        <span class="badge bg-info text-dark fs-6 mb-2">Gom đơn / Giữ hàng tại shop (0đ)</span>
+                                                        <div class="small text-muted">
+                                                            Đơn hàng được lưu kho an toàn tại shop để gộp chung đơn hàng tiếp theo.
+                                                        </div>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <div class="fw-bold mb-1">
+                                                            <t t-out="order.carrier_id.name if order.carrier_id else 'Giao hàng tiêu chuẩn Viettel Post'"/>
+                                                        </div>
+                                                        <t t-if="hasattr(order, 'wbh_tracking_code') and order.wbh_tracking_code">
+                                                            <div class="small mb-2">
+                                                                Mã vận đơn:
+                                                                <a t-if="hasattr(order, 'wbh_tracking_url') and order.wbh_tracking_url"
+                                                                   t-att-href="order.wbh_tracking_url"
+                                                                   target="_blank"
+                                                                   rel="noopener noreferrer"
+                                                                   class="fw-bold text-decoration-underline text-primary">
+                                                                    <t t-out="order.wbh_tracking_code"/>
+                                                                </a>
+                                                                <span t-else="" class="fw-bold text-primary"><t t-out="order.wbh_tracking_code"/></span>
+                                                            </div>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <div class="small text-muted mb-2">
+                                                                Shop đang chuẩn bị đóng gói và sẽ cập nhật mã vận đơn ngay khi bàn giao cho bưu cục.
+                                                            </div>
+                                                        </t>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Danh Sách Sản Phẩm Trong Đơn -->
+                                        <div class="mb-4">
+                                            <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                                                <i data-lucide="shopping-bag" class="wbh-lucide-icon text-primary" aria-hidden="true"/>
+                                                <span>Danh sách sản phẩm</span>
+                                            </h6>
+                                            <div class="table-responsive border rounded-3">
+                                                <table class="table align-middle mb-0">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th scope="col" class="ps-3">Sản phẩm</th>
+                                                            <th scope="col" class="text-center" style="width: 100px;">SL</th>
+                                                            <th scope="col" class="text-end" style="width: 130px;">Đơn giá</th>
+                                                            <th scope="col" class="text-end pe-3" style="width: 140px;">Thành tiền</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <t t-foreach="order.order_line" t-as="line">
+                                                            <tr t-if="not line.display_type and not (hasattr(line, 'is_delivery') and line.is_delivery) and not (hasattr(line, 'wbh_is_packaging_fee') and line.wbh_is_packaging_fee)">
+                                                                <td class="ps-3">
+                                                                    <div class="fw-semibold"><t t-out="line.product_id.name or line.name"/></div>
+                                                                    <div t-if="line.product_id.product_template_attribute_value_ids" class="small text-muted">
+                                                                        <t t-out="', '.join(line.product_id.product_template_attribute_value_ids.mapped('name'))"/>
+                                                                    </div>
+                                                                </td>
+                                                                <td class="text-center fw-semibold">
+                                                                    <t t-out="int(line.product_uom_qty)"/>
+                                                                </td>
+                                                                <td class="text-end small">
+                                                                    <span t-field="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                                </td>
+                                                                <td class="text-end pe-3 fw-bold">
+                                                                    <span t-field="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tổng Kết Chi Phí -->
+                                        <div class="row justify-content-end mb-4">
+                                            <div class="col-md-6 col-lg-5">
+                                                <div class="bg-light p-3 rounded-3">
+                                                    <div class="d-flex justify-content-between mb-2 small">
+                                                        <span class="text-muted">Tiền hàng:</span>
+                                                        <span class="fw-semibold">
+                                                            <t t-if="hasattr(order, 'wbh_amount_products') and order.wbh_amount_products">
+                                                                <span t-field="order.wbh_amount_products" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <span t-field="order.amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                            </t>
+                                                        </span>
+                                                    </div>
+                                                    <div t-if="hasattr(order, 'wbh_packaging_fee_amount') and order.wbh_packaging_fee_amount" class="d-flex justify-content-between mb-2 small">
+                                                        <span class="text-muted">Phí đóng gói:</span>
+                                                        <span class="fw-semibold" t-field="order.wbh_packaging_fee_amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                    </div>
+                                                    <div t-if="order.amount_delivery" class="d-flex justify-content-between mb-2 small">
+                                                        <span class="text-muted">Phí giao hàng:</span>
+                                                        <span class="fw-semibold" t-field="order.amount_delivery" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between pt-2 border-top">
+                                                        <span class="fw-bold">Tổng thanh toán:</span>
+                                                        <span class="h5 fw-bold text-danger mb-0" t-field="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hỗ Trợ Đơn Hàng -->
+                                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 bg-white border rounded-3">
+                                            <div class="small">
+                                                <i data-lucide="help-circle" class="wbh-lucide-icon text-primary me-1" aria-hidden="true"/>
+                                                <span>Cần hỗ trợ hoặc thay đổi thông tin đơn hàng?</span>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <a t-if="website.wbh_support_facebook_url"
+                                                   t-att-href="website.wbh_support_facebook_url"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1">
+                                                    <i data-lucide="message-circle" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                    <span>Nhắn Facebook</span>
+                                                </a>
+                                                <a t-if="website.wbh_support_zalo_url"
+                                                   t-att-href="website.wbh_support_zalo_url"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1">
+                                                    <i data-lucide="message-square" class="wbh-lucide-icon" aria-hidden="true"/>
+                                                    <span>Nhắn Zalo</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Gợi Ý Hỗ Trợ -->
+                                <div class="text-center text-muted small">
+                                    <span>Mọi thắc mắc về đơn hàng, quý khách vui lòng liên hệ trực tiếp kênh CSKH để được giải quyết nhanh nhất trong vòng 15 phút.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

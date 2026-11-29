@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Cấu hình Bộ 4 Mã Giảm Giá Mẫu Thực Tế — Odoo 19.0 Community (website_sale_loyalty)
+        - MANHDAO10: Giảm 10% tối đa 50.000đ cho đơn từ 200.000đ (Web 1 Manh Dao Dao)
+        - FASHION10: Giảm 10% tối đa 100.000đ cho đơn từ 300.000đ (Web 2 Cửa Hàng Thời Trang)
+        - FREESHIP: Miễn phí vận chuyển cho đơn từ 250.000đ (Áp dụng toàn hệ sinh thái)
+        - GIAM30K: Giảm trực tiếp 30.000đ cho đơn từ 150.000đ (Web 1 Manh Dao Dao)
+    -->
+    <data noupdate="1">
+        <!-- 1. MANHDAO10 — Giảm 10% tối đa 50k cho đơn từ 200k tại Web 1 -->
+        <record id="loyalty_program_manhdaodao10" model="loyalty.program">
+            <field name="name">Mã Giảm 10% — Manh Dao Dao Anime Goods (MANHDAO10)</field>
+            <field name="program_type">promo_code</field>
+            <field name="trigger">with_code</field>
+            <field name="website_id" ref="wbh_core.website_gift_store"/>
+            <field name="rule_ids" eval="[Command.create({
+                'code': 'MANHDAO10',
+                'minimum_amount': 200000.0,
+                'minimum_amount_tax_mode': 'excl',
+            })]"/>
+            <field name="reward_ids" eval="[Command.create({
+                'reward_type': 'discount',
+                'discount': 10.0,
+                'discount_mode': 'percent',
+                'discount_applicability': 'order',
+                'discount_max_amount': 50000.0,
+            })]"/>
+        </record>
+
+        <!-- 2. FASHION10 — Giảm 10% tối đa 100k cho đơn từ 300k tại Web 2 -->
+        <record id="loyalty_program_fashion10" model="loyalty.program">
+            <field name="name">Mã Giảm 10% — Cửa Hàng Thời Trang (FASHION10)</field>
+            <field name="program_type">promo_code</field>
+            <field name="trigger">with_code</field>
+            <field name="website_id" ref="wbh_core.website_fashion_store"/>
+            <field name="rule_ids" eval="[Command.create({
+                'code': 'FASHION10',
+                'minimum_amount': 300000.0,
+                'minimum_amount_tax_mode': 'excl',
+            })]"/>
+            <field name="reward_ids" eval="[Command.create({
+                'reward_type': 'discount',
+                'discount': 10.0,
+                'discount_mode': 'percent',
+                'discount_applicability': 'order',
+                'discount_max_amount': 100000.0,
+            })]"/>
+        </record>
+
+        <!-- 3. FREESHIP — Miễn phí vận chuyển cho đơn từ 250k -->
+        <record id="loyalty_program_freeship" model="loyalty.program">
+            <field name="name">Miễn Phí Vận Chuyển — Đơn Từ 250k (FREESHIP)</field>
+            <field name="program_type">promo_code</field>
+            <field name="trigger">with_code</field>
+            <field name="rule_ids" eval="[Command.create({
+                'code': 'FREESHIP',
+                'minimum_amount': 250000.0,
+                'minimum_amount_tax_mode': 'excl',
+            })]"/>
+            <field name="reward_ids" eval="[Command.create({
+                'reward_type': 'shipping',
+            })]"/>
+        </record>
+
+        <!-- 4. GIAM30K — Giảm trực tiếp 30.000đ cho đơn từ 150k tại Web 1 -->
+        <record id="loyalty_program_giam30k" model="loyalty.program">
+            <field name="name">Giảm Trực Tiếp 30.000đ — Đơn Từ 150k (GIAM30K)</field>
+            <field name="program_type">promo_code</field>
+            <field name="trigger">with_code</field>
+            <field name="website_id" ref="wbh_core.website_gift_store"/>
+            <field name="rule_ids" eval="[Command.create({
+                'code': 'GIAM30K',
+                'minimum_amount': 150000.0,
+                'minimum_amount_tax_mode': 'excl',
+            })]"/>
+            <field name="reward_ids" eval="[Command.create({
+                'reward_type': 'discount',
+                'discount': 30000.0,
+                'discount_mode': 'per_order',
+                'discount_applicability': 'order',
+            })]"/>
+        </record>
+    </data>
+</odoo>

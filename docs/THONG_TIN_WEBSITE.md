@@ -1,7 +1,7 @@
 # THÔNG TIN WEBSITE & ĐỊNH HƯỚNG BÁN HÀNG ANIME GOODS
 ## Dự Án: Hệ Sinh Thái 2 Website Bán Hàng — Odoo 19.0 Community (`web_ban_hang`)
 
-> **Ngày cập nhật**: 2026-11-29 (`v0.4.5` — Hoàn thành Giai đoạn 1–4, CR-01..CR-10, VietQR Vietcombank chính thức, Ngân hàng giả lập Sandbox & Hệ thống Blog / Cẩm nang Otaku)  
+> **Ngày cập nhật**: 2026-11-29 (`v0.4.11` — Hoàn thành Giai đoạn 1–4, CR-01..CR-10, VietQR Vietcombank chính thức, Blog Lookbook Web 2, Hệ thống Mã giảm giá thực tế, Đánh giá 5 sao, Tra cứu đơn hàng vãng lai & 4 Trang chính sách TMĐT)  
 > **Nền tảng kỹ thuật**: 100% Odoo 19.0 Community (LGPL-3) + PostgreSQL 15 (Docker)  
 > **Cổng truy cập Local Server**: [http://100.64.56.52:1901](http://100.64.56.52:1901) *(LAN: `http://192.168.1.37:1901` · Local Docker: `http://localhost:1901` · Tiền tệ hiển thị chuẩn: **`VNĐ (₫)`**)*  
 > **Lộ trình & Tiến độ 4 giai đoạn**: Xem chi tiết tại [ROADMAP_TIEN_DO.md](file:///F:/BACKUP_LINUX/web_ban_hang/docs/ROADMAP_TIEN_DO.md)  

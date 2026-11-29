@@ -4,7 +4,7 @@
 > - **Web 1**: **Manh Dao Dao — Anime Goods & Quà Tặng** (`http://localhost:1901`)  
 > - **Web 2**: **Cửa Hàng Thời Trang — Quần Áo & Lookbook** (`http://fashion.localhost:1901`)  
 > *(Hệ sinh thái Multi-Website Odoo 19.0 Community LGPL-3, cách ly 100%)*  
-> **Phiên bản tài liệu**: `v0.4.7` · **Cập nhật lần cuối**: `2026-11-29`  
+> **Phiên bản tài liệu**: `v0.4.11` · **Cập nhật lần cuối**: `2026-11-29`  
 > **Môi trường đang chạy live**: Local Server `http://100.64.56.52:1901` (LAN: `http://192.168.1.37:1901`)  
 > **Repository GitHub**: `https://github.com/MATan1808/Na_website.git` (nhánh `main`)  
 > **Bộ công cụ UI/UX chuẩn (`360-frontend-polish`)**: `GSAP 3.15.1 (ScrollTrigger)` · `Lucide 1.82.0` · `Impeccable 4.11.1` · `Front-End Checklist` · `UI UX Pro Max`

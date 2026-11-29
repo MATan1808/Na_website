@@ -26,5 +26,10 @@
         <record id="website_sale_wishlist.product_add_to_wishlist" model="ir.ui.view">
             <field name="active" eval="True"/>
         </record>
+
+        <!-- Bật tính năng Đánh giá & Bình luận sản phẩm 5 sao -->
+        <record id="website_sale.product_comment" model="ir.ui.view">
+            <field name="active" eval="True"/>
+        </record>
     </data>
 </odoo>

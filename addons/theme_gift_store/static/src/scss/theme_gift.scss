@@ -1113,19 +1113,20 @@
             min-height: 48px;
             padding: 0.625rem 1rem;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            background-color: var(--wbh-gift-primary);
             border: 2px solid #FFFFFF;
             color: #FFFFFF;
             font-weight: 600;
             font-size: 0.875rem;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
             cursor: pointer;
-            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.18s ease;
 
             &:hover,
             &:focus-visible {
                 transform: translateY(-2px);
-                box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+                background-color: var(--wbh-gift-primary-dark);
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
             }
 
             .wbh-gift-floating-fab__icon-close {
