@@ -50,9 +50,12 @@
             <attribute name="t-if">not is_gift_store</attribute>
         </xpath>
         <xpath expr="//label[@for='o_phone']" position="before">
-            <label t-if="is_gift_store" class="col-form-label" for="o_phone">
-                Thông tin ship (Tên, sđt, địa chỉ cũ không ghi tắt)
+            <label t-if="is_gift_store" class="col-form-label mb-0" for="o_phone">
+                Thông tin người nhận &amp; giao hàng
             </label>
+            <div t-if="is_gift_store" class="form-text small text-muted mb-1">
+                Ghi rõ Họ tên, Số điện thoại và Địa chỉ nhận hàng chi tiết.
+            </div>
         </xpath>
         <xpath expr="//input[@id='o_phone']" position="attributes">
             <attribute name="t-if">not is_gift_store</attribute>
@@ -63,7 +66,7 @@
                    type="text"
                    name="phone"
                    required="required"
-                   placeholder="VD: Nguyễn Văn A, 0901234567, 12 Lê Lợi, Phường Bến Nghé..."
+                   placeholder="VD: Nguyễn Văn A, 0901234567, 12 Lê Lợi"
                    t-att-value="partner_sudo.wbh_shipping_info_note or partner_sudo.phone or ''"
                    class="form-control"/>
         </xpath>

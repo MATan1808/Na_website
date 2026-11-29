@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="shirtBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F6F3"/>
+      <stop offset="100%" stop-color="#E8E2D9"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#111111" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#shirtBg)"/>
+  <rect x="30" y="30" width="390" height="540" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.08"/>
+  <g filter="url(#shadow)" transform="translate(100, 120)">
+    <!-- Folded Linen Shirt Illustration -->
+    <rect x="35" y="60" width="180" height="260" rx="4" fill="#FFFFFF"/>
+    <!-- Collar -->
+    <path d="M 85 60 L 125 110 L 105 115 L 75 60 Z" fill="#EAE4DC"/>
+    <path d="M 165 60 L 125 110 L 145 115 L 175 60 Z" fill="#DFD8CE"/>
+    <path d="M 105 60 Q 125 75 145 60 Z" fill="#D3C9BC"/>
+    <!-- Placket & Buttons -->
+    <rect x="120" y="110" width="10" height="210" fill="#F4EFEA"/>
+    <circle cx="125" cy="140" r="3" fill="#B3A89B"/>
+    <circle cx="125" cy="190" r="3" fill="#B3A89B"/>
+    <circle cx="125" cy="240" r="3" fill="#B3A89B"/>
+    <circle cx="125" cy="290" r="3" fill="#B3A89B"/>
+    <!-- Pocket -->
+    <rect x="55" y="140" width="45" height="55" rx="2" fill="none" stroke="#E0D7CC" stroke-width="1.5"/>
+  </g>
+  <text x="225" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#7A695B">CATEGORY 01</text>
+  <text x="225" y="490" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5" fill="#111111">ÁO SƠ MI &amp; THUN</text>
+  <text x="225" y="515" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#5C5C5C">Linen thoáng mát · Cotton 250gsm</text>
+</svg>

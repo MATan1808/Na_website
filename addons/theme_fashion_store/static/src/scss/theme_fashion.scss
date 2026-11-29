@@ -61,6 +61,7 @@
 
     // -------------------------------------------------------------------------
     // Nút bấm Editorial tối giản, góc sắc nét (căn giữa dọc bằng inline-flex)
+    // Áp dụng Emil Kowalski UI Cheatsheet (scale 0.97 active) & Vercel A11y (min 44px)
     // -------------------------------------------------------------------------
     .btn-primary,
     .wbh-fashion-btn-solid,
@@ -71,7 +72,7 @@
         justify-content: center;
         gap: 0.45rem;
         line-height: 1.25;
-        min-height: 40px;
+        min-height: 44px; // Vercel A11y: Mobile touch target >= 44px
         background-color: var(--wbh-fashion-ink);
         border: 1px solid var(--wbh-fashion-ink);
         color: var(--wbh-fashion-paper);
@@ -81,13 +82,26 @@
         text-transform: uppercase;
         font-size: 0.8125rem;
         padding: 0.65rem 1.35rem;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
         &:hover,
         &:focus-visible {
             background-color: var(--wbh-fashion-text);
             border-color: var(--wbh-fashion-text);
             color: var(--wbh-fashion-paper);
+        }
+
+        &:active {
+            transform: scale(0.97); // Emil Kowalski: physical button feel
+        }
+
+        &:disabled,
+        &.disabled,
+        &[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
+            transform: none !important;
         }
     }
 
@@ -98,7 +112,7 @@
         justify-content: center;
         gap: 0.45rem;
         line-height: 1.25;
-        min-height: 40px;
+        min-height: 44px; // Vercel A11y: Mobile touch target >= 44px
         background-color: transparent;
         border: 1px solid var(--wbh-fashion-ink);
         color: var(--wbh-fashion-ink);
@@ -108,12 +122,25 @@
         text-transform: uppercase;
         font-size: 0.8125rem;
         padding: 0.65rem 1.35rem;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease;
 
         &:hover,
         &:focus-visible {
             background-color: var(--wbh-fashion-ink);
             color: var(--wbh-fashion-paper);
+        }
+
+        &:active {
+            transform: scale(0.97); // Emil Kowalski: physical button feel
+        }
+
+        &:disabled,
+        &.disabled,
+        &[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
+            transform: none !important;
         }
     }
 
@@ -124,8 +151,8 @@
     .o_wsale_product_page select.form-select {
         width: 100% !important;
         max-width: 100% !important;
-        height: 40px !important;
-        min-height: 40px !important;
+        height: 44px !important;
+        min-height: 44px !important; // Vercel A11y: touch target >= 44px
         padding: 0.45rem 2.25rem 0.45rem 0.75rem !important;
         font-size: 0.875rem !important;
         line-height: 1.4 !important;
@@ -222,6 +249,7 @@
             color: #4A4A4A;
             font-size: 1rem;
             line-height: 1.65;
+            max-width: 65ch; // Emil Kowalski: 65ch reading length limit
         }
 
         .wbh-fashion-portrait-placeholder {
@@ -284,6 +312,8 @@
         background-color: var(--wbh-fashion-stone);
 
         .wbh-fashion-editorial-card {
+            transition: transform 0.25s ease;
+
             a {
                 color: inherit;
             }
@@ -291,18 +321,27 @@
             .wbh-fashion-editorial-img {
                 background: linear-gradient(160deg, #FFFFFF 0%, #EAE3DB 100%);
                 border: 1px solid var(--wbh-fashion-border);
+                overflow: hidden;
                 transition: border-color 0.2s ease;
 
                 img {
                     width: 100%;
                     height: 100%;
                     object-fit: cover;
-                    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+                    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
                 }
             }
 
-            &:hover .wbh-fashion-editorial-img img {
-                transform: scale(1.04);
+            &:hover {
+                transform: translateY(-2px); // Taste Rule 4: subtle 2px hover lift
+
+                .wbh-fashion-editorial-img {
+                    border-color: var(--wbh-fashion-ink);
+
+                    img {
+                        transform: scale(1.03); // Taste Rule 4: 1.02-1.03x zoom with overflow hidden
+                    }
+                }
             }
 
             .wbh-fashion-editorial-placeholder {
@@ -316,10 +355,6 @@
                 letter-spacing: 0.12em;
                 color: #7A695B;
                 font-weight: 600;
-            }
-
-            &:hover .wbh-fashion-editorial-img {
-                border-color: var(--wbh-fashion-ink);
             }
         }
     }
@@ -342,8 +377,8 @@
         }
 
         .o_add_wishlist {
-            width: 34px;
-            height: 34px;
+            width: 44px; // Vercel A11y: touch target >= 44px
+            height: 44px;
             border-radius: 50% !important;
             background-color: rgba(255, 255, 255, 0.92) !important;
             border: 1px solid rgba(17, 17, 17, 0.14) !important;
@@ -352,6 +387,11 @@
             align-items: center;
             justify-content: center;
             padding: 0 !important;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+
+            &:active {
+                transform: scale(0.92); // Emil Kowalski: physical button feedback
+            }
         }
 
         .product_price {
@@ -563,10 +603,14 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.15s ease;
+            transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
 
             &:hover {
                 border-color: var(--wbh-fashion-ink) !important;
+            }
+
+            &:active {
+                transform: scale(0.96); // Emil Kowalski: tactile feel
             }
 
             &.active,
@@ -734,7 +778,7 @@
             white-space: normal;
             text-align: left;
             line-height: 1.3;
-            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+            transition: transform 0.1s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 
             .wbh-price-label {
                 flex: 1 1 auto;
@@ -745,6 +789,15 @@
 
             &:hover {
                 border-color: var(--wbh-fashion-ink);
+            }
+
+            &:active {
+                transform: scale(0.98); // Emil Kowalski: tactile feedback
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--wbh-fashion-ink);
+                outline-offset: 2px;
             }
 
             &.is-active {
@@ -763,7 +816,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            min-height: 38px;
+            min-height: 44px; // Vercel A11y: touch target >= 44px
             padding: 0.35rem 0.65rem;
             border-radius: 2px;
             border: 1px solid var(--wbh-fashion-border);
@@ -772,10 +825,19 @@
             text-decoration: none;
             font-size: 0.8125rem;
             font-weight: 500;
-            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+            transition: transform 0.1s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 
             &:hover {
                 border-color: var(--wbh-fashion-ink);
+            }
+
+            &:active {
+                transform: scale(0.97); // Emil Kowalski: tactile feedback
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--wbh-fashion-ink);
+                outline-offset: 2px;
             }
 
             &.is-active {

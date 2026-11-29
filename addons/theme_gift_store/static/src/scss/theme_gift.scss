@@ -70,6 +70,7 @@
 
     // -------------------------------------------------------------------------
     // Buttons (inline-flex chuẩn căn giữa dọc)
+    // Áp dụng Emil Kowalski UI Cheatsheet (scale 0.97 active) & Vercel A11y (min 44px)
     // -------------------------------------------------------------------------
     .wbh-gift-btn-primary,
     .wbh-gift-btn-secondary,
@@ -81,19 +82,32 @@
         line-height: 1.25;
         border-radius: var(--wbh-gift-radius-btn);
         font-weight: 600;
-        min-height: 40px;
+        min-height: 44px; // Vercel A11y: Mobile touch target >= 44px
         padding: 0.5rem 1.125rem;
         text-decoration: none;
-        transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.1s ease, background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &:active {
+            transform: scale(0.97); // Emil Kowalski: physical button feedback
+        }
+
+        &:disabled,
+        &.disabled,
+        &[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
+            transform: none !important;
+        }
 
         &.btn-lg {
-            min-height: 46px;
+            min-height: 48px;
             padding: 0.625rem 1.375rem;
             font-size: 0.95rem;
         }
 
         &.btn-sm {
-            min-height: 36px;
+            min-height: 40px;
             padding: 0.375rem 0.875rem;
             font-size: 0.85rem;
         }
@@ -243,8 +257,8 @@
     .o_wsale_product_page select.form-select {
         width: 100% !important;
         max-width: 100% !important;
-        height: 40px !important;
-        min-height: 40px !important;
+        height: 44px !important;
+        min-height: 44px !important; // Vercel A11y: touch target >= 44px
         max-height: none !important;
         padding: 0.5rem 2.25rem 0.5rem 0.75rem !important;
         font-size: 0.875rem !important;
@@ -288,7 +302,7 @@
             color: var(--wbh-gift-secondary);
             font-size: 1rem;
             line-height: 1.6;
-            max-width: 36rem;
+            max-width: 65ch; // Emil Kowalski: 65ch reading length limit
         }
 
         .wbh-gift-hero__trust {
@@ -362,13 +376,18 @@
         border: 1px solid var(--wbh-gift-border);
         border-radius: var(--wbh-gift-radius-card);
         color: var(--wbh-gift-ink);
-        transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 
         &:hover {
+            transform: translateY(-2px); // Taste Rule 4: subtle 2px hover lift
             border-color: var(--wbh-gift-primary);
             background-color: var(--wbh-gift-surface);
             box-shadow: var(--wbh-gift-shadow-hover);
             color: var(--wbh-gift-primary);
+        }
+
+        &:active {
+            transform: scale(0.98); // Emil Kowalski: tactile feel
         }
 
         .wbh-gift-occasion-card__icon {
@@ -407,9 +426,10 @@
         overflow: hidden;
         color: var(--wbh-gift-ink);
         box-shadow: var(--wbh-gift-shadow-sm);
-        transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
         &:hover {
+            transform: translateY(-2px); // Taste Rule 4: subtle 2px hover lift
             border-color: var(--wbh-gift-border-strong);
             box-shadow: var(--wbh-gift-shadow-hover);
             color: var(--wbh-gift-ink);
@@ -431,7 +451,7 @@
         }
 
         &:hover .wbh-gift-featured-card__media img {
-            transform: scale(1.03);
+            transform: scale(1.03); // Taste Rule 4: 1.02-1.03x image zoom
         }
 
         .wbh-gift-tag {
@@ -443,6 +463,18 @@
             border-radius: var(--wbh-gift-radius-badge);
             background-color: var(--wbh-gift-raised);
             color: var(--wbh-gift-secondary);
+        }
+
+        .wbh-gift-card-action {
+            color: var(--wbh-gift-primary);
+
+            .wbh-lucide-icon {
+                transition: transform 0.2s ease;
+            }
+        }
+
+        &:hover .wbh-gift-card-action .wbh-lucide-icon {
+            transform: translateX(3px);
         }
     }
 
@@ -731,7 +763,7 @@
             white-space: normal;
             text-align: left;
             line-height: 1.3;
-            transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.1s ease, border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 
             .wbh-price-label {
                 flex: 1 1 auto;
@@ -743,6 +775,15 @@
             &:hover {
                 border-color: var(--wbh-gift-primary);
                 color: var(--wbh-gift-primary);
+            }
+
+            &:active {
+                transform: scale(0.98); // Emil Kowalski: tactile feel
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--wbh-gift-primary);
+                outline-offset: 2px;
             }
 
             &.is-active {
@@ -757,7 +798,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.375rem;
-            min-height: 40px;
+            min-height: 44px; // Vercel A11y: touch target >= 44px
             padding: 0.375rem 0.625rem;
             border-radius: 8px;
             border: 1px solid var(--wbh-gift-border);
@@ -766,10 +807,19 @@
             text-decoration: none;
             font-size: 0.8125rem;
             font-weight: 500;
-            transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.1s ease, border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 
             &:hover {
                 border-color: var(--wbh-gift-primary);
+            }
+
+            &:active {
+                transform: scale(0.97); // Emil Kowalski: physical button feel
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--wbh-gift-primary);
+                outline-offset: 2px;
             }
 
             &.is-active {

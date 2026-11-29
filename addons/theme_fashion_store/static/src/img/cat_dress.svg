@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="dressBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F5F2"/>
+      <stop offset="100%" stop-color="#E7DFD5"/>
+    </linearGradient>
+    <filter id="shadowD" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#111111" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#dressBg)"/>
+  <rect x="30" y="30" width="390" height="540" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.08"/>
+  <g filter="url(#shadowD)" transform="translate(100, 100)">
+    <!-- Minimalist Midi Dress Silhouette -->
+    <!-- Straps / Neckline -->
+    <path d="M 85 45 L 80 80 L 100 80 L 105 45 Z" fill="#4A443E"/>
+    <path d="M 165 45 L 170 80 L 150 80 L 145 45 Z" fill="#4A443E"/>
+    <!-- Bodice -->
+    <path d="M 80 80 Q 125 100 170 80 L 165 170 Q 125 180 85 170 Z" fill="#3D3732"/>
+    <!-- Flowing Skirt Flare -->
+    <path d="M 85 170 Q 125 180 165 170 L 220 330 Q 125 345 30 330 Z" fill="#332E29"/>
+    <!-- Pleat fold shadows -->
+    <path d="M 125 180 L 115 338 L 135 338 Z" fill="#292521" fill-opacity="0.6"/>
+  </g>
+  <text x="225" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#7A695B">CATEGORY 03</text>
+  <text x="225" y="490" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5" fill="#111111">VÁY &amp; ĐẦM MIDI</text>
+  <text x="225" y="515" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#5C5C5C">Dáng rủ tự nhiên · Thanh lịch dạo phố</text>
+</svg>

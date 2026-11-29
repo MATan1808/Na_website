@@ -3,12 +3,21 @@
 
 {
     'name': 'Theme Web 1 — Manh Dao Dao (Boku no Hero Academia Anime Goods Shop)',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện Manh Dao Dao - Boku no Hero Academia Anime Goods Shop chuẩn Upgrade-Safe Odoo 19.0 Community',
     'description': """
 Theme Web 1 — Manh Dao Dao — Changelog
 ======================================
+
+v19.0.1.6.0 (2026-11-29)
+------------------------
+- [IMPROVE] Nâng cấp trải nghiệm người dùng theo Taste Skill (Leonxlnx), Emil Kowalski và Vercel A11y Guidelines:
+  - Loại bỏ caption lặp lại thừa trong hero snippet s_gift_hero.xml theo Taste Rule 1.
+  - Loại bỏ cấu trúc faux button <span class="btn"> lồng bên trong thẻ <a href> trong s_gift_featured_grid.xml theo Vercel Web Guidelines.
+  - Tích hợp hiệu ứng nâng thẻ 2px (translateY(-2px)) khi hover và trượt icon mũi tên translateX(3px).
+  - Bổ sung phản hồi xúc giác :active { transform: scale(0.97); } (100ms) trên các nút bấm, bộ lọc giá và tags.
+  - Vùng chạm mobile đạt chuẩn tối thiểu 44px x 44px (min-height: 44px) và giới hạn dòng đọc hero lead max-width: 65ch.
 
 v19.0.1.5.0 (2026-11-29)
 ------------------------

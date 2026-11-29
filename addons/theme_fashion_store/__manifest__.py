@@ -3,12 +3,21 @@
 
 {
     'name': 'Theme Web 2 — Cửa Hàng Thời Trang (Quần Áo & Lookbook)',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.5.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện tối giản phong cách Editorial & Lookbook dành riêng cho Web 2 Thời trang (Odoo 19.0 Community)',
     'description': """
 Theme Web 2 — Cửa Hàng Thời Trang (Quần Áo & Lookbook) — Changelog
 ==================================================================
+
+v19.0.1.5.0 (2026-11-29)
+------------------------
+- [IMPROVE] Áp dụng chuẩn quốc tế Anti UI Slop, Taste Skill (Leonxlnx), Emil Kowalski và Vercel A11y Guidelines:
+  - Tạo 8 vector SVG tối giản chuẩn studio (lookbook_hero.svg, 4 danh mục cat_*.svg, 3 lookbook look_*.svg), xóa bỏ hoàn toàn wireframe boxes và blank gradient placeholder.
+  - Chuẩn hóa Lucide SVG (arrow-right), xóa bỏ ký tự mũi tên thô Unicode (→).
+  - Tích hợp phản hồi cơ học xúc giác (tactile micro-interactions) :active { transform: scale(0.97); } (100ms) trên các nút bấm, size pills, wishlist icon.
+  - Nâng nhẹ thẻ 2px (translateY(-2px)) khi hover và zoom ảnh 1.03x có overflow: hidden.
+  - Đảm bảo vùng chạm mobile đạt >= 44px x 44px, viền lấy nét trợ năng :focus-visible { outline: 2px solid; outline-offset: 2px; } và độ dài dòng đọc tối ưu max-width: 65ch.
 
 v19.0.1.4.0 (2026-11-29)
 ------------------------

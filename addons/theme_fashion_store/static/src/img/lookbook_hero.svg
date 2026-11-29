@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F5F3"/>
+      <stop offset="50%" stop-color="#EAE4DC"/>
+      <stop offset="100%" stop-color="#D9CEC2"/>
+    </linearGradient>
+    <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="fabricGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7A695B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#7A695B" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#111111" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="600" height="800" fill="url(#bgGrad)"/>
+
+  <!-- Architectural Studio Panels (Minimalist Lookbook Setting) -->
+  <rect x="60" y="60" width="480" height="680" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.1"/>
+  <rect x="80" y="80" width="440" height="640" fill="#FFFFFF" fill-opacity="0.6"/>
+
+  <!-- Aesthetic Editorial Watermark / Typography -->
+  <text x="100" y="140" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="4" fill="#7A695B">EDITION NO. 01 / AUTUMN-WINTER</text>
+  <text x="100" y="165" font-family="'Plus Jakarta Sans', sans-serif" font-size="28" font-weight="700" letter-spacing="-1" fill="#111111">ESSENTIAL SILHOUETTE</text>
+  <line x1="100" y1="185" x2="220" y2="185" stroke="#7A695B" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Minimalist Figure / Tailored Suit Silhouette -->
+  <g filter="url(#softShadow)" transform="translate(140, 210)">
+    <!-- Body Shadow Base -->
+    <ellipse cx="160" cy="510" rx="140" ry="20" fill="#111111" fill-opacity="0.08"/>
+
+    <!-- Trousers / Quần ống suông -->
+    <path d="M 115 280 L 95 490 L 150 490 L 160 330 L 170 490 L 225 490 L 205 280 Z" fill="#2E2B28"/>
+    <!-- Trousers Crease Lines -->
+    <line x1="122" y1="310" x2="122" y2="485" stroke="#44413D" stroke-width="1.5"/>
+    <line x1="198" y1="310" x2="198" y2="485" stroke="#44413D" stroke-width="1.5"/>
+
+    <!-- Shoes -->
+    <path d="M 90 490 C 85 490 80 500 95 505 L 150 505 C 155 500 152 490 150 490 Z" fill="#111111"/>
+    <path d="M 170 490 C 168 490 165 500 170 505 L 225 505 C 235 500 230 490 225 490 Z" fill="#111111"/>
+
+    <!-- Inner Linen Shirt -->
+    <path d="M 130 90 L 190 90 L 180 230 L 140 230 Z" fill="#F8F6F0"/>
+    <path d="M 160 90 L 155 160 L 165 160 Z" fill="#EAE4DC"/>
+
+    <!-- Oversized Minimal Blazer -->
+    <path d="M 125 80 L 70 120 L 60 290 L 110 300 L 125 180 L 135 290 L 185 290 L 195 180 L 210 300 L 260 290 L 250 120 L 195 80 Z" fill="url(#coatGrad)"/>
+
+    <!-- Lapels -->
+    <path d="M 125 80 L 160 170 L 140 180 L 110 110 Z" fill="#1A1A1A"/>
+    <path d="M 195 80 L 160 170 L 180 180 L 210 110 Z" fill="#1F1F1F"/>
+
+    <!-- Minimalist Head & Neck -->
+    <path d="M 148 50 L 148 85 L 172 85 L 172 50 Z" fill="#E5D6C5"/>
+    <ellipse cx="160" cy="40" rx="20" ry="26" fill="#D9C2AA"/>
+    <!-- Hair -->
+    <path d="M 140 35 C 140 12 180 12 180 35 C 180 42 176 46 176 46 L 144 46 Z" fill="#1A1817"/>
+  </g>
+
+  <!-- Editorial Metadata Bottom Badge -->
+  <g transform="translate(100, 680)">
+    <text x="0" y="0" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" letter-spacing="2" fill="#111111">FORM &amp; FUNCTION</text>
+    <text x="0" y="16" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#7A695B">Chất liệu tự nhiên · Tối giản · Bền vững</text>
+    <text x="400" y="16" text-anchor="end" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#111111">LOOKBOOK 2026</text>
+  </g>
+</svg>

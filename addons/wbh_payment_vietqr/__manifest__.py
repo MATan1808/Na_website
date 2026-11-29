@@ -1,13 +1,20 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Payment VietQR & COD Rules',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'category': 'Accounting/Payment Providers',
     'sequence': 355,
     'summary': 'Chuyển khoản trước VietQR / QR riêng chủ shop, Upload ảnh bill CK bảo mật và tắt COD trên Web 1 thuần Odoo 19.0 Community.',
     'description': """
 WBH Payment VietQR & COD Rules — Changelog
 ==========================================
+
+v19.0.1.3.0 (2026-11-29)
+------------------------
+- [IMPROVE] Áp dụng chuẩn Emil Kowalski & Anti UI Slop cho giao diện thanh toán VietQR:
+  - Bổ sung tabular-nums (font-variant-numeric: tabular-nums) cho mã số tài khoản, mã thanh toán và số tiền để các chữ số căn chỉnh hoàn hảo.
+  - Tích hợp hiệu ứng cơ học khi bấm nút :active { transform: scale(0.96); } và đường viền lấy nét trợ năng :focus-visible.
+  - Bổ sung hiệu ứng tải động shimmer skeleton cho mã QR trong lúc tạo ảnh hoặc chờ nạp dữ liệu.
 
 v19.0.1.2.0 (2026-11-28)
 ------------------------

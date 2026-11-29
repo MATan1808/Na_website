@@ -19,44 +19,40 @@
                     <div class="col-6 col-lg-3">
                         <a href="/shop?search=%C3%81o" class="wbh-fashion-cat-card d-block text-decoration-none">
                             <div class="wbh-fashion-cat-frame wbh-ratio-3x4">
-                                <div class="wbh-fashion-cat-visual d-flex flex-column align-items-center justify-content-center p-3">
-                                    <span class="wbh-fashion-cat-code text-uppercase">01</span>
-                                    <span class="wbh-fashion-cat-label fw-semibold">Áo</span>
-                                    <span class="wbh-fashion-cat-sub small">Áo thun · Sơ mi · Khoác</span>
-                                </div>
+                                <img src="/theme_fashion_store/static/src/img/cat_shirt.svg"
+                                     alt="Danh mục Áo thời trang tối giản"
+                                     class="wbh-fashion-cat-img w-100 h-100 object-fit-cover"
+                                     loading="lazy"/>
                             </div>
                         </a>
                     </div>
                     <div class="col-6 col-lg-3">
                         <a href="/shop?search=Qu%E1%BA%A7n" class="wbh-fashion-cat-card d-block text-decoration-none">
                             <div class="wbh-fashion-cat-frame wbh-ratio-3x4">
-                                <div class="wbh-fashion-cat-visual d-flex flex-column align-items-center justify-content-center p-3">
-                                    <span class="wbh-fashion-cat-code text-uppercase">02</span>
-                                    <span class="wbh-fashion-cat-label fw-semibold">Quần</span>
-                                    <span class="wbh-fashion-cat-sub small">Jeans · Ống rộng · Short</span>
-                                </div>
+                                <img src="/theme_fashion_store/static/src/img/cat_trousers.svg"
+                                     alt="Danh mục Quần tây &amp; Jeans ống rộng"
+                                     class="wbh-fashion-cat-img w-100 h-100 object-fit-cover"
+                                     loading="lazy"/>
                             </div>
                         </a>
                     </div>
                     <div class="col-6 col-lg-3">
                         <a href="/shop?search=V%C3%A1y" class="wbh-fashion-cat-card d-block text-decoration-none">
                             <div class="wbh-fashion-cat-frame wbh-ratio-3x4">
-                                <div class="wbh-fashion-cat-visual d-flex flex-column align-items-center justify-content-center p-3">
-                                    <span class="wbh-fashion-cat-code text-uppercase">03</span>
-                                    <span class="wbh-fashion-cat-label fw-semibold">Váy &amp; Đầm</span>
-                                    <span class="wbh-fashion-cat-sub small">Dạo phố · Thanh lịch</span>
-                                </div>
+                                <img src="/theme_fashion_store/static/src/img/cat_dress.svg"
+                                     alt="Danh mục Váy &amp; Đầm Midi thanh lịch"
+                                     class="wbh-fashion-cat-img w-100 h-100 object-fit-cover"
+                                     loading="lazy"/>
                             </div>
                         </a>
                     </div>
                     <div class="col-6 col-lg-3">
                         <a href="/shop?search=Set" class="wbh-fashion-cat-card d-block text-decoration-none">
                             <div class="wbh-fashion-cat-frame wbh-ratio-3x4">
-                                <div class="wbh-fashion-cat-visual d-flex flex-column align-items-center justify-content-center p-3">
-                                    <span class="wbh-fashion-cat-code text-uppercase">04</span>
-                                    <span class="wbh-fashion-cat-label fw-semibold">Set Đồ</span>
-                                    <span class="wbh-fashion-cat-sub small">Phối sẵn · Lookbook</span>
-                                </div>
+                                <img src="/theme_fashion_store/static/src/img/cat_set.svg"
+                                     alt="Danh mục Set phối sẵn Lookbook"
+                                     class="wbh-fashion-cat-img w-100 h-100 object-fit-cover"
+                                     loading="lazy"/>
                             </div>
                         </a>
                     </div>
