@@ -10,6 +10,20 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.12 (2026-11-29)
+
+### Kiểm Toán & Tinh Chỉnh Unslopping Toàn Diện Giao Diện 2 Cửa Hàng (9 Passes)
+- `[REFACTOR]` **Làm Sạch Dấu Hiệu Slop Trên Web 1 Manh Dao Dao (`theme_gift_store` `v19.0.1.9.0`)**:
+  - Loại bỏ hoàn toàn 4 ký tự trang trí `✦` và emoji thừa `🍊` trong nội dung mô tả vòng xoay 3D.
+  - Thay thế toàn bộ icon `sparkles` vô cớ bằng các icon công năng chuẩn xác (`camera` cho ảnh thật, `box` cho 3D, `shapes` cho figure, `tag` cho nhãn, `arrow-right` cho nút CTA).
+  - Làm phẳng nút FAB tư vấn: Xóa bỏ `linear-gradient` và đổ bóng màu, chuyển sang nền phẳng `--wbh-gift-primary: #2563EB` với bóng đổ trung tính `0 4px 16px rgba(15, 23, 42, 0.18)` đạt tỷ lệ tương phản WCAG 5.18:1.
+- `[IMPROVE]` **Tinh Chỉnh Polish Web 2 Thời Trang Editorial (`theme_fashion_store` `v19.0.1.6.0`)**:
+  - Chuyển khẩu hiệu thương hiệu trên thanh Topbar từ `text-uppercase` sang Sentence case tự nhiên, giữ trọn nhịp đọc thanh lịch và chuẩn mực.
+- `[TEST]` **Xác Minh Tự Động 100% Cú Pháp XML & Bộ Tiêu Chí Unslop Checklist**:
+  - Toàn bộ 7 file XML QWeb snippet/templates được phân tích cú pháp bằng Python `xml.etree.ElementTree`, đạt kết quả **100% PASS**.
+
+---
+
 ## v0.4.11 (2026-11-29)
 
 ### Triển Khai Trọn Bộ Tính Năng Bán Hàng Trực Tuyến Thiết Yếu (Mã Giảm Giá Thực Tế, Đánh Giá 5 Sao, Tra Cứu Đơn Hàng Vãng Lai & 4 Trang Chính Sách TMĐT)

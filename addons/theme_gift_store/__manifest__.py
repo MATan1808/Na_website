@@ -3,12 +3,19 @@
 
 {
     'name': 'Theme Web 1 — Manh Dao Dao (Boku no Hero Academia Anime Goods Shop)',
-    'version': '19.0.1.8.0',
+    'version': '19.0.1.9.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện Manh Dao Dao - Boku no Hero Academia Anime Goods Shop chuẩn Upgrade-Safe Odoo 19.0 Community',
     'description': """
 Theme Web 1 — Manh Dao Dao — Changelog
 ======================================
+
+v19.0.1.9.0 (2026-11-29)
+------------------------
+- [REFACTOR] Tinh chỉnh toàn diện giao diện theo bộ tiêu chuẩn Unslopping (9 passes):
+  - Xóa bỏ triệt để các ký tự trang trí `✦` và emoji thừa `🍊` trong nội dung mô tả, giữ copy điềm tĩnh và chân thực.
+  - Loại bỏ các icon `sparkles` vô cớ trong nút bấm và kicker; thay bằng icon công năng chuẩn xác (`camera`, `box`, `shapes`, `tag`, `arrow-right`).
+  - Làm phẳng nút FAB tư vấn, xóa bỏ `linear-gradient` và đổ bóng màu, chuyển sang nền phẳng `#2563EB` và đổ bóng trung tính mềm mại `0 4px 16px rgba(15, 23, 42, 0.18)` đạt tương phản WCAG 5.18:1.
 
 v19.0.1.8.0 (2026-11-29)
 ------------------------

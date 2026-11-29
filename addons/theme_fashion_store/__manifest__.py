@@ -3,12 +3,16 @@
 
 {
     'name': 'Theme Web 2 — Cửa Hàng Thời Trang (Quần Áo & Lookbook)',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện tối giản phong cách Editorial & Lookbook dành riêng cho Web 2 Thời trang (Odoo 19.0 Community)',
     'description': """
 Theme Web 2 — Cửa Hàng Thời Trang (Quần Áo & Lookbook) — Changelog
 ==================================================================
+
+v19.0.1.6.0 (2026-11-29)
+------------------------
+- [IMPROVE] Tinh chỉnh Unslop Polish: Chuyển khẩu hiệu topbar sang Sentence case tự nhiên, giữ trọn nhịp đọc thanh lịch và điềm tĩnh của phong cách Editorial tối giản.
 
 v19.0.1.5.0 (2026-11-29)
 ------------------------
