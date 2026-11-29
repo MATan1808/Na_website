@@ -10,6 +10,40 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.7 (2026-11-29)
+
+### Triển Khai Hoàn Thiện Toàn Diện Cửa Hàng 2: Thời Trang & Lookbook (Editorial Storefront)
+- `[NEW]` **Hệ thống Blog & Lookbook Web 2 (`wbh_core` `v19.0.1.5.0`, `addons/wbh_core/data/blog_data.xml`)**:
+  - Hoàn thiện chuyên mục Blog `blog_fashion_store` với tên thương hiệu **`Lookbook & Xu Hướng Thời Trang`** gán riêng cho Website ID 3 (`website_fashion_store`).
+  - Bổ sung 2 Thẻ phân loại chuyên ngành thời trang: `Cẩm Nang & Xu Hướng` (`tag_fashion_guide`) và `Bảng Size & Đo Đạc` (`tag_fashion_size`).
+  - Nạp 4 bài viết chuyên sâu chuẩn SEO & phong cách tối giản:
+    1. *Lookbook Mùa Mới: Nghệ Thuật Phối Đồ Streetwear & Oversize Tối Giản* (bảng màu trung tính, tỷ lệ trên rộng - dưới đứng form, 3 gợi ý looks mẫu).
+    2. *Bảng Size Chuẩn & Hướng Dẫn Đo Thông Số Cơ Thể Khi Mua Quần Áo Online* (bảng thông số chi tiết Áo Boxy & Quần Ống Rộng, cách đo ngực, dài áo, eo, mông, dài quần).
+    3. *Bí Quyết Giặt & Bảo Quản Áo Thun Cotton 100% 250gsm Không Co Rút, Xù Lông* (nhiệt độ giặt < 30°C, lộn trái, phơi ngang thân áo chống dão cổ, ủi mặt trái).
+    4. *Phong Cách Thời Trang Unisex: Xu Hướng Mặc Đẹp Tự Do Của Giới Trẻ* (thời trang phi giới tính, ưu điểm form boxy tôn dáng, xây dựng tủ đồ con nhộng Capsule Wardrobe).
+- `[NEW]` **Danh mục 8 sản phẩm thời trang mẫu chuẩn phong cách Editorial (`addons/wbh_core/scripts/seed_fashion_products.py`)**:
+  - Nạp đồng bộ 8 dòng sản phẩm thời trang phong cách tối giản gán đích danh `website_id=3`, `wbh_store_scope='fashion'` và `is_storable=True`:
+    1. `FSH-TS-001`: Áo Thun Cotton 250gsm Form Oversize Tối Giản Basic (250.000đ / so sánh 320.000đ - 8 biến thể S/M/L/XL, Đen/Trắng/Be).
+    2. `FSH-JN-001`: Quần Jeans Ống Rộng Unisex Retro Vintage Wash (380.000đ / so sánh 460.000đ - 3 biến thể S/M/L, Xanh Navy/Đen).
+    3. `FSH-SET-001`: Set Đồ Phối Sẵn Summer Lookbook 01 (Áo Boxy + Quần Short) (490.000đ / so sánh 600.000đ - 2 biến thể M/L, Be/Đen).
+    4. `FSH-HD-001`: Áo Khoác Zip Hoodie Heavyweight Nỉ Chân Cua 400gsm (450.000đ / so sánh 550.000đ - 9 biến thể M/L/XL, Đen/Xám/Navy).
+    5. `FSH-SH-001`: Áo Sơ Mi Cuban Collar Dệt Tổ Ong Thoáng Mát Form Boxy (320.000đ / so sánh 390.000đ - 9 biến thể M/L/XL, Be/Trắng/Navy).
+    6. `FSH-JK-001`: Áo Khoác Gió Bomber Vintage 2 Lớp Chống Nước Nhẹ (520.000đ / so sánh 650.000đ - 9 biến thể M/L/XL, Đen/Nâu Cacao/Navy).
+    7. `FSH-PA-001`: Quần Cargo Parachute Pants Ống Rộng Dây Rút Gấu Chun (390.000đ / so sánh 480.000đ - 12 biến thể S/M/L/XL, Đen/Xám/Be).
+    8. `FSH-SH-002`: Quần Sweat Shorts Cotton Nỉ Chân Cua Lưng Thun Dạo Phố (220.000đ / so sánh 280.000đ - 12 biến thể S/M/L/XL, Đen/Xám/Be).
+  - Tự động sinh đầy đủ 64 biến thể kết hợp Color Swatch & Size pills, thiết lập giá bán, giá so sánh gạch ngang và nạp tồn kho thực tế vào `WH/Stock`.
+- `[NEW]` **Giao diện SCSS Blog & Lookbook Editorial (`theme_fashion_store` `v19.0.1.4.0`, `theme_fashion.scss`)**:
+  - Định dạng `.o_wblog_index`, `.o_wblog_post_card`, `.o_wblog_post_page`, `.wbh-fashion-blog-article` chuẩn phong cách Editorial:
+    - Nền giấy ngà `#F5F5F3`, thẻ card bo góc sắc nét 2px (`border-radius: 2px`), viền mỏng `#EAEAEA`, hover border màu đen than `#111111` kèm đổ bóng nhẹ.
+    - Typography `Plus Jakarta Sans` & `Inter`, tỷ lệ khung hình Lookbook 3:4, hộp cẩm nang bảo quản và bảng kích thước size chuẩn xưởng may.
+- `[IMPROVE]` **Chuẩn hóa Menu điều hướng tiếng Việt & Phân giải Domain độc lập**:
+  - Nâng cấp `post_init_hook` (`addons/wbh_core/__init__.py`) tự động đồng bộ 5 menu chuẩn 100% tiếng Việt cho Web 2: `Trang Chủ`, `Cửa Hàng Thời Trang`, `Lookbook Editorial` (`/lookbook`), `Xu Hướng & Cẩm Nang` (`/blog`), `Liên Hệ` (`/contactus`).
+  - Cấu hình domain phân giải độc lập trên Odoo Multi-Website: Web 1 (`http://localhost:1901`) và Web 2 (`http://fashion.localhost:1901`).
+- `[TEST]` **Bộ 10 Test Cases kiểm thử tự động toàn diện Web 2 (`addons/wbh_core/scripts/test_web2_suite.py`)**:
+  - Kiểm thử đạt 10/10 test cases PASS (100%): Trang chủ Web 2, Danh mục /shop 8 SP, Trang Lookbook độc lập, Danh sách bài viết Blog, Trang chi tiết Blog, PDP chi tiết SP, Quản lý kho hàng & Quants, Cách ly bảo mật tài khoản `specific_user_account=True`, Menu Navbar 5 mục tiếng Việt, Hồi quy cách ly 100% Web 1 Manh Dao Dao.
+
+---
+
 ## v0.4.6 (2026-11-29)
 
 ### Kiểm Toán Toàn Diện & Chuẩn Hóa 100% Giao Diện Tiếng Việt (UI Localization & Layout Audit)

@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.5.0',
     'category': 'Website/Website',
     'summary': 'Hạ tầng lõi Multi-Website thuần Odoo 19.0 Community cho 2 cửa hàng Quà tặng & Thời trang.',
     'description': """
 WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang — Changelog
 ================================================================
+
+v19.0.1.5.0 (2026-11-29)
+------------------------
+- [NEW] Hoàn thiện hệ thống Blog Lookbook cho Web 2 Thời Trang (`blog_fashion_store`): Nạp 4 bài viết chuyên sâu chuẩn SEO & phong cách tối giản (Lookbook mùa mới streetwear & oversize, Bảng size chuẩn & hướng dẫn tự đo, Bí quyết bảo quản áo thun cotton 100% 250gsm, Phong cách thời trang Unisex phi giới tính).
+- [NEW] Xây dựng danh mục 8 sản phẩm thời trang mẫu chuẩn Editorial (Heavyweight Tees, Zip Hoodies, Cuban Shirts, Vintage Bombers, Retro Wide Jeans, Parachute Pants, Sweat Shorts, Lookbook Sets) đầy đủ biến thể Size & Màu sắc cho Web 2.
 
 v19.0.1.4.0 (2026-11-29)
 ------------------------

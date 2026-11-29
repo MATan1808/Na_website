@@ -1,7 +1,10 @@
 # LỘ TRÌNH PHÁT TRIỂN & THEO DÕI TIẾN ĐỘ — 4 GIAI ĐOẠN (`web_ban_hang`)
 
-> **Thương hiệu triển khai**: **Manh Dao Dao — Anime Goods & Quà Tặng** *(hệ sinh thái Multi-Website Odoo 19.0 Community LGPL-3)*  
-> **Phiên bản tài liệu**: `v0.4.5` · **Cập nhật lần cuối**: `2026-11-29`  
+> **Thương hiệu triển khai**:  
+> - **Web 1**: **Manh Dao Dao — Anime Goods & Quà Tặng** (`http://localhost:1901`)  
+> - **Web 2**: **Cửa Hàng Thời Trang — Quần Áo & Lookbook** (`http://fashion.localhost:1901`)  
+> *(Hệ sinh thái Multi-Website Odoo 19.0 Community LGPL-3, cách ly 100%)*  
+> **Phiên bản tài liệu**: `v0.4.7` · **Cập nhật lần cuối**: `2026-11-29`  
 > **Môi trường đang chạy live**: Local Server `http://100.64.56.52:1901` (LAN: `http://192.168.1.37:1901`)  
 > **Repository GitHub**: `https://github.com/MATan1808/Na_website.git` (nhánh `main`)  
 > **Bộ công cụ UI/UX chuẩn (`360-frontend-polish`)**: `GSAP 3.15.1 (ScrollTrigger)` · `Lucide 1.82.0` · `Impeccable 4.11.1` · `Front-End Checklist` · `UI UX Pro Max`
@@ -60,6 +63,14 @@
   - Tự động gắn menu **`Cẩm Nang Otaku`** và **`Lookbook & Blog`** trên Top Menu điều hướng.
   - Nạp 4 bài viết thực tế chuẩn SEO: *Hướng dẫn tắm doll bông 20cm, Bảng thuật ngữ Anime Goods (df/mddf/keep), Phân biệt card bo góc thật/giả, Quy định quay video unbox*.
   - Định dạng giao diện Blog theo chuẩn Blue-Black Design System: thẻ card bo tròn 12px, hover lift, header banner tối màu, typography đạt WCAG AA >= 4.5:1.
+- [x] **Triển khai hoàn thiện Cửa Hàng 2 Thời Trang & Lookbook Editorial (`v0.4.7`)**:
+  - Tên cửa hàng & domain local: **`Cửa Hàng Thời Trang — Quần Áo & Lookbook`** 👉 `http://fashion.localhost:1901/`.
+  - Danh mục 8 sản phẩm thời trang mẫu chuẩn phong cách Editorial (`FSH-TS-001` đến `FSH-SH-002`) đầy đủ 64 biến thể S/M/L/XL, Color Swatch, giá bán, giá so sánh gạch ngang và tồn kho thực tế `WH/Stock`.
+  - Hệ thống Blog Lookbook 4 bài viết chuyên sâu: Phối đồ Streetwear & Oversize tối giản, Bảng size chuẩn & tự đo tại nhà, Bí quyết giặt áo cotton 250gsm, Phong cách Unisex phi giới tính.
+  - Trang độc lập `/lookbook` tích hợp 3 khối kéo-thả: Hero Lookbook, Dải danh mục thời trang và Lưới Editorial 3:4.
+  - Tinh chỉnh SCSS phong cách Editorial trong `theme_fashion.scss`: Bo góc sắc nét 2px, thẻ bài viết hover đổ bóng nhẹ, typography Plus Jakarta Sans & Inter.
+  - Chuẩn hóa Menu điều hướng 100% tiếng Việt: `Trang Chủ`, `Cửa Hàng Thời Trang`, `Lookbook Editorial`, `Xu Hướng & Cẩm Nang`, `Liên Hệ`.
+  - Bộ 10 Test Cases tự động kiểm thử độc lập (`addons/wbh_core/scripts/test_web2_suite.py`) đạt 10/10 PASS (100%).
 - [x] **Kiểm thử trọn vẹn thao tác CRUD** (Tạo mới ➜ Sửa giá/ảnh ➜ Ẩn/Hiện ➜ Lưu trữ & Xóa nháp + Unit tests) trên môi trường Docker cô lập.
 
 ---

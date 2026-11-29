@@ -28,6 +28,16 @@
         <field name="color" eval="5"/>
     </record>
 
+    <record id="tag_fashion_guide" model="blog.tag">
+        <field name="name">Cẩm Nang Phối Đồ</field>
+        <field name="color" eval="6"/>
+    </record>
+
+    <record id="tag_fashion_size" model="blog.tag">
+        <field name="name">Bảng Size &amp; Bảo Quản</field>
+        <field name="color" eval="7"/>
+    </record>
+
     <!-- ===================================================================== -->
     <!-- 2. ĐỊNH NGHĨA BLOG CHO TỪNG WEBSITE (WEB 1 & WEB 2)                   -->
     <!-- ===================================================================== -->
@@ -336,6 +346,293 @@
 
     <div class="alert alert-warning border-0 rounded-3 mt-4">
         <strong>⚠️ Lưu ý về hàng mddf:</strong> Vì đặc thù goods anime nhập khẩu (card, can badge), các vết lỗi nhỏ (mddf) khó tránh khỏi từ khâu sản xuất shop sẽ luôn note rõ trên web. Mong các bạn thông cảm và đọc kỹ mô tả trước khi chốt đơn nha!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 4. BỐN BÀI VIẾT LOOKBOOK & THỜI TRANG CHO WEB 2 (BLOG.POST)           -->
+    <!-- ===================================================================== -->
+
+    <!-- BÀI 1: LOOKBOOK MÙA MỚI - STREETWEAR & OVERSIZE TỐI GIẢN -->
+    <record id="blog_post_fashion_lookbook_seasonal" model="blog.post">
+        <field name="name">Lookbook Mùa Mới: Nghệ Thuật Phối Đồ Streetwear &amp; Oversize Tối Giản</field>
+        <field name="subtitle">Khám phá công thức layer trang phục, bảng màu trung tính và cách chọn form boxy fit tôn dáng</field>
+        <field name="blog_id" ref="wbh_core.blog_fashion_store"/>
+        <field name="website_id" ref="wbh_core.website_fashion_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_fashion_lookbook'), ref('tag_fashion_guide')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc4", "background-image": "none", "opacity": "0.2", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Làm sao để diện phong cách streetwear và oversize phóng khoáng mà vẫn giữ được nét thanh lịch tối giản? Xem ngay gợi ý lookbook phối đồ cực chất từ Web Thời Trang!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article wbh-fashion-blog-article">
+    <p class="lead text-dark fw-medium">
+        Streetwear hiện đại không nhất thiết phải cầu kỳ hay rực rỡ sắc màu. Xu hướng mới tập trung vào những đường cắt may tối giản, phom dáng rộng rãi có cấu trúc (boxy fit) và bảng màu trung tính bền vững qua thời gian. Cùng khám phá 3 công thức phối đồ chủ đạo trong bộ sưu tập Lookbook mùa mới!
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Bảng Màu Trung Tính 3 Sắc Độ: Đen Than, Be Cát &amp; Xám Đá</h3>
+    <p>
+        Bí quyết để set đồ oversize trông luôn gọn gàng và cao cấp là giới hạn số lượng màu sắc trên cơ thể không quá 3 tông. Sự kết hợp giữa tông đen than (Ink Black #111111), be cát tự nhiên (Sand Beige #C8B6A6) và xám đá nhẹ nhàng (Stone Gray #F5F5F3) tạo nên chiều sâu thị giác mà không gây rối mắt:
+    </p>
+    <div class="row g-3 my-2">
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <span class="badge bg-dark mb-2">Look 01</span>
+                <h6 class="fw-bold text-dark">Monochrome Tối Giản</h6>
+                <p class="small text-muted mb-0">Áo thun Cotton 250gsm đen phối cùng Quần Jeans ống rộng wash xám đen và giày sneaker retro tối màu.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <span class="badge bg-secondary mb-2">Look 02</span>
+                <h6 class="fw-bold text-dark">Earth Tone Thanh Lịch</h6>
+                <p class="small text-muted mb-0">Áo sơ mi Cuban collar màu kem be khoác ngoài áo thun trắng trơn, phối cùng Quần Parachute xám đá.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <span class="badge bg-dark mb-2">Look 03</span>
+                <h6 class="fw-bold text-dark">Layer Đa Tầng</h6>
+                <p class="small text-muted mb-0">Áo Zip Hoodie nỉ chân cua 400gsm khoác ngoài áo thun basic, kết hợp Quần Sweat Shorts và tất cao cổ.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Quy Tắc Cân Bằng Tỷ Lệ: "Trên Rộng - Dưới Đứng Form"</h3>
+    <p>
+        Một lỗi phổ biến khi mặc đồ oversize là diện toàn bộ các món đồ quá thụng khiến cơ thể bị "nuốt chửng". Hãy áp dụng quy tắc tỷ lệ vàng:
+    </p>
+    <ul class="list-unstyled ps-3">
+        <li class="mb-2"><strong>Áo Boxy Fit:</strong> Chiều dài áo vừa chạm ngang hông, vai hạ nhẹ (drop-shoulder) nhưng thân áo có độ suông đứng, không bị rũ hay nhăn nhúm.</li>
+        <li class="mb-2"><strong>Quần Ống Suông / Dây Rút:</strong> Quần jeans hoặc parachute có độ rộng ống từ 22–26cm, gấu quần vừa phủ nhẹ mu bàn chân tạo nếp gấp tự nhiên.</li>
+        <li class="mb-2"><strong>Phụ Kiện Tinh Tế:</strong> Một chiếc túi tote canvas mộc, đồng hồ dây da tối giản hoặc mũ lưỡi trai cùng tông màu sẽ hoàn thiện set đồ hoàn hảo.</li>
+    </ul>
+
+    <div class="alert alert-secondary border-0 rounded-2 mt-4 p-3 bg-light">
+        <strong>💡 Gợi ý từ Stylist:</strong> Để thử ngay các set đồ trong Lookbook, bạn có thể ghé mục <a href="/shop" class="fw-bold text-dark text-decoration-underline">Cửa Hàng Thời Trang</a> hoặc xem trang <a href="/lookbook" class="fw-bold text-dark text-decoration-underline">Lookbook Editorial</a> để chọn mua theo set phối sẵn nhé!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- BÀI 2: BẢNG SIZE CHUẨN & HƯỚNG DẪN ĐO -->
+    <record id="blog_post_fashion_size_guide" model="blog.post">
+        <field name="name">Bảng Size Chuẩn &amp; Hướng Dẫn Đo Thông Số Cơ Thể Khi Mua Quần Áo Online</field>
+        <field name="subtitle">Bí quyết đo vòng ngực, dài áo, hạ vai và chọn size S / M / L / XL chuẩn xác không lo đổi trả</field>
+        <field name="blog_id" ref="wbh_core.blog_fashion_store"/>
+        <field name="website_id" ref="wbh_core.website_fashion_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_fashion_size'), ref('tag_fashion_guide')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc4", "background-image": "none", "opacity": "0.2", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Mua quần áo online sợ nhất là không vừa size? Đọc ngay bảng thông số chi tiết và hướng dẫn đo chuẩn từng centimet cho phom dáng Unisex tại shop!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article wbh-fashion-blog-article">
+    <p class="lead text-dark fw-medium">
+        Mua sắm quần áo online trở nên dễ dàng và chuẩn xác hơn bao giờ hết khi bạn nắm rõ các số đo cơ bản của cơ thể. Tại shop, toàn bộ sản phẩm được thiết kế theo phom dáng Unisex phóng khoáng, phù hợp cho cả nam và nữ. Dưới đây là bảng thông số size chi tiết và hướng dẫn tự đo tại nhà.
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Bảng Thông Số Áo Thun &amp; Áo Khoác Unisex (cm)</h3>
+    <div class="table-responsive my-3">
+        <table class="table table-bordered table-hover text-center align-middle bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Size</th>
+                    <th scope="col">Dài áo</th>
+                    <th scope="col">Rộng ngực</th>
+                    <th scope="col">Rộng vai</th>
+                    <th scope="col">Chiều cao gợi ý</th>
+                    <th scope="col">Cân nặng gợi ý</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong class="text-dark">S</strong></td>
+                    <td>68 cm</td>
+                    <td>104 cm</td>
+                    <td>50 cm</td>
+                    <td>1m55 – 1m65</td>
+                    <td>45 – 55 kg</td>
+                </tr>
+                <tr>
+                    <td><strong class="text-dark">M</strong></td>
+                    <td>71 cm</td>
+                    <td>110 cm</td>
+                    <td>52 cm</td>
+                    <td>1m65 – 1m72</td>
+                    <td>55 – 65 kg</td>
+                </tr>
+                <tr>
+                    <td><strong class="text-dark">L</strong></td>
+                    <td>74 cm</td>
+                    <td>116 cm</td>
+                    <td>54 cm</td>
+                    <td>1m72 – 1m78</td>
+                    <td>65 – 75 kg</td>
+                </tr>
+                <tr>
+                    <td><strong class="text-dark">XL</strong></td>
+                    <td>77 cm</td>
+                    <td>122 cm</td>
+                    <td>56 cm</td>
+                    <td>1m78 – 1m85</td>
+                    <td>75 – 88 kg</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Hướng Dẫn 3 Bước Đo Kích Thước Bằng Thước Dây</h3>
+    <ul class="list-unstyled ps-3">
+        <li class="mb-3">
+            <strong>📏 1. Đo Dài Áo:</strong> Đặt thước từ điểm cao nhất của vai (sát chân cổ) kéo thẳng xuống gấu áo.
+        </li>
+        <li class="mb-3">
+            <strong>📏 2. Đo Vòng Ngực:</strong> Vòng thước dây quanh phần nở nhất của ngực, giữ thước song song với mặt đất và thở đều tự nhiên.
+        </li>
+        <li class="mb-3">
+            <strong>📏 3. Đo Chiều Rộng Vai:</strong> Đo khoảng cách giữa hai mút xương vai từ phía sau lưng.
+        </li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Phân Biệt Giữa Regular Fit &amp; Oversize Boxy Fit</h3>
+    <p>
+        Nếu bạn thích mặc vừa vặn người (Regular), bạn có thể lùi 1 size so với bảng gợi ý. Nếu bạn yêu thích phong cách streetwear thụng rộng thoải mái đúng tinh thần Lookbook, hãy giữ nguyên size theo chiều cao và cân nặng chuẩn ở bảng trên!
+    </p>
+
+    <div class="alert alert-secondary border-0 rounded-2 mt-4 p-3 bg-light">
+        <strong>🔄 Cam kết đổi size linh hoạt:</strong> Nếu bạn nhận sản phẩm và mặc chưa ưng ý về độ rộng/dài, shop hỗ trợ đổi size miễn phí trong vòng 7 ngày kể từ khi nhận hàng. Đừng ngần ngại nhắn tin qua khung chat web hoặc Facebook để được hỗ trợ nhé!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- BÀI 3: BÍ QUYẾT BẢO QUẢN ÁO THUN COTTON 100% 250GSM -->
+    <record id="blog_post_fashion_cotton_care" model="blog.post">
+        <field name="name">Bí Quyết Giặt &amp; Bảo Quản Áo Thun Cotton 100% 250gsm Không Co Rút, Xù Lông</field>
+        <field name="subtitle">Quy tắc giặt máy, chọn nhiệt độ nước và cách phơi giữ nguyên form cổ áo bo rib dày dặn</field>
+        <field name="blog_id" ref="wbh_core.blog_fashion_store"/>
+        <field name="website_id" ref="wbh_core.website_fashion_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_fashion_size')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc4", "background-image": "none", "opacity": "0.2", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Đầu tư một chiếc áo thun heavyweight 250gsm chất lượng thì bảo quản thế nào cho bền đẹp qua nhiều năm? Khám phá ngay quy tắc giặt ủi chuẩn xưởng may!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article wbh-fashion-blog-article">
+    <p class="lead text-dark fw-medium">
+        Áo thun cotton định lượng cao 250gsm (Heavyweight Cotton) được giới mộ điệu thời trang ưa chuộng nhờ độ đầm tay, khả năng thấm hút mồ hôi vượt trội và form áo suông đứng tự nhiên. Tuy nhiên, sợi bông tự nhiên nguyên chất đòi hỏi phương pháp chăm sóc đúng cách để duy trì độ mịn mượt và form cổ áo bền bỉ qua hàng trăm lần giặt.
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Bốn Nguyên Tắc Vàng Khi Giặt Áo Thun Dày</h3>
+    <div class="row g-3 my-2">
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">1. Luôn lộn trái áo trước khi giặt</h6>
+                <p class="small text-muted mb-0">Việc lộn mặt trong ra ngoài giúp bề mặt vải bên ngoài hạn chế tối đa ma sát với lồng giặt và các trang phục khác, ngăn ngừa hiện tượng đổ lông hoặc sờn màu.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">2. Giặt ở nhiệt độ nước dưới 30°C</h6>
+                <p class="small text-muted mb-0">Nước nóng làm giãn nở cấu trúc sợi bông tự nhiên dẫn đến co rút kích thước. Hãy luôn chọn chế độ nước lạnh hoặc nước mát khi giặt máy.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">3. Sử dụng túi giặt chuyên dụng</h6>
+                <p class="small text-muted mb-0">Để cổ áo bo thun (rib collar) 2.5cm không bị kéo dão do xoắn vặn trong máy giặt, cho áo vào túi giặt lưới là giải pháp bảo vệ tốt nhất.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">4. Không dùng thuốc tẩy chứa Clo</h6>
+                <p class="small text-muted mb-0">Chất tẩy Clo ăn mòn sợi cotton khiến vải mỏng và ố vàng. Sử dụng nước giặt trung tính và nước xả làm mềm vải dịu nhẹ.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Cách Phơi Áo Nặng Không Bị Dão Cổ &amp; Vai</h3>
+    <p>
+        Áo thun 250gsm khi ngậm nước có trọng lượng tương đối nặng. Nếu bạn dùng móc treo thông thường móc vào cổ áo, sức nặng của nước sẽ kéo giãn phần cổ và vai áo, tạo vết hằn xấu xí ở hai bên cầu vai:
+    </p>
+    <ul class="list-unstyled ps-3">
+        <li class="mb-2"><strong>Cách phơi đúng:</strong> Vắt ngang thân áo qua thanh ngang của móc hoặc phơi trên giàn phơi nằm ngang (lưới phơi đồ phẳng).</li>
+        <li class="mb-2"><strong>Ánh nắng:</strong> Phơi ở nơi thoáng gió, có bóng râm mát, tránh ánh nắng gắt trực tiếp buổi trưa để giữ màu nhuộm luôn sâu và tươi mới.</li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Là Ủi &amp; Cất Giữ Trong Tủ Đồ</h3>
+    <p>
+        Ủi áo ở mặt trong với nhiệt độ bàn ủi mức trung bình (dưới 150°C), có thể dùng bàn ủi hơi nước đứng để làm phẳng nhanh nếp nhăn. Khi cất giữ, nên gấp áo gọn gàng đặt lên kệ thay vì treo móc lâu ngày trong tủ.
+    </p>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- BÀI 4: XU HƯỚNG THỜI TRANG UNISEX -->
+    <record id="blog_post_fashion_unisex_trend" model="blog.post">
+        <field name="name">Phong Cách Thời Trang Unisex: Xu Hướng Mặc Đẹp Tự Do Của Giới Trẻ</field>
+        <field name="subtitle">Thời trang phi giới tính — Khi phom dáng phóng khoáng và chất liệu cao cấp lên ngôi</field>
+        <field name="blog_id" ref="wbh_core.blog_fashion_store"/>
+        <field name="website_id" ref="wbh_core.website_fashion_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_fashion_lookbook'), ref('tag_fashion_guide')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc4", "background-image": "none", "opacity": "0.2", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Unisex không đơn thuần là "mặc đồ của nhau", mà là tuyên ngôn tự do thể hiện cá tính qua từng đường cắt may tối giản. Tìm hiểu xu hướng thời trang phi giới tính đang làm mưa làm gió!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article wbh-fashion-blog-article">
+    <p class="lead text-dark fw-medium">
+        Thời trang không có ranh giới hay định kiến. Khái niệm Unisex (phi giới tính) đang trở thành một trong những phong cách sống và thẩm mỹ chủ đạo của Gen Z toàn cầu: tôn vinh sự tự tin, thoải mái và cá tính riêng biệt của từng cá nhân mà không bị gò bó bởi các quy chuẩn trang phục truyền thống.
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Triết Lý Thiết Kế Đằng Sau Thời Trang Unisex</h3>
+    <p>
+        Thời trang Unisex tại shop được xây dựng trên 3 giá trị cốt lõi:
+    </p>
+    <ul class="list-unstyled ps-3">
+        <li class="mb-3">
+            <strong>✨ 1. Phom Dáng Công Thái Học:</strong> Đường cắt may hạ vai tinh tế, nách áo rộng rãi và thân suông vừa vặn giúp cả bạn nam lẫn bạn nữ đều mặc đẹp một cách tự nhiên.
+        </li>
+        <li class="mb-3">
+            <strong>✨ 2. Chất Liệu Bền Bỉ, Thân Thiện:</strong> Ưu tiên sợi tự nhiên như Cotton chải kỹ, Denim wash mềm và vải nỉ chân cua thoáng khí.
+        </li>
+        <li class="mb-3">
+            <strong>✨ 3. Tính Ứng Dụng Đa Năng:</strong> Một món đồ có thể dễ dàng biến hóa từ phong cách năng động hằng ngày, đi học, đi làm cho đến những buổi cà phê dạo phố cuối tuần.
+        </li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Ba Món Đồ "Quốc Dân" Không Thể Thiếu Trong Tủ Đồ</h3>
+    <div class="row g-3 my-2">
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">Áo Phông Trơn Boxy</h6>
+                <p class="small text-muted mb-0">Món đồ nền tảng dễ mặc nhất. Dù phối cùng quần jeans, quần tây hay chân váy đều toát lên vẻ năng động hiện đại.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">Quần Cargo Parachute</h6>
+                <p class="small text-muted mb-0">Với thiết kế túi hộp tiện dụng và dây rút gấu linh hoạt, món đồ này mang đến hơi thở streetwear Y2K đậm chất riêng.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded bg-white h-100 shadow-sm">
+                <h6 class="fw-bold text-dark">Áo Khoác Bomber Vintage</h6>
+                <p class="small text-muted mb-0">Thiết kế 2 lớp cản gió nhẹ, bo cổ dệt kim cổ điển giúp nâng tầm bất kỳ set đồ đơn giản nào khi diện ra phố.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Gợi Ý Diện Đồ Đôi (Couple Matchy) Tinh Tế</h3>
+    <p>
+        Thay vì diện những chiếc áo in hình cặp đôi sến sẩm, xu hướng diện đồ đôi hiện đại chuộng sự đồng điệu về bảng màu và chất liệu (Tone-sur-Tone). Chẳng hạn, một bạn diện Áo thun trắng + Quần jeans wash xanh, bạn còn lại diện Áo sơ mi cuban be khoác ngoài + Quần short cùng tông. Sự ăn ý ngầm đầy phong cách sẽ tạo nên những bức ảnh kỷ niệm ấn tượng!
+    </p>
+
+    <div class="alert alert-secondary border-0 rounded-2 mt-4 p-3 bg-light">
+        <strong>📸 Gửi ảnh feedback:</strong> Đừng quên chụp ảnh feedback set đồ diện xuống phố và gắn thẻ shop để nhận voucher ưu đãi 10% cho lần mua hàng kế tiếp nha!
     </div>
 </div>
         ]]></field>

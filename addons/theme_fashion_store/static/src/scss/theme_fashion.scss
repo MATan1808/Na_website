@@ -1066,6 +1066,161 @@
         }
     }
 
+    // -------------------------------------------------------------------------
+    // Blog & Lookbook Editorial Web 2 (.wbh-store-fashion)
+    // -------------------------------------------------------------------------
+    .o_wblog_index,
+    .o_wblog_post_page {
+        // Blog Header Hero
+        .o_wblog_post_cover_header {
+            background-color: var(--wbh-fashion-paper) !important;
+            border-bottom: 1px solid var(--wbh-fashion-border);
+
+            .o_wblog_post_title,
+            h1, h2 {
+                color: var(--wbh-fashion-ink) !important;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+            }
+
+            .o_wblog_post_subtitle,
+            .lead {
+                color: #4A4A4A !important;
+                font-weight: 400;
+            }
+
+            .badge {
+                border-radius: 2px;
+                font-weight: 600;
+                background-color: var(--wbh-fashion-stone) !important;
+                color: var(--wbh-fashion-ink) !important;
+                border: 1px solid var(--wbh-fashion-border);
+            }
+        }
+    }
+
+    // Lưới bài viết Blog Card phong cách Editorial
+    .o_wblog_post_card {
+        background-color: var(--wbh-fashion-card) !important;
+        border: 1px solid var(--wbh-fashion-border) !important;
+        border-radius: 2px !important;
+        box-shadow: none;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+        overflow: hidden;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--wbh-fashion-ink) !important;
+            box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08) !important;
+        }
+
+        .card-body {
+            padding: 1.25rem !important;
+
+            .card-title,
+            h4, h5 {
+                color: var(--wbh-fashion-ink) !important;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: 700;
+                font-size: 1.1rem;
+                line-height: 1.4;
+                letter-spacing: -0.01em;
+                transition: color 0.15s ease;
+
+                a {
+                    color: inherit !important;
+                    text-decoration: none;
+
+                    &:hover {
+                        color: var(--wbh-fashion-ink) !important;
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            .card-text {
+                color: #555555 !important;
+                font-size: 0.875rem;
+                line-height: 1.6;
+            }
+        }
+
+        .badge {
+            background-color: var(--wbh-fashion-stone) !important;
+            color: var(--wbh-fashion-ink) !important;
+            border: 1px solid var(--wbh-fashion-border);
+            border-radius: 2px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            letter-spacing: 0.02em;
+        }
+    }
+
+    // Nội dung bài viết chi tiết Editorial & Lookbook
+    .wbh-fashion-blog-article {
+        color: var(--wbh-fashion-ink);
+        font-size: 1rem;
+        line-height: 1.8;
+
+        p {
+            margin-bottom: 1.25rem;
+        }
+
+        h3 {
+            color: var(--wbh-fashion-ink);
+            font-size: 1.25rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--wbh-fashion-border);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .border.rounded {
+            border-radius: 2px !important;
+            border-color: var(--wbh-fashion-border) !important;
+        }
+
+        .badge.bg-dark {
+            background-color: var(--wbh-fashion-ink) !important;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .badge.bg-secondary {
+            background-color: var(--wbh-fashion-stone) !important;
+            color: var(--wbh-fashion-ink) !important;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .table {
+            border-color: var(--wbh-fashion-border);
+            font-size: 0.9rem;
+
+            thead th {
+                background-color: var(--wbh-fashion-stone);
+                color: var(--wbh-fashion-ink);
+                font-weight: 600;
+                border-bottom: 1px solid var(--wbh-fashion-border);
+            }
+        }
+
+        .alert-secondary,
+        .alert-info,
+        .alert-light {
+            background-color: var(--wbh-fashion-paper) !important;
+            border: 1px solid var(--wbh-fashion-border) !important;
+            border-radius: 2px !important;
+            color: var(--wbh-fashion-ink) !important;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
             animation-duration: 0.01ms !important;

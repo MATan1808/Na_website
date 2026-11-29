@@ -49,21 +49,52 @@ def post_init_hook(env):
             'subtitle': 'Guides for cotton doll care, photocard preservation and Boku no Hero Academia news',
         })
 
-    # 4. Việt hóa menu Blog trên thanh điều hướng website
-    BlogMenu = env['website.menu']
-    if w1:
-        menu_w1 = BlogMenu.search([('website_id', '=', w1.id), ('url', '=', '/blog')], limit=1)
-        if menu_w1:
-            menu_w1.with_context(lang='vi_VN').name = 'Cẩm Nang Otaku'
-            menu_w1.with_context(lang='en_US').name = 'Otaku Blog'
-            menu_w1.name = 'Cẩm Nang Otaku'
+    # 4. Việt hóa hệ thống Menu thanh điều hướng cho Web 1 & Web 2
+    Menu = env['website.menu']
     w2 = env.ref('wbh_core.website_fashion_store', raise_if_not_found=False)
+    if w1:
+        top_w1 = Menu.search([('website_id', '=', w1.id), ('parent_id', '=', False)], limit=1)
+        m_home1 = Menu.search([('website_id', '=', w1.id), ('url', '=', '/')], limit=1)
+        if m_home1:
+            m_home1.write({'name': 'Trang Chủ'})
+        m_shop1 = Menu.search([('website_id', '=', w1.id), ('url', '=', '/shop')], limit=1)
+        if m_shop1:
+            m_shop1.write({'name': 'Cửa Hàng Goods'})
+        m_blog1 = Menu.search([('website_id', '=', w1.id), ('url', '=', '/blog')], limit=1)
+        if m_blog1:
+            m_blog1.write({'name': 'Cẩm Nang Otaku'})
+        m_contact1 = Menu.search([('website_id', '=', w1.id), ('url', '=', '/contactus')], limit=1)
+        if m_contact1:
+            m_contact1.write({'name': 'Liên Hệ'})
+
     if w2:
-        menu_w2 = BlogMenu.search([('website_id', '=', w2.id), ('url', '=', '/blog')], limit=1)
-        if menu_w2:
-            menu_w2.with_context(lang='vi_VN').name = 'Lookbook & Blog'
-            menu_w2.with_context(lang='en_US').name = 'Lookbook & Blog'
-            menu_w2.name = 'Lookbook & Blog'
+        top_w2 = Menu.search([('website_id', '=', w2.id), ('parent_id', '=', False)], limit=1)
+        m_home2 = Menu.search([('website_id', '=', w2.id), ('url', '=', '/')], limit=1)
+        if m_home2:
+            m_home2.write({'name': 'Trang Chủ'})
+        m_shop2 = Menu.search([('website_id', '=', w2.id), ('url', '=', '/shop')], limit=1)
+        if m_shop2:
+            m_shop2.write({'name': 'Cửa Hàng Thời Trang'})
+
+        # Thêm / cập nhật Menu Lookbook
+        m_lookbook = Menu.search([('website_id', '=', w2.id), ('url', '=', '/lookbook')], limit=1)
+        if not m_lookbook and top_w2:
+            Menu.create({
+                'name': 'Lookbook Editorial',
+                'url': '/lookbook',
+                'parent_id': top_w2.id,
+                'website_id': w2.id,
+                'sequence': 30,
+            })
+        elif m_lookbook:
+            m_lookbook.write({'name': 'Lookbook Editorial', 'sequence': 30})
+
+        m_blog2 = Menu.search([('website_id', '=', w2.id), ('url', '=', '/blog')], limit=1)
+        if m_blog2:
+            m_blog2.write({'name': 'Xu Hướng & Cẩm Nang', 'sequence': 40})
+        m_contact2 = Menu.search([('website_id', '=', w2.id), ('url', '=', '/contactus')], limit=1)
+        if m_contact2:
+            m_contact2.write({'name': 'Liên Hệ', 'sequence': 50})
 
 
 def uninstall_hook(env):

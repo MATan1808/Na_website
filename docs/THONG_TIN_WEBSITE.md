@@ -111,12 +111,42 @@ Hệ thống đã nạp sẵn 5 dòng sản phẩm chuẩn theo hình ảnh th�
 
 ---
 
-## 3. CHI TIẾT CỬA HÀNG 2: THỜI TRANG & LOOKBOOK
+## 3. CHI TIẾT CỬA HÀNG 2: THỜI TRANG & LOOKBOOK (HOÀN TẤT TRIỂN KHAI v0.4.6)
 
-- **Định vị**: Dòng sản phẩm thời trang phong cách tối giản (Minimalist & Streetwear).
-- **Bảng màu**: Đen than `#111111`, Be cát `#C8B6A6`, Xám đá `#F5F5F3`.
-- **Tỷ lệ hình ảnh**: Chuẩn dọc Lookbook `3:4`.
-- **Sản phẩm mẫu đã có sẵn**: Áo thun Oversize cotton 250gsm, Quần Jeans ống rộng Retro, Set đồ phối sẵn Summer Lookbook kèm bảng chọn size thông minh (S / M / L / XL).
+- **Định vị**: Dòng sản phẩm thời trang phong cách tối giản (Minimalist, Streetwear & Unisex Lookbook).
+- **Tên website & Truy cập Local**: **`Cửa Hàng Thời Trang — Quần Áo & Lookbook`** 👉 [http://fashion.localhost:1901/](http://fashion.localhost:1901/) *(Windows & trình duyệt hiện đại tự động phân giải `*.localhost` về `127.0.0.1`)*.
+- **Bảng màu & Design System**: Đen than `#111111`, Be cát `#C8B6A6`, Xám đá `#F5F5F3`, Thẻ trắng `#FFFFFF`, Viền mảnh `#EAEAEA`.
+- **Tỷ lệ hình ảnh**: Chuẩn dọc Lookbook `3:4` (`object-fit: cover`).
+- **Thanh Menu Điều Hướng (100% Tiếng Việt)**:
+  1. `Trang Chủ` (`/`)
+  2. `Cửa Hàng Thời Trang` (`/shop`)
+  3. `Lookbook Editorial` (`/lookbook`)
+  4. `Xu Hướng & Cẩm Nang` (`/blog`)
+  5. `Liên Hệ` (`/contactus`)
+
+### 3.1. Danh Mục 8 Sản Phẩm Chuẩn Editorial (Kèm 64 Biến Thể, Tồn Kho & Giá So Sánh)
+| Mã SKU | Tên sản phẩm | Giá bán | Giá so sánh | Biến thể (Size / Màu) | Tồn kho (WH/Stock) |
+|---|---|:---:|:---:|:---:|:---:|
+| `FSH-TS-001` | Áo Thun Cotton 250gsm Form Oversize Tối Giản Basic | 250.000 đ | 320.000 đ | S, M, L, XL · Đen / Trắng / Be (8 biến thể) | 50 cái / biến thể |
+| `FSH-JN-001` | Quần Jeans Ống Rộng Unisex Retro Vintage Wash | 380.000 đ | 460.000 đ | S, M, L, XL · Xanh Navy / Đen (3 biến thể) | 30 cái / biến thể |
+| `FSH-SET-001` | Set Đồ Phối Sẵn Summer Lookbook 01 (Áo Boxy + Quần Short) | 490.000 đ | 600.000 đ | S, M, L, XL · Be / Đen (2 biến thể) | 25 set / biến thể |
+| `FSH-HD-001` | Áo Khoác Zip Hoodie Heavyweight Nỉ Chân Cua 400gsm | 450.000 đ | 550.000 đ | M, L, XL · Đen / Xám / Navy (9 biến thể) | 35 cái / biến thể |
+| `FSH-SH-001` | Áo Sơ Mi Cuban Collar Dệt Tổ Ong Thoáng Mát Form Boxy | 320.000 đ | 390.000 đ | M, L, XL · Be / Trắng / Navy (9 biến thể) | 40 cái / biến thể |
+| `FSH-JK-001` | Áo Khoác Gió Bomber Vintage 2 Lớp Chống Nước Nhẹ | 520.000 đ | 650.000 đ | M, L, XL · Đen / Nâu Cacao / Navy (9 biến thể) | 25 cái / biến thể |
+| `FSH-PA-001` | Quần Cargo Parachute Pants Ống Rộng Dây Rút Gấu Chun | 390.000 đ | 480.000 đ | S, M, L, XL · Đen / Xám / Be (12 biến thể) | 45 cái / biến thể |
+| `FSH-SH-002` | Quần Sweat Shorts Cotton Nỉ Chân Cua Lưng Thun Dạo Phố | 220.000 đ | 280.000 đ | S, M, L, XL · Đen / Xám / Be (12 biến thể) | 60 cái / biến thể |
+
+> **Lệnh nạp & đồng bộ sản phẩm Web 2**:  
+> `docker exec -i web-ban-hang-app odoo shell -c /etc/odoo/odoo.conf -d web_ban_hang_dev --no-http < /mnt/extra-addons/wbh_core/scripts/seed_fashion_products.py`
+
+### 3.2. Hệ Thống Blog & Lookbook Web 2 (`website_blog` — `blog_fashion_store`)
+- **Tên chuyên mục**: **`Lookbook & Xu Hướng Thời Trang`** 👉 [http://fashion.localhost:1901/blog](http://fashion.localhost:1901/blog) (tự động điều hướng SEO-friendly vào `/blog/lookbook-xu-huong-thoi-trang-4`).
+- **Bộ 4 bài viết chuyên sâu & cẩm nang phong cách tối giản**:
+  1. **Lookbook Mùa Mới: Nghệ Thuật Phối Đồ Streetwear & Oversize Tối Giản**: Công thức phối 3 sắc độ trung tính (Đen Than, Be Cát, Xám Đá), quy tắc cân bằng tỷ lệ "Trên rộng - Dưới đứng form", gợi ý 3 looks mẫu.
+  2. **Bảng Size Chuẩn & Hướng Dẫn Đo Thông Số Cơ Thể Khi Mua Quần Áo Online**: 2 bảng thông số chi tiết (Áo Thun Boxy & Quần Ống Rộng) kèm hướng dẫn đo vòng ngực, dài áo, vòng eo, mông và dài quần tại nhà.
+  3. **Bí Quyết Giặt & Bảo Quản Áo Thun Cotton 100% 250gsm Không Co Rút, Xù Lông**: Quy tắc 4 bước giặt ủi chuẩn xưởng may: nhiệt độ nước mát < 30°C, lộn trái áo, phơi ngang thân áo chống dão cổ và ủi mặt trái.
+  4. **Phong Cách Thời Trang Unisex: Xu Hướng Mặc Đẹp Tự Do Của Giới Trẻ**: Tuyên ngôn thời trang phi giới tính, ưu điểm form boxy tôn dáng và bí quyết xây dựng tủ đồ con nhộng (Capsule Wardrobe) bền vững.
+- **Trang Lookbook Độc Lập**: 👉 [http://fashion.localhost:1901/lookbook](http://fashion.localhost:1901/lookbook) tích hợp 3 khối giao diện mẫu Lookbook Hero (`s_fashion_lookbook_hero`), Lưới danh mục (`s_fashion_category_strip`) và Lưới Editorial 3:4 (`s_fashion_editorial_grid`).
 
 ---
 

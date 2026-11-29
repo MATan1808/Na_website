@@ -3,12 +3,16 @@
 
 {
     'name': 'Theme Web 2 — Cửa Hàng Thời Trang (Quần Áo & Lookbook)',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện tối giản phong cách Editorial & Lookbook dành riêng cho Web 2 Thời trang (Odoo 19.0 Community)',
     'description': """
 Theme Web 2 — Cửa Hàng Thời Trang (Quần Áo & Lookbook) — Changelog
 ==================================================================
+
+v19.0.1.4.0 (2026-11-29)
+------------------------
+- [NEW] Tích hợp hệ thống phong cách Editorial cho Blog & Lookbook Web 2 (.o_wblog_index, .o_wblog_post_card, .o_wblog_post_page, .wbh-fashion-blog-article): Hero cover bảng màu trung tính, card sắc nét border-radius 2px, typography Plus Jakarta Sans, bảng size & hộp bí quyết bảo quản chuẩn xưởng may.
 
 v19.0.1.3.0 (2026-11-28)
 ------------------------
