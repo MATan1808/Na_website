@@ -10,6 +10,20 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.6 (2026-11-29)
+
+### Kiểm Toán Toàn Diện & Chuẩn Hóa 100% Giao Diện Tiếng Việt (UI Localization & Layout Audit)
+- `[FIX]` **Triệt tiêu lỗi XPath đa ngôn ngữ trên Odoo 19 (`addons/wbh_core/views/website_sale_vi_templates.xml`)**:
+  - Chuyển đổi toàn bộ các biểu thức XPath tìm kiếm theo chuỗi text cố định (VD: `//p[text()='Delivery']`, `//span[text()='Add to wishlist']`) sang XPath cấu trúc ngôn ngữ trung lập (language-agnostic) như `//div[contains(@class, 'gap-4')]/div[1]//t[@t-else='']/p`, `//p[@t-if='use_delivery_as_billing and not only_services']`, khắc phục hoàn toàn lỗi `500 Internal Server Error` khi PO translation engine Odoo dịch từ trước khi kiểm tra view kế thừa.
+- `[NEW]` **Việt hóa thanh điều hướng và phân trang (`portal.pager`)**:
+  - Bổ sung template `wbh_pager_vi` ghi đè nhãn tooltip và `aria-label` của các nút chuyển trang thành `"Trang trước"` và `"Trang sau"`.
+- `[IMPROVE]` **Chuẩn hóa thông tin chính thức Manh Dao Dao trên toàn hệ thống**:
+  - Cập nhật template `wbh_contactus_vi` thay thế toàn bộ địa chỉ demo nước ngoài bằng thông tin shop thật: Chủ shop Đào Druh Sĩ Mạnh, STK Vietcombank 1044819384, hotline CSKH 098.888.3600, Fanpage và khẩu hiệu *"Tiền trao tay, quýt về ngay"*.
+  - Kiểm toán và nghiệm thu trực tiếp 10/10 tuyến đường chính bằng Chrome DevTools: Navbar/Header, Giỏ hàng (`/shop/cart`), Điền địa chỉ (`/shop/address`), Xác nhận & Vận chuyển (`/shop/checkout`), Thanh toán & VietQR (`/shop/payment`, `/payment/status`), Xác nhận đơn (`/shop/confirmation`), Danh sách yêu thích (`/shop/wishlist`), Quản lý đơn hàng Portal (`/my/orders`), Liên hệ (`/contactus`) và Phân trang Pager (`portal.pager`).
+  - Ghi nhận chi tiết kết quả kiểm thử vào `docs/UI_VIETNAMESE_AUDIT_FIX.md`.
+
+---
+
 ## v0.4.5 (2026-11-29)
 
 ### Xây Dựng Hệ Thống Blog / Cẩm Nang Otaku Cho Web 1 Manh Dao Dao & Web 2 Thời Trang

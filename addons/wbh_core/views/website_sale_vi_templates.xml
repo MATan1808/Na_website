@@ -696,4 +696,20 @@
             </div>
         </xpath>
     </template>
+
+    <!-- ========================================== -->
+    <!-- 9. PHÂN TRANG & ĐIỀU HƯỚNG (Pager)         -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa nhãn Tooltip / ARIA trên thanh phân trang (Pager) -->
+    <template id="wbh_pager_vi" inherit_id="portal.pager" name="WBH — Việt hóa Phân Trang Pager" priority="25">
+        <xpath expr="//span[contains(@class, 'oi-chevron-left')]" position="attributes">
+            <attribute name="t-att-aria-label">'Trang trước' if website and website.wbh_store_type in ('gift', 'fashion') else 'Previous'</attribute>
+            <attribute name="t-att-title">'Trang trước' if website and website.wbh_store_type in ('gift', 'fashion') else 'Previous'</attribute>
+        </xpath>
+        <xpath expr="//span[contains(@class, 'oi-chevron-right')]" position="attributes">
+            <attribute name="t-att-aria-label">'Trang sau' if website and website.wbh_store_type in ('gift', 'fashion') else 'Next'</attribute>
+            <attribute name="t-att-title">'Trang sau' if website and website.wbh_store_type in ('gift', 'fashion') else 'Next'</attribute>
+        </xpath>
+    </template>
 </odoo>
