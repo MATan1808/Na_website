@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_gift_3d_showcase" name="Showcase 3D Goods Tương Tác">
+        <section
+            class="s_gift_3d_showcase o_colored_level pt48 pb56"
+            data-snippet="s_gift_3d_showcase"
+            data-name="Showcase 3D Goods Tương Tác"
+        >
+            <div class="container">
+                <!-- Tiêu đề phân đoạn -->
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+                    <div>
+                        <p class="wbh-gift-kicker mb-1">
+                            <i data-lucide="sparkles" class="wbh-lucide-icon me-1 text-primary" aria-hidden="true"/>
+                            Bộ sưu tập 3D không gian
+                        </p>
+                        <h2 class="h4 fw-bold mb-1">✦ Xoay 3D &amp; Ngắm Bé Cưng Boku no Hero</h2>
+                        <p class="small wbh-gift-subtext mb-0">
+                            Vuốt nhẹ để xoay góc 360° — Doll bông xinh xắn, card bo góc lấp lánh và standee mica sẵn sàng về tay bạn 🍊
+                        </p>
+                    </div>
+                    <div class="d-none d-md-flex align-items-center gap-2">
+                        <span class="small text-muted d-inline-flex align-items-center gap-1">
+                            <i data-lucide="move-horizontal" class="wbh-lucide-icon" aria-hidden="true"/>
+                            Kéo ngang để xoay
+                        </span>
+                        <a href="/shop" class="btn btn-sm wbh-gift-btn-outline ms-2">
+                            <span>Vào cửa hàng</span>
+                            <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3D Cylindrical Carousel Viewport -->
+                <div
+                    class="wbh-3d-viewport"
+                    data-wbh-carousel-viewport="true"
+                    aria-label="Vòng xoay 3D sản phẩm anime goods"
+                    role="region"
+                >
+                    <div class="wbh-3d-stage" data-wbh-carousel-stage="true">
+                        <!-- Card 1: Cotton Doll Fullset -->
+                        <article class="wbh-3d-card" data-card-index="0">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Doll 20cm</span>
+                                <span class="wbh-3d-card__num">#01</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/anime_goods/bakugo_doll_fullset.jpg"
+                                    alt="Cotton Doll 20cm Bakugo Katsuki Fullset"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Cotton Doll 20cm Fullset</h3>
+                                <p class="wbh-3d-card__desc">Doll 20cm có xương, outfit sporty kèm giày mini.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">120.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Sẵn hàng</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop?search=Doll" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Cotton Doll 20cm Bakugo Katsuki Fullset"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Card 2: Card & Postcard Todoroki -->
+                        <article class="wbh-3d-card" data-card-index="1">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Card &amp; Badge</span>
+                                <span class="wbh-3d-card__num">#02</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/anime_goods/todoroki_goods_collection.jpg"
+                                    alt="Card, Postcard và Badge Todoroki Shoto"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Card &amp; Postcard Shoto</h3>
+                                <p class="wbh-3d-card__desc">Card bo góc Bandai chính hãng, postcard và badge.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">20.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Chính hãng</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop?search=Card" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Card, Postcard và Badge Todoroki Shoto"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Card 3: Standee Acrylic & Key -->
+                        <article class="wbh-3d-card" data-card-index="2">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Standee &amp; Key</span>
+                                <span class="wbh-3d-card__num">#03</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/anime_goods/bakugo_poster.jpg"
+                                    alt="Standee Acrylic &amp; Móc Khóa Bakugo Katsuki"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Standee &amp; Key Acrylic</h3>
+                                <p class="wbh-3d-card__desc">Standee trưng bày mica sắc nét kèm móc khóa acrylic.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">60.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Seal nguyên</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop?search=Standee" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Standee Acrylic &amp; Móc Khóa Bakugo Katsuki"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Card 4: Cotton Doll Body -->
+                        <article class="wbh-3d-card" data-card-index="3">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Doll Body</span>
+                                <span class="wbh-3d-card__num">#04</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/anime_goods/bakugo_doll_body.jpg"
+                                    alt="Cotton Doll 20cm Body &amp; Tóc Xù"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Cotton Doll 20cm Body</h3>
+                                <p class="wbh-3d-card__desc">Body doll bông mềm mịn 20cm tóc xù cam năng động.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">100.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Sẵn hàng</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop?search=Doll" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Cotton Doll 20cm Body &amp; Tóc Xù"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Card 5: Combo Goods Mới Về -->
+                        <article class="wbh-3d-card" data-card-index="4">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Combo Goods</span>
+                                <span class="wbh-3d-card__num">#05</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/fb_manhdaodao/post01_01.jpg"
+                                    alt="Combo Goods Mới Về My Hero Academia"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Combo Goods Mới Về</h3>
+                                <p class="wbh-3d-card__desc">Huy hiệu can badge, sticker &amp; card chọn mẫu lẻ.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">20.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Mới về</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop?search=Combo" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Combo Goods Mới Về My Hero Academia"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Card 6: Deal Full Bias Bakugo -->
+                        <article class="wbh-3d-card" data-card-index="5">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Full Bias</span>
+                                <span class="wbh-3d-card__num">#06</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/fb_manhdaodao/post02_01.jpg"
+                                    alt="Deal Full Bias Bakugo Katsuki"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Deal Full Bias Kacchan</h3>
+                                <p class="wbh-3d-card__desc">Trọn deal standee, photocard, móc khóa và nui bông.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">40.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Hot deal</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop?search=Bakugo" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Deal Full Bias Bakugo Katsuki"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Card 7: Clear File & Shikishi -->
+                        <article class="wbh-3d-card" data-card-index="6">
+                            <div class="wbh-3d-card__header">
+                                <span class="wbh-3d-card__tag">Clear File &amp; Art</span>
+                                <span class="wbh-3d-card__num">#07</span>
+                            </div>
+                            <div class="wbh-3d-card__media">
+                                <img
+                                    src="/wbh_core/static/src/img/fb_manhdaodao/post03_01.jpg"
+                                    alt="Clear File, Postcard và Shikishi Anime"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="wbh-3d-card__body">
+                                <h3 class="wbh-3d-card__title">Clear File &amp; Shikishi</h3>
+                                <p class="wbh-3d-card__desc">Bìa clear file anime, tranh shikishi bọc seal an toàn.</p>
+                                <div class="wbh-3d-card__price-row">
+                                    <span class="wbh-3d-card__price">35.000 ₫</span>
+                                    <span class="badge bg-primary-subtle text-primary small">Sưu tầm</span>
+                                </div>
+                            </div>
+                            <div class="wbh-3d-card__footer">
+                                <a href="/shop" class="btn btn-sm wbh-gift-btn-primary flex-grow-1">
+                                    <span>Xem mẫu</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm wbh-gift-btn-outline wbh-btn-tactile-copy"
+                                    data-wbh-action="copy-product"
+                                    data-wbh-product-name="Clear File, Postcard và Shikishi Anime"
+                                    aria-label="Chép tên sản phẩm"
+                                    title="Chép tên &amp; link"
+                                >
+                                    <span class="wbh-copy-icon d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="copy" class="wbh-lucide-icon" aria-hidden="true"/>
+                                    </span>
+                                    <span class="wbh-copy-check d-none">
+                                        <i data-lucide="check" class="wbh-lucide-icon text-success" aria-hidden="true"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Điều hướng xoay & Chỉ số chấm (Indicators) -->
+                <div class="wbh-3d-controls d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <button
+                            type="button"
+                            class="btn btn-sm wbh-gift-btn-outline wbh-3d-nav-btn"
+                            data-wbh-carousel-prev="true"
+                            aria-label="Xoay sản phẩm trước"
+                        >
+                            <i data-lucide="chevron-left" class="wbh-lucide-icon" aria-hidden="true"/>
+                            <span class="d-none d-sm-inline">Trước</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-sm wbh-gift-btn-outline wbh-3d-nav-btn"
+                            data-wbh-carousel-next="true"
+                            aria-label="Xoay sản phẩm kế tiếp"
+                        >
+                            <span class="d-none d-sm-inline">Sau</span>
+                            <i data-lucide="chevron-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                        </button>
+                    </div>
+
+                    <div
+                        class="wbh-3d-dots d-flex align-items-center gap-2"
+                        data-wbh-carousel-dots="true"
+                        aria-label="Chọn vị trí thẻ sản phẩm"
+                        role="tablist"
+                    />
+
+                    <div class="small text-muted d-flex align-items-center gap-1">
+                        <i data-lucide="sparkle" class="wbh-lucide-icon text-primary" aria-hidden="true"/>
+                        <span>7 mẫu goods nổi bật</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

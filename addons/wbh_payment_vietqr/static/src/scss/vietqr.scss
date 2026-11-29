@@ -102,6 +102,12 @@
     font-variant-numeric: tabular-nums; // Emil Kowalski: tabular-nums for money
 }
 
+@keyframes wbhVietqrPopBounce {
+    0% { transform: scale(0.4); opacity: 0; }
+    60% { transform: scale(1.22); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
 .wbh-vietqr-copy-btn,
 .wbh-vietqr-action-btn {
     min-height: 44px; // Vercel A11y: touch target >= 44px
@@ -112,10 +118,23 @@
     gap: 0.45rem;
     font-weight: 600;
     padding: 0.5rem 1rem;
-    transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 
     &:active {
         transform: scale(0.96); // Emil Kowalski: physical button feel
+        transition-duration: 70ms;
+    }
+
+    &.is-copied {
+        border-color: #10B981 !important;
+        background-color: rgba(16, 185, 129, 0.08) !important;
+        color: #059669 !important;
+        box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+
+        i[data-lucide="copy"],
+        .wbh-lucide-icon[data-lucide="copy"] {
+            animation: wbhVietqrPopBounce 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
     }
 
     &:focus-visible {

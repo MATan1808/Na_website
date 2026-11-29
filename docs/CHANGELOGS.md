@@ -10,6 +10,35 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.10 (2026-11-29)
+
+### Lột Xác Giao Diện Web 1 Sang Hệ Kawaii Anime Blue Dành Riêng Cho Fangirls & Otaku
+- `[REFACTOR]` **Tái thiết kế hệ màu chủ đạo & biến số SCSS (`theme_gift_store` `v19.0.1.8.0`)**:
+  - Chuyển đổi từ hệ xanh đen tối lạnh sang bảng màu **Kawaii Anime Blue System**: Xanh anime chủ đạo `#2563EB` / `#3B82F6` (đạt WCAG AA $\ge 4.5:1$), xanh navy đậm tương phản `#1E3A8A` cho Topbar/Footer, nền mây pastel mềm `#F0F6FF` / `#F8FAFD`.
+  - Bổ sung pastel accents sinh động và ngọt ngào: Sakura Pink `#F43F5E` / `#FFF1F2` cho huy hiệu giảm giá `-XX%`, Citrus Tangerine `#FB923C` cho slogan *"quýt về ngay 🍊"*, Mint `#10B981` cho trạng thái sẵn hàng.
+- `[IMPROVE]` **Bo tròn ngôn ngữ thiết kế Bubble/Chibi & Cloud Shadows**:
+  - Chuẩn hóa toàn bộ nút bấm, huy hiệu tag và filter badges về dạng viên thuốc bo tròn (`border-radius: 9999px`).
+  - Thẻ sản phẩm và showcase bo góc mềm mại 18px-20px với bóng đổ đám mây êm ái `rgba(37, 99, 235, 0.08)`.
+  - Bổ sung vi tương tác đáng yêu: Icon thẻ danh mục nhóm goods xoay nhẹ 5 độ khi hover, nút liên hệ nổi FAB ánh xanh dương dịu mắt và toast thông báo acrylic navy sang trọng.
+- `[IMPROVE]` **Tinh chỉnh Micro-copy & Snippet QWeb thân thiện cho phái nữ**:
+  - Điều chỉnh câu từ ấm áp, gần gũi: *"Rước bé cưng ngay ✦"*, *"Xoay 3D & Ngắm Bé Cưng Boku no Hero"*, *"Gói an toàn, chống sốc kỹ"*.
+
+---
+
+## v0.4.9 (2026-11-29)
+
+### Tích Hợp Hiệu Ứng Lucian Polish (Emil Kowalski 3D Cylinder Motion & Tactile Micro-Interactions)
+- `[NEW]` **Xây dựng Building Block Showcase 3D Goods Tương Tác (`s_gift_3d_showcase.xml`, `theme_gift_store` `v19.0.1.7.0`)**:
+  - Tích hợp 7 sản phẩm anime goods tiêu biểu của Manh Dao Dao vào không gian hình trụ 3D khép kín theo công thức bán kính đa giác đều: $r = \frac{w}{2 \tan(\pi / n)} + 35\text{px}$.
+  - Hỗ trợ thao tác kéo thả chuột / vuốt tay (pointer drag) có quán tính vật lý (momentum physics), con lăn chuột ngang nhẹ nhàng, nút xoay trước / sau và hệ thống chấm indicator định vị tức thì.
+  - Tự động fallback sang layout tĩnh dạng flex scroll khi phát hiện `prefers-reduced-motion` hoặc ở chế độ Website Builder Edit Mode, không bao giờ block cuộn trang.
+- `[IMPROVE]` **Nâng Cấp Phản Hồi Xúc Giác Tactile Buttons & Copy 1 Chạm Pop-Bounce (`theme_gift_store`, `wbh_payment_vietqr`)**:
+  - Áp dụng lò xo `:active { transform: scale(0.96); transition-duration: 70ms; }` với đường cong bezier `(0.16, 1, 0.3, 1)` cho mọi nút bấm, thẻ và nút sao chép trên toàn bộ website.
+  - Bổ sung hiệu ứng pop-bounce checkmark keyframe `@keyframes wbhPopBounce` cho các nút copy trong thanh toán VietQR và chi tiết sản phẩm.
+  - Tối ưu hóa toast thông báo bo tròn dạng pill (`.wbh-gift-toast`) với nền mờ acrylic `backdrop-filter: blur(12px)` và viền sáng tinh tế.
+
+---
+
 ## v0.4.8 (2026-11-29)
 
 ### Chuẩn Hóa Toàn Diện UI/UX Theo 5 Tiêu Chuẩn Quốc Tế & AIaC Design Polish (Anti UI Slop, ThinkUI, Taste, Emil Kowalski, Vercel A11y)

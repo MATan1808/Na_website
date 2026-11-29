@@ -212,7 +212,7 @@
     }
 
     function bindContactAndCopyActions(scopeEl) {
-        scopeEl.querySelectorAll('[data-wbh-action="copy-product"]').forEach(function (btn) {
+        scopeEl.querySelectorAll('[data-wbh-action="copy-product"], .wbh-btn-tactile-copy').forEach(function (btn) {
             if (btn.dataset.wbhBound === '1') {
                 return;
             }
@@ -221,9 +221,15 @@
                 var title = btn.getAttribute('data-wbh-product-name') || document.title;
                 var text = title + '\n' + window.location.href;
                 copyTextToClipboard(text).then(function (ok) {
+                    if (ok) {
+                        btn.classList.add('is-copied');
+                        window.setTimeout(function () {
+                            btn.classList.remove('is-copied');
+                        }, 2200);
+                    }
                     showToast(
                         scopeEl,
-                        ok ? 'Đã chép tên & link sản phẩm' : 'Không thể truy cập clipboard'
+                        ok ? 'Đã sao chép: ' + title : 'Không thể truy cập clipboard'
                     );
                 });
             });
@@ -300,6 +306,188 @@
         observer.observe(mainCta);
     }
 
+    /**
+     * 3D Cylindrical Carousel Showcase (Emil Kowalski 3D Cylinder Motion)
+     * Đặt các thẻ anime goods vào không gian hình trụ 3D khép kín với bán kính polygon toán học.
+     */
+    function init3DCylindricalCarousel(scopeEl) {
+        var viewport = scopeEl.querySelector('[data-wbh-carousel-viewport="true"]');
+        if (!viewport) {
+            return;
+        }
+        var stage = viewport.querySelector('[data-wbh-carousel-stage="true"]');
+        if (!stage) {
+            return;
+        }
+        var cards = stage.querySelectorAll('.wbh-3d-card');
+        if (!cards.length) {
+            return;
+        }
+        var dotsContainer = scopeEl.querySelector('[data-wbh-carousel-dots="true"]');
+        var prevBtn = scopeEl.querySelector('[data-wbh-carousel-prev="true"]');
+        var nextBtn = scopeEl.querySelector('[data-wbh-carousel-next="true"]');
+
+        var itemCount = cards.length;
+        var stepAngle = 360 / itemCount;
+        var dots = [];
+
+        function getCardWidth() {
+            return window.innerWidth < 768 ? 250 : 290;
+        }
+
+        function calculateRadius() {
+            var w = getCardWidth();
+            return Math.round(w / (2 * Math.tan(Math.PI / itemCount))) + 35;
+        }
+
+        var radius = calculateRadius();
+
+        // 1. Định vị các thẻ card theo góc hình trụ 3D
+        function layoutCards() {
+            radius = calculateRadius();
+            cards.forEach(function (card, i) {
+                var cardAngle = i * stepAngle;
+                card.style.transform = 'rotateY(' + cardAngle + 'deg) translateZ(' + radius + 'px)';
+            });
+        }
+        layoutCards();
+
+        // 2. Tạo Indicator Dots
+        if (dotsContainer && !dotsContainer.hasChildNodes()) {
+            for (var i = 0; i < itemCount; i += 1) {
+                (function (idx) {
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'wbh-3d-dot' + (idx === 0 ? ' is-active' : '');
+                    dot.setAttribute('aria-label', 'Xem mẫu #' + (idx + 1));
+                    dot.addEventListener('click', function () {
+                        rotateToIndex(idx);
+                    });
+                    dotsContainer.appendChild(dot);
+                    dots.push(dot);
+                })(i);
+            }
+        }
+
+        var currentAngle = 0;
+        var targetAngle = 0;
+        var isDragging = false;
+        var startX = 0;
+        var lastX = 0;
+        var startAngle = 0;
+        var velocity = 0;
+        var moved = false;
+
+        function applyRotation(angle) {
+            stage.style.transform = 'rotateY(' + angle + 'deg)';
+        }
+
+        function updateActiveDot() {
+            var activeIdx = ((-Math.round(currentAngle / stepAngle) % itemCount) + itemCount) % itemCount;
+            dots.forEach(function (dot, idx) {
+                dot.classList.toggle('is-active', idx === activeIdx);
+            });
+        }
+
+        function snapToNearest() {
+            var nearestIndex = Math.round(targetAngle / stepAngle);
+            targetAngle = nearestIndex * stepAngle;
+            stage.style.transition = 'transform 560ms cubic-bezier(0.16, 1, 0.3, 1)';
+            currentAngle = targetAngle;
+            applyRotation(currentAngle);
+            updateActiveDot();
+        }
+
+        function rotateStep(direction) {
+            targetAngle += direction * stepAngle;
+            snapToNearest();
+        }
+
+        function rotateToIndex(index) {
+            targetAngle = -index * stepAngle;
+            snapToNearest();
+        }
+
+        // Pointer Drag & Touch Handling
+        viewport.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('button, a')) {
+                return;
+            }
+            isDragging = true;
+            moved = false;
+            startX = e.clientX;
+            lastX = e.clientX;
+            startAngle = currentAngle;
+            velocity = 0;
+            stage.style.transition = 'none';
+        });
+
+        window.addEventListener('pointermove', function (e) {
+            if (!isDragging) {
+                return;
+            }
+            var deltaX = e.clientX - startX;
+            if (Math.abs(deltaX) > 4) {
+                moved = true;
+            }
+            velocity = e.clientX - lastX;
+            lastX = e.clientX;
+            currentAngle = startAngle + deltaX * 0.28;
+            applyRotation(currentAngle);
+        });
+
+        function endDrag() {
+            if (!isDragging) {
+                return;
+            }
+            isDragging = false;
+            var momentum = velocity * 4;
+            targetAngle = currentAngle + momentum;
+            snapToNearest();
+        }
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        // Chặn click nhầm vào card link nếu người dùng vừa drag
+        stage.addEventListener('click', function (e) {
+            if (moved) {
+                e.preventDefault();
+                e.stopPropagation();
+                moved = false;
+            }
+        }, true);
+
+        // Điều hướng nút trước / sau
+        if (prevBtn && prevBtn.dataset.wbhBound !== '1') {
+            prevBtn.dataset.wbhBound = '1';
+            prevBtn.addEventListener('click', function () {
+                rotateStep(1);
+            });
+        }
+        if (nextBtn && nextBtn.dataset.wbhBound !== '1') {
+            nextBtn.dataset.wbhBound = '1';
+            nextBtn.addEventListener('click', function () {
+                rotateStep(-1);
+            });
+        }
+
+        // Con lăn chuột ngang nhẹ nhàng (không block scroll dọc trang)
+        viewport.addEventListener('wheel', function (e) {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 10) {
+                e.preventDefault();
+                targetAngle -= e.deltaX * 0.12;
+                snapToNearest();
+            }
+        }, { passive: false });
+
+        // Căn lại bán kính khi resize màn hình
+        window.addEventListener('resize', function () {
+            layoutCards();
+            applyRotation(currentAngle);
+        });
+    }
+
     function initSubtleHeroMotion(scopeEl) {
         if (!window.gsap) {
             return;
@@ -335,6 +523,7 @@
             return;
         }
         initSubtleHeroMotion(scopeEl);
+        init3DCylindricalCarousel(scopeEl);
     }
 
     if (document.readyState === 'loading') {

@@ -10,7 +10,7 @@
                 <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
                     <div>
                         <p class="wbh-gift-kicker mb-1">Dòng sản phẩm nổi bật</p>
-                        <h2 class="h4 fw-semibold mb-0">Goods Boku no Hero sẵn hàng</h2>
+                        <h2 class="h4 fw-bold mb-0">✦ Goods Boku no Hero sẵn hàng</h2>
                     </div>
                     <a href="/shop" class="btn wbh-gift-btn-outline">
                         <span>Xem toàn bộ cửa hàng</span>

@@ -16,6 +16,7 @@
             <t t-if="website and website.wbh_store_type == 'gift'">
                 <t t-call="theme_gift_store.s_gift_hero"/>
                 <t t-call="theme_gift_store.s_gift_occasion_bar"/>
+                <t t-call="theme_gift_store.s_gift_3d_showcase"/>
                 <t t-call="theme_gift_store.s_gift_featured_grid"/>
             </t>
         </xpath>
@@ -27,6 +28,7 @@
             <div id="wrap" class="oe_structure oe_empty">
                 <t t-call="theme_gift_store.s_gift_hero"/>
                 <t t-call="theme_gift_store.s_gift_occasion_bar"/>
+                <t t-call="theme_gift_store.s_gift_3d_showcase"/>
                 <t t-call="theme_gift_store.s_gift_featured_grid"/>
             </div>
         </t>

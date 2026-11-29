@@ -9,6 +9,9 @@
             <t t-snippet="theme_gift_store.s_gift_occasion_bar" string="Thanh Chọn Nhanh Goods" group="columns">
                 <keywords>goods, card, postcard, standee, key, badge, figure, clear file, danh mục</keywords>
             </t>
+            <t t-snippet="theme_gift_store.s_gift_3d_showcase" string="Showcase 3D Goods Tương Tác" group="catalog">
+                <keywords>goods, 3d, carousel, vòng xoay, doll, card, standee, showcase, tương tác</keywords>
+            </t>
             <t t-snippet="theme_gift_store.s_gift_featured_grid" string="Lưới Goods Nổi Bật" group="catalog">
                 <keywords>goods, sản phẩm nổi bật, doll, card, standee, badge, grid</keywords>
             </t>

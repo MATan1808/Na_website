@@ -3,21 +3,32 @@
 
 {
     'name': 'Theme Web 1 — Manh Dao Dao (Boku no Hero Academia Anime Goods Shop)',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.8.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện Manh Dao Dao - Boku no Hero Academia Anime Goods Shop chuẩn Upgrade-Safe Odoo 19.0 Community',
     'description': """
 Theme Web 1 — Manh Dao Dao — Changelog
 ======================================
 
-v19.0.1.6.0 (2026-11-29)
+v19.0.1.8.0 (2026-11-29)
 ------------------------
-- [IMPROVE] Nâng cấp trải nghiệm người dùng theo Taste Skill (Leonxlnx), Emil Kowalski và Vercel A11y Guidelines:
-  - Loại bỏ caption lặp lại thừa trong hero snippet s_gift_hero.xml theo Taste Rule 1.
-  - Loại bỏ cấu trúc faux button <span class="btn"> lồng bên trong thẻ <a href> trong s_gift_featured_grid.xml theo Vercel Web Guidelines.
-  - Tích hợp hiệu ứng nâng thẻ 2px (translateY(-2px)) khi hover và trượt icon mũi tên translateX(3px).
-  - Bổ sung phản hồi xúc giác :active { transform: scale(0.97); } (100ms) trên các nút bấm, bộ lọc giá và tags.
-  - Vùng chạm mobile đạt chuẩn tối thiểu 44px x 44px (min-height: 44px) và giới hạn dòng đọc hero lead max-width: 65ch.
+- [REFACTOR] Lột xác toàn diện giao diện Web 1 theo phong cách Kawaii Anime Blue System dành riêng cho fangirls và cộng đồng yêu thích anime:
+  - Màu xanh dương anime tươi sáng làm chủ đạo (#2563EB / #3B82F6) phối cùng xanh navy bầu trời (#1E3A8A) và nền mây pastel ánh xanh (#F0F6FF / #F8FAFD), loại bỏ cảm giác xanh đen tối lạnh.
+  - Tích hợp điểm nhấn pastel dễ thương: Sakura Pink (#F43F5E / #FFF1F2) cho huy hiệu giảm giá và ưu đãi, Citrus Tangerine (#FB923C) cho slogan "quýt về ngay 🍊".
+  - Bo tròn mềm mại kiểu Bubble/Chibi: Nút bấm và huy hiệu bo tròn viên thuốc (9999px), thẻ sản phẩm bo 18px-20px với shadow êm dịu như mây (cloud shadow).
+  - Vi tương tác sinh động: Icon xoay nhẹ 5 độ khi hover thẻ nhóm goods, FAB liên hệ hiệu ứng gradient ánh xanh dịu mắt, toast acrylic navy sang trọng.
+  - Đảm bảo 100% chuẩn tương phản WCAG AA >= 4.5:1, giao diện tiếng Việt trong sáng, thân thiện và ấm áp.
+
+v19.0.1.7.0 (2026-11-29)
+------------------------
+- [NEW] Xây dựng Building Block Showcase 3D Goods Tương Tác (`s_gift_3d_showcase.xml`) theo triết lý Emil Kowalski Interaction Craft & 3D Cylinder Motion:
+  - Bố trí 7 mẫu goods tiêu biểu của Manh Dao Dao (Doll 20cm fullset, card bo góc, standee acrylic, badge can...) vào hình trụ đa giác 3D với bán kính toán học r = w / (2 * tan(pi / n)).
+  - Hỗ trợ kéo chuột / vuốt tay (pointer drag) có quán tính (momentum physics), con lăn chuột ngang nhẹ nhàng, nút xoay trước/sau và hệ thống chấm indicator chuyển góc tức thì.
+  - Tích hợp 1-touch copy tên sản phẩm với hiệu ứng pop-bounce checkmark và toast thông báo không gây che khuất.
+  - Đảm bảo chuẩn tiếp cận A11y: tự động chuyển sang layout tĩnh dạng flex scroll khi bật prefers-reduced-motion hoặc ở chế độ Website Builder Edit Mode.
+- [IMPROVE] Nâng cấp phản hồi xúc giác Tactile Buttons & Glow Cards trên toàn bộ Web 1:
+  - Áp dụng spring timing :active { transform: scale(0.96); transition-duration: 70ms; } với đường cong bezier (0.16, 1, 0.3, 1) cho mọi nút bấm, thẻ sản phẩm và nút chép thông tin.
+  - Nâng cấp toast thông báo bo tròn viên thuốc (pill) với backdrop blur 12px và border sáng tinh tế.
 
 v19.0.1.5.0 (2026-11-29)
 ------------------------
@@ -89,6 +100,7 @@ v19.0.1.0.0 (2026-11-26)
         'views/layout.xml',
         'views/snippets/s_gift_hero.xml',
         'views/snippets/s_gift_occasion_bar.xml',
+        'views/snippets/s_gift_3d_showcase.xml',
         'views/snippets/s_gift_featured_grid.xml',
         'views/snippets/snippets.xml',
         'views/pages/home.xml',

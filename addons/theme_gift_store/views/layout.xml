@@ -13,7 +13,7 @@
             <t t-if="website and website.wbh_store_type == 'gift'">
                 <link rel="preconnect" href="https://fonts.googleapis.com"/>
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-                <meta name="theme-color" content="#0B1220"/>
+                <meta name="theme-color" content="#1E3A8A"/>
                 <link
                     rel="stylesheet"
                     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap"
