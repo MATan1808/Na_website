@@ -243,16 +243,16 @@
         </xpath>
     </template>
 
-    <!-- Việt hóa Form Mã giảm giá (Coupon / Discount code) -->
-    <template id="wbh_coupon_form_vi" inherit_id="website_sale.coupon_form" name="WBH — Việt hóa Coupon Form" priority="25">
-        <xpath expr="//input[@name='promo']" position="attributes">
-            <attribute name="t-att-placeholder">'Mã giảm giá...' if website and website.wbh_store_type in ('gift', 'fashion') else 'Discount code...'</attribute>
+    <!-- Ẩn ô nhập Mã giảm giá (Coupon / Discount code) trên 2 website WBH theo yêu cầu của Sếp -->
+    <template id="wbh_coupon_form_vi" inherit_id="website_sale.coupon_form" name="WBH — Ẩn Coupon Form" priority="25">
+        <xpath expr="//form[@name='coupon_code']" position="attributes">
+            <attribute name="t-attf-class">#{'d-none' if website and website.wbh_store_type in ('gift', 'fashion') else 'mb-3'}</attribute>
         </xpath>
-        <xpath expr="//button[@type='submit']" position="replace">
-            <button type="submit" class="btn btn-light border">
-                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Áp dụng</t>
-                <t t-else="">Apply</t>
-            </button>
+    </template>
+
+    <template id="wbh_hide_reduction_code" inherit_id="website_sale.reduction_code" name="WBH — Ẩn Khối Mã Giảm Giá" priority="25">
+        <xpath expr="//tr[contains(@t-if, 'hide_promotions')]" position="attributes">
+            <attribute name="t-if">not hide_promotions and not (website and website.wbh_store_type in ('gift', 'fashion'))</attribute>
         </xpath>
     </template>
 

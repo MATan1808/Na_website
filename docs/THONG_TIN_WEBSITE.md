@@ -172,6 +172,9 @@ Hệ thống đã nạp sẵn 5 dòng sản phẩm chuẩn theo hình ảnh th�
      ```bash
      bash scripts/deploy_linux_server.sh
      ```
+7. **Cẩm Nang & Video Hướng Dẫn Khách Hàng Thêm / Sửa / Xóa Sản Phẩm**:
+   - 📖 **Cẩm nang hướng dẫn chi tiết**: [HUONG_DAN_QUAN_TRI_SAN_PHAM.md](file:///F:/BACKUP_LINUX/web_ban_hang/docs/HUONG_DAN_QUAN_TRI_SAN_PHAM.md) (Hướng dẫn 6 bước thêm mới, sửa nhanh bảng Excel < 60s, biến thể, lưu trữ an toàn & dọn dẹp hàng mẫu AI).
+   - 🎥 **Video thực hành trực quan (1080p kèm Voiceover tiếng Việt)**: [huong_dan_quan_tri_san_pham.mp4](file:///F:/BACKUP_LINUX/web_ban_hang/docs/video_assets/huong_dan_quan_tri_san_pham.mp4) (Thời lượng 2 phút 6 giây, 6 phân cảnh minh họa trực tiếp trên Odoo 19.0 Community).
 
 ---
 

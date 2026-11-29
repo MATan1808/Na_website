@@ -10,6 +10,52 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.15 (2026-11-29)
+
+### Thêm Sản Phẩm Thực Tế Từ Ảnh Deal Todoroki Shoto & Sản Xuất Video Hướng Dẫn Quản Trị Theo Chuẩn 360-Video
+- `[NEW]` **Thêm Mới Sản Phẩm Thực Tế Vào Database Web 1 (`MDD-FB-011`)**:
+  - Trích xuất chính xác 8 mức giá chia lẻ (split deal) từ ảnh viết tay của khách hàng: Card Bo Góc (15k), Huy Hiệu Can Badge 58mm (20k), Huy Hiệu Viền Kẻ Lớn (40k), Clear Card Hologram Bạc (40k), Tranh Ký / Standee (80k), Mochi Bông Tròn Ú 10cm (130k), Set Sticker & Memo (30k), Set 2 Card Kèm Khung (120k).
+  - Tự động cấu hình thuộc tính `Mẫu Goods Todoroki Lựa Chọn` với giá chênh lệch `price_extra` tự động nhảy giá ngoài Storefront khi khách click chọn.
+  - Cập nhật ảnh đại diện chuẩn tỷ lệ `1:1`, giá gốc gạch ngang 30.000 đ (-50%), gắn các tags nhận diện `Todoroki Shoto`, `Mới Về`, `Hàng Hot`, `My Hero Academia` và nạp 80 sản phẩm tồn kho sẵn sàng bán.
+- `[NEW]` **Sản Xuất Video Hướng Dẫn Quản Trị Sản Phẩm MP4 1080p Kèm Voiceover AIaC (`360-video`)**:
+  - Tệp video thành phẩm: `F:\BACKUP_LINUX\web_ban_hang\docs\video_assets\huong_dan_quan_tri_san_pham.mp4` (Full HD 1920x1080 @ 24fps, chuẩn H.264 + AAC, thời lượng 2 phút 6 giây, dung lượng tối ưu 5.58 MB).
+  - Voiceover tiếng Việt chuyên nghiệp qua `edge-tts` (giọng chuẩn `vi-VN-NamMinhNeural`), đồng bộ phụ đề chữ chạy và thanh tiến độ động theo từng frame.
+  - Bao phủ trọn vẹn 6 phân cảnh: Tổng quan hệ thống Odoo 19.0 Community, Quy trình thêm sản phẩm từ ảnh thực tế, Cấu hình biến thể deal chia lẻ, Chỉnh sửa nhanh hàng loạt bằng bảng Excel dưới 60s, Phân biệt Ẩn / Lưu trữ / Xóa an toàn dữ liệu, và Kết quả hiển thị chốt đơn thực tế ngoài website.
+- `[IMPROVE]` **Ẩn Ô Nhập Mã Giảm Giá & Vô Hiệu Hóa Coupon Khuyến Mãi Trên Web 1 & Web 2**:
+  - Ghi đè QWeb template `website_sale.coupon_form` và `website_sale.reduction_code` trong `website_sale_vi_templates.xml` để ẩn hoàn toàn ô nhập mã giảm giá ngoài trang thanh toán/giỏ hàng khi duyệt Web 1 hoặc Web 2 theo đúng quy chuẩn bán hàng của shop (không áp dụng mã coupon).
+  - Vô hiệu hóa toàn bộ chương trình loyalty/coupon trong database Odoo để giao diện thanh toán gọn gàng, tránh gây bối rối cho khách hàng.
+
+---
+
+## v0.4.14 (2026-11-29)
+
+### Biên Soạn Cẩm Nang Quản Trị Sản Phẩm (Thêm - Sửa - Xóa / Lưu Trữ) Cho Khách Hàng
+- `[NEW]` **Phát Hành Tài Liệu Hướng Dẫn Vận Hành & Quản Trị Sản Phẩm Thực Tế (`docs/HUONG_DAN_QUAN_TRI_SAN_PHAM.md`)**:
+  - Hướng dẫn đăng nhập Backend Odoo 19.0 Community và làm quen menu chuyên dụng **`2 Cửa Hàng (WBH)`**.
+  - Quy trình 6 bước chi tiết thêm mới sản phẩm: thông tin cơ bản, ảnh đại diện, giá bán & giá gốc gạch ngang tự động tính `% Giảm giá`, danh mục website, nhãn tags nhận diện bộ lọc, album ảnh nhiều góc chụp và xuất bản lên Web 1/Web 2.
+  - Hướng dẫn tạo biến thể (nhiều deal, búp bê kèm outfit, kích thước size S/M/L/XL, màu sắc) và cấu hình giá phụ chênh lệch.
+  - Hướng dẫn 2 cách chỉnh sửa sản phẩm: sửa form chi tiết và sửa siêu tốc hàng loạt bằng bảng Excel **`Sửa nhanh Giá & Nhãn`** dưới 60 giây/món.
+  - Hướng dẫn phân biệt rõ 3 mức độ: **Ẩn tạm thời (Unpublish)** vs **Lưu trữ (Archive - chuẩn an toàn dữ liệu)** vs **Xóa vĩnh viễn (Delete)**.
+  - Hướng dẫn 2 phương án xử lý toàn bộ sản phẩm mẫu do AI nạp sẵn (Seed Data): sửa đè sản phẩm thật hoặc lưu trữ nhanh toàn bộ để bắt đầu từ con số 0.
+  - Bổ sung liên kết truy cập nhanh trong `docs/THONG_TIN_WEBSITE.md`.
+
+---
+
+## v0.4.13 (2026-11-29)
+
+### Khắc Phục Triệt Để Lỗi Mất Chữ Chân Trang & Chuẩn Hóa Tương Phản Toàn Diện Web 1 Anime Goods
+- `[FIX]` **Sửa Lỗi Mất Chữ Bản Quyền Chân Trang Web Anime (`theme_gift_store` `v19.0.1.10.0`)**:
+  - Gỡ bỏ xung đột cascading giữa `.text-muted` của Bootstrap (màu than chì đậm `rgba(33, 37, 41, 0.7)`) với nền `#1E3A8A` của chân trang `#bottom.o_footer`, cưỡng chế màu `#E2E8F0` cho `.o_footer_copyright_name` và `.text-muted`, nâng tỷ lệ tương phản từ **1.36:1** lên **8.40:1** (đạt chuẩn WCAG AAA).
+  - Chuẩn hóa nút cuộn đầu trang `#o_footer_scrolltop` thành hình tròn hoàn hảo `44px x 44px` (bỏ padding hình bầu dục, thêm `border-radius: 50%`, `padding: 0`, `aspect-ratio: 1/1`), đạt chuẩn touch target $\ge 44\text{px}$.
+  - Sửa lỗi chữ màu trắng chìm trên nền trắng ở khối điều hướng bài viết kế tiếp trên Blog (`#o_wblog_next_container`).
+- `[FIX]` **Triệt Tiêu Lỗi Chìm Chữ Trên Các Trang Chính Sách TMĐT & Tra Cứu Đơn Hàng (`wbh_core` `v19.0.1.7.0`)**:
+  - Loại bỏ hoàn toàn class `text-secondary` (bị Odoo gán màu kem đào `#F0CDA8` tương phản chỉ **1.50:1** trên nền card trắng) tại 12 vị trí trong `policy_pages_templates.xml` và 1 vị trí trong `order_tracking_templates.xml`, chuyển sang màu Slate 700 `#334155` rõ nét đạt tương phản **10.35:1**.
+  - Bổ sung safeguard toàn cục trong `theme_gift.scss` ép class `.text-secondary` hiển thị màu `#475569` (tương phản 8.90:1).
+- `[TEST]` **Bộ 10 Ca Kiểm Thử Độc Lập Toàn Diện Độ Tương Phản & Giao Diện Web Anime**:
+  - Kiểm thử tương phản chân trang, nút scrolltop, topbar, giỏ hàng, thẻ sản phẩm, PDP, tra cứu đơn hàng, 4 trang chính sách và blog, đạt **100% PASS**.
+
+---
+
 ## v0.4.12 (2026-11-29)
 
 ### Kiểm Toán & Tinh Chỉnh Unslopping Toàn Diện Giao Diện 2 Cửa Hàng (9 Passes)

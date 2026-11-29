@@ -1,12 +1,23 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.8.0',
     'category': 'Website/Website',
     'summary': 'Hạ tầng lõi Multi-Website thuần Odoo 19.0 Community cho 2 cửa hàng Quà tặng & Thời trang.',
     'description': """
 WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang — Changelog
 ================================================================
+
+v19.0.1.8.0 (2026-11-29)
+------------------------
+- [NEW] Thêm sản phẩm thực tế Deal Todoroki Shoto (`MDD-FB-011`) từ ảnh chụp thực tế với 8 lựa chọn biến thể giá chia lẻ (15k - 130k), tự động nhảy giá ngoài Storefront.
+- [NEW] Sản xuất video hướng dẫn quản trị sản phẩm Full HD 1080p kèm voiceover tiếng Việt chuẩn AIaC 360-video (`docs/video_assets/huong_dan_quan_tri_san_pham.mp4`).
+- [NEW] Biên soạn cẩm nang quản trị sản phẩm chi tiết 6 bước cho khách hàng (`docs/HUONG_DAN_QUAN_TRI_SAN_PHAM.md`).
+- [IMPROVE] Ẩn ô nhập mã giảm giá (Coupon Code) trên Web 1 & Web 2 theo đúng quy chuẩn bán hàng của shop (không áp mã coupon).
+
+v19.0.1.7.0 (2026-11-29)
+------------------------
+- [FIX] Loại bỏ hoàn toàn class `text-secondary` gây chìm chữ (màu kem nhạt #F0CDA8 tương phản yếu 1.5:1) trên 4 trang Chính sách TMĐT và trang Tra cứu đơn hàng, chuyển sang màu Slate 700 `#334155` rõ nét đạt chuẩn WCAG AAA >= 10.35:1.
 
 v19.0.1.6.0 (2026-11-29)
 ------------------------

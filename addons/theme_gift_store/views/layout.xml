@@ -123,7 +123,7 @@
 
         <!-- Thay thế dòng bản quyền cứng 'Company name' bằng tên Website/Thương hiệu thực tế -->
         <xpath expr="//footer//span[hasclass('o_footer_copyright_name')]" position="replace">
-            <span class="o_footer_copyright_name me-2 small">
+            <span class="o_footer_copyright_name me-2 small text-light" style="color: #E2E8F0 !important;">
                 <t t-if="website and website.wbh_store_type == 'gift'">
                     Bản quyền &amp;copy; <t t-out="website.name or 'Manh Dao Dao - Boku no Hero Academia Anime Goods Shop'"/>
                 </t>

@@ -68,7 +68,7 @@
                                         <span>1. Điều Kiện Áp Dụng Đổi Trả</span>
                                     </h4>
                                     <p class="text-muted mb-3">Shop tiếp nhận và xử lý đổi trả cho các trường hợp sau:</p>
-                                    <ul class="text-secondary mb-4 ps-3">
+                                    <ul class="text-body mb-4 ps-3" style="color: #334155;">
                                         <li class="mb-2">Sản phẩm bị giao sai mẫu mã, sai phân loại (sai character/bias, nhầm outfit hoặc size).</li>
                                         <li class="mb-2">Sản phẩm bị hư hỏng, rách nát, móp méo nặng do quá trình vận chuyển bưu cục.</li>
                                         <li class="mb-2">Thiếu số lượng món đồ hoặc thiếu phụ kiện đi kèm so với đơn đặt hàng.</li>
@@ -92,7 +92,7 @@
                                         <i data-lucide="arrow-right-left" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>3. Quy Trình 3 Bước Đổi Trả &amp; Hoàn Tiền</span>
                                     </h4>
-                                    <ol class="text-secondary mb-4 ps-3">
+                                    <ol class="text-body mb-4 ps-3" style="color: #334155;">
                                         <li class="mb-2"><strong>Bước 1:</strong> Nhắn tin cho shop qua Facebook CSKH hoặc Zalo, gửi kèm Mã đơn hàng và Video mở kiện hàng.</li>
                                         <li class="mb-2"><strong>Bước 2:</strong> Shop xác nhận trong vòng 30 phút và cung cấp mã gửi hoàn hàng hoặc nhân viên bưu cục đến tận nơi lấy hàng.</li>
                                         <li class="mb-2"><strong>Bước 3:</strong> Sau khi shop nhận lại sản phẩm và kiểm tra, tiền sẽ được hoàn trả qua tài khoản ngân hàng (VietQR) trong vòng 24h.</li>
@@ -195,7 +195,7 @@
                                             Nhằm phục vụ nhu cầu sưu tầm card bo góc, badge nhỏ lẻ của các bạn otaku muốn tiết kiệm chi phí vận chuyển,
                                             shop hỗ trợ tùy chọn <strong>"Gom đơn / Giữ hàng tại shop"</strong>:
                                         </p>
-                                        <ul class="mb-0 ps-3 small text-secondary">
+                                        <ul class="mb-0 ps-3 small text-body" style="color: #334155;">
                                             <li class="mb-1"><strong>Phí ship 0đ:</strong> Bạn thanh toán tiền hàng để giữ món đồ mình ưng ý mà không mất phí ship ngay.</li>
                                             <li class="mb-1"><strong>Thời gian lưu kho:</strong> Shop giữ hàng an toàn tại kho tối đa <strong>30 ngày</strong>.</li>
                                             <li class="mb-0"><strong>Khi muốn ship:</strong> Nhắn tin cho shop báo Mã các đơn muốn gom, shop sẽ đóng gói chung vào 01 kiện duy nhất và chỉ thu 01 lần cước ship!</li>
@@ -206,8 +206,8 @@
                                         <i data-lucide="box" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>3. Tiêu Chuẩn Đóng Gói An Toàn</span>
                                     </h4>
-                                    <p class="text-secondary mb-3">Mọi đơn hàng từ shop đều được đóng gói theo quy chuẩn bảo vệ tối đa:</p>
-                                    <ul class="text-secondary mb-4 ps-3 small">
+                                    <p class="text-body mb-3" style="color: #334155;">Mọi đơn hàng từ shop đều được đóng gói theo quy chuẩn bảo vệ tối đa:</p>
+                                    <ul class="text-body mb-4 ps-3 small" style="color: #334155;">
                                         <li class="mb-2"><strong>Card Bo Góc / Postcard:</strong> Bọc sleeve bảo vệ ➔ Kẹp 2 lớp bìa carton lạnh chống gãy góc ➔ Bọc bóng khí ➔ Đặt trong hộp carton cứng.</li>
                                         <li class="mb-2"><strong>Doll Bông 20cm / Outfit:</strong> Bọc túi OPP chống nước ➔ Bọc chống sốc ➔ Đóng hộp carton cứng.</li>
                                         <li class="mb-2"><strong>Badge / Standee Acrylic:</strong> Bọc màng xốp nổ nhiều lớp chống xước xát và gãy vỡ.</li>
@@ -265,7 +265,7 @@
                                         <span>1. Mục Đích Thu Thập Thông Tin Cá Nhân</span>
                                     </h4>
                                     <p class="text-muted mb-2">Shop chỉ thu thập các thông tin tối thiểu cần thiết để phục vụ đơn hàng của bạn:</p>
-                                    <ul class="text-secondary mb-4 ps-3 small">
+                                    <ul class="text-body mb-4 ps-3 small" style="color: #334155;">
                                         <li class="mb-1"><strong>Họ tên, Số điện thoại và Địa chỉ nhận hàng:</strong> Dùng để in phiếu giao hàng và chuyển cho bưu tá giao hàng tận nơi.</li>
                                         <li class="mb-1"><strong>Link Facebook hoặc Số Zalo (tùy chọn):</strong> Dùng để nhân viên CSKH gửi ảnh chụp tình trạng sản phẩm (check cond) và hỗ trợ chốt đơn nhanh.</li>
                                         <li class="mb-1"><strong>Lịch sử giao dịch:</strong> Phục vụ việc đối soát thanh toán chuyển khoản và tra cứu bảo hành, đổi trả.</li>
@@ -287,10 +287,10 @@
                                         <i data-lucide="user-x" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>3. Quyền Lợi Của Khách Hàng Đối Với Dữ Liệu</span>
                                     </h4>
-                                    <p class="text-secondary small mb-3">
+                                    <p class="text-body small mb-3" style="color: #334155;">
                                         Theo quy định của Nghị định 13/2023/NĐ-CP, quý khách có toàn quyền:
                                     </p>
-                                    <ul class="text-secondary mb-4 ps-3 small">
+                                    <ul class="text-body mb-4 ps-3 small" style="color: #334155;">
                                         <li class="mb-1">Yêu cầu kiểm tra, cập nhật hoặc điều chỉnh thông tin cá nhân của mình.</li>
                                         <li class="mb-1">Yêu cầu xóa bỏ hoàn toàn dữ liệu thông tin cá nhân khỏi hệ thống sau khi đơn hàng đã hoàn tất giao nhận.</li>
                                         <li class="mb-0">Mọi yêu cầu xin vui lòng gửi tin nhắn đến kênh CSKH của shop để được xử lý trong vòng 24 giờ.</li>
@@ -338,7 +338,7 @@
                                         <i data-lucide="shopping-cart" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>1. Quy Định Đặt Hàng &amp; Xác Nhận Đơn</span>
                                     </h4>
-                                    <p class="text-secondary small mb-3">
+                                    <p class="text-body small mb-3" style="color: #334155;">
                                         Khi bấm đặt hàng trên website, quý khách đồng ý cung cấp thông tin liên hệ chính xác (Họ tên, SĐT, Địa chỉ).
                                         Hệ thống sẽ gửi thông báo xác nhận và nhân viên sẽ liên hệ đóng gói đơn hàng trong vòng 24 giờ làm việc.
                                     </p>
@@ -347,7 +347,7 @@
                                         <i data-lucide="credit-card" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>2. Quy Định Thanh Toán Qua VietQR</span>
                                     </h4>
-                                    <ul class="text-secondary mb-4 ps-3 small">
+                                    <ul class="text-body mb-4 ps-3 small" style="color: #334155;">
                                         <li class="mb-1">Hệ thống hỗ trợ thanh toán chuyển khoản qua mã <strong>VietQR Napas 247</strong> chuẩn EMVCo tự động điền sẵn số tiền và mã đơn.</li>
                                         <li class="mb-1">Quý khách vui lòng <strong>giữ nguyên nội dung chuyển khoản</strong> do mã QR sinh ra để hệ thống tự động đối soát đơn hàng.</li>
                                         <li class="mb-1">Sau khi chuyển khoản, bạn có thể tải ảnh chụp màn hình giao dịch (bill CK) lên trang đơn hàng để shop xác nhận ngay.</li>
@@ -357,7 +357,7 @@
                                         <i data-lucide="tag" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>3. Chính Sách Sử Dụng Mã Giảm Giá (Voucher)</span>
                                     </h4>
-                                    <ul class="text-secondary mb-4 ps-3 small">
+                                    <ul class="text-body mb-4 ps-3 small" style="color: #334155;">
                                         <li class="mb-1">Mỗi đơn hàng được áp dụng mã giảm giá hợp lệ theo đúng điều kiện giá trị đơn tối thiểu của từng chương trình.</li>
                                         <li class="mb-1">Mã giảm giá không có giá trị quy đổi thành tiền mặt và không áp dụng cộng dồn trừ khi có quy định riêng.</li>
                                     </ul>
@@ -366,7 +366,7 @@
                                         <i data-lucide="scale" class="wbh-lucide-icon" aria-hidden="true"/>
                                         <span>4. Giải Quyết Tranh Chấp &amp; Khiếu Nại</span>
                                     </h4>
-                                    <p class="text-secondary small mb-0">
+                                    <p class="text-body small mb-0" style="color: #334155;">
                                         Mọi tranh chấp phát sinh trong quá trình mua hàng sẽ được ưu tiên giải quyết thông qua thương lượng hòa giải
                                         trên tinh thần hợp tác, tôn trọng quyền lợi chính đáng của người tiêu dùng. Quý khách có thể liên hệ trực tiếp
                                         hotline hoặc fanpage để được hỗ trợ kịp thời nhất.
