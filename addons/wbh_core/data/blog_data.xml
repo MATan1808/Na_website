@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================================================================== -->
+    <!-- 1. CÁC THẺ PHÂN LOẠI BLOG (BLOG.TAG) CHO ANIME GOODS & THỜI TRANG       -->
+    <!-- ===================================================================== -->
+    <record id="tag_doll" model="blog.tag">
+        <field name="name">Búp Bê Doll</field>
+        <field name="color" eval="1"/>
+    </record>
+
+    <record id="tag_card" model="blog.tag">
+        <field name="name">Card Bo Góc</field>
+        <field name="color" eval="2"/>
+    </record>
+
+    <record id="tag_tips" model="blog.tag">
+        <field name="name">Kinh Nghiệm Sưu Tầm</field>
+        <field name="color" eval="3"/>
+    </record>
+
+    <record id="tag_shop_rules" model="blog.tag">
+        <field name="name">Quy Định Shop</field>
+        <field name="color" eval="4"/>
+    </record>
+
+    <record id="tag_fashion_lookbook" model="blog.tag">
+        <field name="name">Lookbook &amp; Streetwear</field>
+        <field name="color" eval="5"/>
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ĐỊNH NGHĨA BLOG CHO TỪNG WEBSITE (WEB 1 & WEB 2)                   -->
+    <!-- ===================================================================== -->
+
+    <!-- Cập nhật blog mặc định blog_blog_1 thành Chuyên mục Cẩm Nang Web 1 Manh Dao Dao -->
+    <record id="website_blog.blog_blog_1" model="blog.blog">
+        <field name="name">Góc Chia Sẻ Otaku · Cẩm Nang Anime Goods</field>
+        <field name="subtitle">Cẩm nang sưu tầm doll bông, bảo quản card bo góc và tin tức goods Boku no Hero Academia</field>
+        <field name="website_id" ref="wbh_core.website_gift_store"/>
+        <field name="cover_properties">{"background-color-class": "o_cc3", "background-image": "url('/wbh_core/static/src/img/anime_goods/bakugo_poster.jpg')", "opacity": "0.35", "resize_class": "o_half_screen_height"}</field>
+    </record>
+
+    <!-- Khởi tạo blog cho Web 2 Thời Trang & Lookbook -->
+    <record id="blog_fashion_store" model="blog.blog">
+        <field name="name">Lookbook &amp; Xu Hướng Thời Trang</field>
+        <field name="subtitle">Cẩm nang phối đồ streetwear, bảng size &amp; phong cách tối giản hiện đại</field>
+        <field name="website_id" ref="wbh_core.website_fashion_store"/>
+        <field name="cover_properties">{"background-color-class": "o_cc4", "background-image": "none", "opacity": "0.2", "resize_class": "o_half_screen_height"}</field>
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 3. BỐN BÀI VIẾT NỘI DUNG CHUẨN SEO CHO MANH DAO DAO (BLOG.POST)       -->
+    <!-- ===================================================================== -->
+
+    <!-- BÀI 1: TẮM VÀ CHĂM SÓC DOLL BÔNG 20CM -->
+    <record id="blog_post_doll_care" model="blog.post">
+        <field name="name">Hướng Dẫn Tắm &amp; Chăm Sóc Búp Bê Bông Cotton Doll 20cm Chuẩn Spa Tại Nhà</field>
+        <field name="subtitle">Bí quyết giặt sạch, sấy phồng tóc xù Bakugo và giữ form body doll không bị xẹp vón</field>
+        <field name="blog_id" ref="website_blog.blog_blog_1"/>
+        <field name="website_id" ref="wbh_core.website_gift_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_doll'), ref('tag_tips')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc3", "background-image": "url('/wbh_core/static/src/img/anime_goods/bakugo_doll_fullset.jpg')", "opacity": "0.3", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Bạn mới đón bé Cotton Doll 20cm đầu tiên về nhà và bối rối không biết tắm giặt sao cho không mất form? Đọc ngay cẩm nang spa doll chi tiết từ A-Z của Manh Dao Dao!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article">
+    <p class="lead text-primary fw-bold">
+        Chào mừng các bạn đến với "tiệm spa búp bê mini" của Manh Dao Dao! Đối với những ai đam mê Cotton Doll 20cm — đặc biệt là các bé có đặc điểm tóc xù cá tính như Bakugo Katsuki hay tóc hai màu như Todoroki — việc giữ cho bé luôn thơm tho, sạch bụi và bông xù là ưu tiên số một.
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Chuẩn Bị Dụng Cụ Spa Cho Bé Doll</h3>
+    <ul class="list-unstyled ps-3">
+        <li class="mb-2"><strong>Dầu gội trẻ em hoặc sữa tắm dịu nhẹ:</strong> Tuyệt đối không dùng bột giặt hay nước giặt có chất tẩy mạnh vì sẽ làm phai màu thêu khuôn mặt.</li>
+        <li class="mb-2"><strong>Khăn bông sạch thấm hút tốt:</strong> 2 chiếc khăn mềm để ép ráo nước.</li>
+        <li class="mb-2"><strong>Máy sấy tóc có chế độ gió mát (Cool mode):</strong> Giúp làm khô sợi bông từ từ mà không làm quéo sợi tóc nhân tạo.</li>
+        <li class="mb-2"><strong>Bàn chải lông mềm / lược chải doll chuyên dụng:</strong> Để gỡ rối và định hình lại nếp tóc sau khi khô.</li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Quy Trình 4 Bước Tắm Doll Không Lo Xẹp Bông</h3>
+    <div class="row g-3 my-2">
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+                <h5 class="fw-bold text-primary">Bước 1: Cởi bỏ trang phục &amp; Làm ướt</h5>
+                <p class="small text-muted mb-0">Tháo toàn bộ outfit (áo khoác, quần, giày, nón). Giặt riêng đồ vải màu đậm để tránh lem sang da búp bê. Xả nhẹ nước ấm khoảng 30°C lên toàn thân doll.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+                <h5 class="fw-bold text-primary">Bước 2: Massage bọt nhẹ nhàng</h5>
+                <p class="small text-muted mb-0">Hòa tan dầu gội ra tay tạo bọt, sau đó thoa đều lên da và tóc. Dùng ngón tay xoa tròn nhẹ nhàng vùng má thêu, gáy và chân tay. Tuyệt đối không vò hay chà xát mạnh.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+                <h5 class="fw-bold text-primary">Bước 3: Ép nước (Nghiêm cấm vắt xoắn)</h5>
+                <p class="small text-muted mb-0">Xả sạch bọt dưới vòi nước chảy. Dùng 2 bàn tay ép chặt theo chiều dọc để nước thoát ra. Bọc bé trong khăn bông dày và ấn đều để khăn hút kiệt nước.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light h-100">
+                <h5 class="fw-bold text-primary">Bước 4: Sấy gió mát &amp; Đánh tơi tóc</h5>
+                <p class="small text-muted mb-0">Bật máy sấy ở chế độ gió mát, giữ khoảng cách 20cm. Vừa sấy vừa dùng lược chải nhẹ các lọn tóc xù của bé. Đặt bé ở nơi thoáng gió 24h để lõi bông khô hoàn toàn.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Mẹo Giữ Má Hồng &amp; Chống Bám Bụi</h3>
+    <p>
+        Sau khi doll đã khô hoàn toàn, bạn có thể dặm lại một chút phấn má hồng chuyên dụng (hoặc phấn má mắt không nhũ) vào hai bên gò má bằng cọ trang điểm mini. Khi cho bé ra ngoài chơi hay đi cà phê cùng bạn bè, đừng quên sắm thêm túi đựng doll trong suốt có lỗ thông khí để bé luôn sạch đẹp như mới nhé!
+    </p>
+
+    <div class="alert alert-info border-0 rounded-3 mt-4">
+        <strong>🍊 Nhắn nhủ từ Manh Dao Dao:</strong> Mọi bé Cotton Doll 20cm tại shop đều được kiểm tra kỹ đường may, thêu mắt sắc sảo và đóng gói cẩn thận kèm túi bảo vệ. Nếu cần tư vấn thêm về outfit vừa vặn cho bé, đừng ngần ngại nhắn tin cho shop qua nút Chat Web hoặc Facebook nhé!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- BÀI 2: THUẬT NGỮ SƯU TẦM ANIME GOODS A-Z -->
+    <record id="blog_post_anime_jargon" model="blog.post">
+        <field name="name">Thuật Ngữ Sưu Tầm Anime Goods A-Z: Df, Mddf, Keep Hàng, Cond Là Gì?</field>
+        <field name="subtitle">Giải mã toàn bộ từ điển giao dịch goods anime cho người mới gia nhập fandom</field>
+        <field name="blog_id" ref="website_blog.blog_blog_1"/>
+        <field name="website_id" ref="wbh_core.website_gift_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_tips'), ref('tag_shop_rules')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc3", "background-image": "url('/wbh_core/static/src/img/anime_goods/todoroki_goods_collection.jpg')", "opacity": "0.3", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Lướt chợ goods thấy ghi "cond 99%", "mddf nhẹ góc", "deal keep 7 ngày", "pass all char"? Xem ngay bảng thuật ngữ chuẩn xác nhất để tránh bỡ ngỡ khi chốt deal!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article">
+    <p class="lead text-primary fw-bold">
+        Bước chân vào thế giới sưu tầm Goods Anime (Merchandise), chắc hẳn không ít bạn từng "hoa mắt chóng mặt" trước hàng loạt từ viết tắt lạ lẫm trên các bài pass đồ hay sàn thương mại. Dưới đây là cuốn từ điển mini chuẩn xác nhất do Manh Dao Dao tổng hợp dành riêng cho các "thợ săn deal"!
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Nhóm Thuật Ngữ Về Tình Trạng Hàng (Condition &amp; Defect)</h3>
+    <div class="table-responsive my-3">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th style="width: 25%;">Thuật ngữ</th>
+                    <th style="width: 35%;">Nghĩa đầy đủ</th>
+                    <th>Giải thích chi tiết &amp; Ví dụ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-bold text-danger">DF (Defect)</td>
+                    <td>Lỗi sản phẩm / Khuyết tật</td>
+                    <td>Hàng bị trầy xước, cấn móp, gãy gập, rách góc hoặc lỗi in ấn từ nhà sản xuất. Thường có giá rẻ hơn hàng nguyên vẹn.</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold text-warning">MDDF (Minor Defect)</td>
+                    <td>Lỗi siêu nhỏ / Khó thấy</td>
+                    <td>Vết xước dăm nhẹ chỉ thấy khi soi dưới ánh đèn chéo, góc bo hơi chớm trắng li ti. Tại Manh Dao Dao: <em>"Hàng mddf, df nặng shop sẽ note rõ ràng"</em>.</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold text-success">COND (Condition)</td>
+                    <td>Tình trạng bảo quản</td>
+                    <td>Đánh giá độ mới của món đồ: <strong>Cond 99%</strong> (gần như bóc seal chưa dùng), <strong>Cond 90%</strong> (có dấu hiệu trưng bày nhẹ).</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold text-info">SEAL</td>
+                    <td>Nguyên bao bì gốc</td>
+                    <td>Sản phẩm còn nằm nguyên trong túi bọc/hộp nguyên bản của nhà sản xuất, chưa từng bị mở ra.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Nhóm Thuật Ngữ Giao Dịch &amp; Giữ Hàng (Deal &amp; Keep)</h3>
+    <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item">
+            <strong>Keep hàng:</strong> Đặt cọc hoặc nhờ shop giữ hộ món đồ trong một khoảng thời gian (thường từ 3–7 ngày) để đợi gom thêm đơn khác hoặc chờ lương về rồi thanh toán ship một thể.
+        </li>
+        <li class="list-group-item">
+            <strong>Pass / Pass all char:</strong> Sang nhượng lại món đồ hoặc thanh lý trọn bộ tất cả các nhân vật trong một box/set.
+        </li>
+        <li class="list-group-item">
+            <strong>Split / Share box:</strong> Mua chung một hộp lớn gồm nhiều nhân vật ngẫu nhiên (Blind Box), mỗi bạn đăng ký nhận nhân vật mình bias/thích để chia tiền công bằng.
+        </li>
+        <li class="list-group-item">
+            <strong>Vid check / Check cond:</strong> Video quay cận cảnh từng góc cạnh món đồ dưới ánh sáng đèn để người mua thẩm định tình trạng trước khi chuyển khoản.
+        </li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Nhóm Phụ Kiện Bảo Vệ Card &amp; Goods</h3>
+    <p>
+        Để bảo vệ card bo góc và huy hiệu không bị trầy xước, bạn sẽ thường gặp:
+    </p>
+    <ul>
+        <li><strong>Sleeve:</strong> Túi bọc màng nhựa mỏng trong suốt bảo vệ bề mặt card đầu tiên.</li>
+        <li><strong>Toploader (Top):</strong> Khung nhựa cứng bảo vệ bên ngoài sleeve, chống cong gập khi vận chuyển.</li>
+        <li><strong>Binder:</strong> Sổ đựng card chuyên dụng có nhiều ngăn để lật xem bộ sưu tập.</li>
+    </ul>
+
+    <div class="alert alert-success border-0 rounded-3 mt-4">
+        <strong>🍊 Lời khuyên vàng:</strong> Khi mua goods nhạy cảm như card bo góc hay búp bê, hãy luôn trao đổi rõ về cond và yêu cầu vid check nếu cần. Tại Manh Dao Dao, bạn chỉ cần bấm nút <em>"Cần vid check hoặc tư vấn chọn hàng?"</em> ngay tại trang sản phẩm là shop sẽ hỗ trợ ngay!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- BÀI 3: PHÂN BIỆT CARD BO GÓC THẬT (OFFICIAL) VS GIẢ (FAKE) -->
+    <record id="blog_post_card_auth" model="blog.post">
+        <field name="name">Bí Quyết Phân Biệt Card Bo Góc Anime Thật (Official) vs Card Giả (Fake/Fanmade)</field>
+        <field name="subtitle">Cách soi chất giấy, góc bo máy, độ phản quang hologram và độ sắc nét chi tiết in</field>
+        <field name="blog_id" ref="website_blog.blog_blog_1"/>
+        <field name="website_id" ref="wbh_core.website_gift_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_card'), ref('tag_tips')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc3", "background-image": "url('/wbh_core/static/src/img/fb_manhdaodao/post01_01.jpg')", "opacity": "0.3", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Làm sao để không bị "hớ" khi mua card bo góc MHA đắt tiền? Cùng Manh Dao Dao soi kỹ 4 điểm nhận diện card official chính hãng cực chuẩn!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article">
+    <p class="lead text-primary fw-bold">
+        Card bo góc (Photocards / Snapmide / Clear Card) của My Hero Academia luôn là một trong những món goods được săn đón nồng nhiệt nhất. Tuy nhiên, sự xuất hiện của các loại card in lậu, card fanmade tự in với mức giá rẻ bất ngờ khiến nhiều bạn mới sưu tầm dễ bị nhầm lẫn. Cùng Manh Dao Dao bỏ túi ngay 4 dấu hiệu phân biệt card Official chuẩn xác dưới đây!
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Kiểm Tra Góc Bo Của Thẻ (Die-Cut Corner)</h3>
+    <div class="p-3 border-start border-4 border-primary bg-light my-2">
+        <p class="mb-1"><strong>Card Official:</strong> Được dập bằng khuôn máy công nghiệp chuyên dụng, 4 góc bo tròn có bán kính cực kỳ đều đặn, mép cắt dứt khoát, mịn màng và không hề có xơ giấy thừa hay vết bấm kềm thủ công.</p>
+        <p class="mb-0"><strong>Card Giả / Fanmade:</strong> Các góc bo thường không đều nhau, có thể bị méo hoặc viền cắt để lại răng cưa gồ ghề do cắt bằng dao bấm cầm tay.</p>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Độ Dày &amp; Cốt Giấy Tráng Phủ (Paper Stock &amp; Coating)</h3>
+    <p>
+        Các dòng card chính hãng từ Movic, Ensky, Toho Animation hay Shueisha thường sử dụng cốt giấy mỹ thuật cao cấp có tráng phủ bề mặt (UV bóng hoặc cán mờ mịn màng):
+    </p>
+    <ul>
+        <li>Thẻ khi cầm trên tay cho cảm giác đanh chắc, có độ đàn hồi cao, búng nhẹ nghe tiếng vang đặc trưng.</li>
+        <li>Card giả thường dùng giấy in ảnh thông thường quá dày hoặc quá mềm, dễ bị tách lớp (delamination) khi bẻ cong nhẹ hoặc ngả màu ố vàng sau vài tuần trưng bày.</li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Màng Phản Quang Hologram &amp; Độ Trong Suốt Clear Card</h3>
+    <p>
+        Đối với các dòng thẻ hiếm (Rare / Secret / Hologram):
+    </p>
+    <ul>
+        <li><strong>Card Thật:</strong> Lớp hologram ánh bạc hoặc ánh cầu vồng được ép nhiệt chìm vào bề mặt, khi nghiêng qua ánh đèn tạo hiệu ứng tia sáng mịn màng, sắc nét từng chi tiết mà không che mất khuôn mặt nhân vật.</li>
+        <li><strong>Clear Card (Thẻ nhựa trong):</strong> Nhựa trong suốt không gợn bọt khí, phần in mực nhân vật nổi vân sắc sảo, không bị bong tróc khi cọ xát nhẹ.</li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">4. Dòng Chữ Bản Quyền In Nhỏ Ở Mặt Sau (Copyright Notice)</h3>
+    <p>
+        Đây là chi tiết "chết người" mà các xưởng in lậu khó lòng làm giả hoàn hảo:
+    </p>
+    <div class="alert alert-secondary border-0 my-3">
+        <code>© K. Horikoshi / Shueisha, My Hero Academia Project · NOT FOR SALE / MADE IN JAPAN</code>
+    </div>
+    <p>
+        Trên card Official, dòng chữ bản quyền này dù in cỡ chữ siêu nhỏ (chỉ 1–2mm) nhưng từng nét chữ vẫn cực kỳ sắc sảo, rõ ràng, không bị nhòe nét hay đứt gãy. Ngược lại, card scan lại sẽ bị vỡ hạt pixel, chữ bị mờ hoặc sai lỗi chính tả.
+    </p>
+
+    <div class="alert alert-primary border-0 rounded-3 mt-4">
+        <strong>🍊 Yên tâm tại Manh Dao Dao:</strong> 100% card bo góc và goods tại shop đều là hàng Official chuẩn bản quyền Nhật Bản được tuyển chọn kỹ lưỡng. Mọi đơn card đều được bọc sẵn Sleeve bảo vệ + chèn bìa lạnh chống gập và gửi hàng bằng ĐVVC Viettel Post nhanh chóng!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- BÀI 4: QUY ĐỊNH UNBOX VÀ GIAO NHẬN -->
+    <record id="blog_post_unbox_rules" model="blog.post">
+        <field name="name">Quy Định Quay Video Unbox &amp; Chính Sách Giao Nhận Tại Manh Dao Dao</field>
+        <field name="subtitle">Cam kết quyền lợi tối đa cho khách hàng: Tiền trao tay, quýt về ngay!</field>
+        <field name="blog_id" ref="website_blog.blog_blog_1"/>
+        <field name="website_id" ref="wbh_core.website_gift_store"/>
+        <field name="author_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_shop_rules')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="cover_properties">{"background-color-class": "o_cc3", "background-image": "url('/wbh_core/static/src/img/fb_manhdaodao/post02_01.jpg')", "opacity": "0.3", "resize_class": "o_half_screen_height"}</field>
+        <field name="teaser">Để đảm bảo 100% quyền lợi khi mua sắm, các bạn nhớ quay video clip mở hộp liền mạch nhé. Đây là hướng dẫn cụ thể cách quay unbox chuẩn nhất!</field>
+        <field name="content"><![CDATA[
+<div class="wbh-blog-article">
+    <p class="lead text-primary fw-bold">
+        Với tiêu chí <em>"Tiền trao tay, quýt về ngay"</em>, Manh Dao Dao luôn nỗ lực hết mình để từng gói hàng đến tay bạn đều nguyên vẹn, lung linh và đúng món đồ bạn yêu thích. Để bảo vệ quyền lợi tối đa cho cả người mua và shop trong quá trình vận chuyển, các bạn vui lòng lưu ý chính sách dưới đây nhé!
+    </p>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">1. Bốn Tiêu Chuẩn Cho Video Mở Hộp (Unboxing Video) Hợp Lệ</h3>
+    <p>
+        Trong trường hợp đơn hàng có sự cố (thiếu món, nhầm phân loại, hư hỏng do bên vận chuyển), Manh Dao Dao <strong>chỉ tiếp nhận và xử lý khi có video mở hộp</strong> đáp ứng đủ 4 tiêu chí:
+    </p>
+    <div class="row g-3 my-2">
+        <div class="col-md-6">
+            <div class="p-3 border rounded border-success bg-light h-100">
+                <h6 class="fw-bold text-success">✓ 1. Quay rõ 6 mặt kiện hàng trước khi bóc</h6>
+                <p class="small text-muted mb-0">Trước khi rạch băng keo, hãy quay cận cảnh 6 mặt của hộp carton / bọc hàng để chứng minh kiện hàng còn nguyên niêm phong, không bị rạch rách trước đó.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded border-success bg-light h-100">
+                <h6 class="fw-bold text-success">✓ 2. Quay rõ phiếu gửi hàng Viettel Post</h6>
+                <p class="small text-muted mb-0">Đưa camera soi rõ mã vận đơn, tên người gửi (Manh Dao Dao) và tên người nhận in trên nhãn bưu điện dán bên ngoài.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded border-success bg-light h-100">
+                <h6 class="fw-bold text-success">✓ 3. Video liền mạch, không cắt ghép</h6>
+                <p class="small text-muted mb-0">Video quay liên tục từ lúc bắt đầu khui hộp đến khi đếm đủ số lượng sản phẩm. Không tua nhanh (fast-forward) và không cắt nối đoạn video.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded border-success bg-light h-100">
+                <h6 class="fw-bold text-success">✓ 4. Kiểm tra cận cảnh món đồ nghi vấn</h6>
+                <p class="small text-muted mb-0">Nếu phát hiện món đồ bị lỗi nặng bất thường không đúng mô tả, hãy giữ món đồ trước ống kính để shop nhìn rõ chi tiết sự cố.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">2. Lịch Đi Đơn Cố Định &amp; Đơn Vị Vận Chuyển</h3>
+    <ul class="list-unstyled ps-3">
+        <li class="mb-3">
+            <strong>📅 Đi đơn vào Chủ Nhật hàng tuần:</strong><br/>
+            Để tối ưu thời gian gom hàng và đóng gói cẩn thận nhất, shop sẽ chốt đơn và gửi bưu cục tập trung vào mỗi <strong>Chủ Nhật</strong>. Các bạn lưu ý thời gian để chủ động kế hoạch nhận hàng nhé!
+        </li>
+        <li class="mb-3">
+            <strong>🚚 Đơn vị vận chuyển duy nhất: ĐVVC VIETTEL POST:</strong><br/>
+            Cước phí tiêu chuẩn từ <strong>12.000 đ – 20.000 đ</strong> tùy khu vực nội tỉnh hay liên tỉnh. Viettel Post giúp đảm bảo hàng hóa bưu kiện được vận chuyển an toàn, giao tận tay.
+        </li>
+        <li class="mb-3">
+            <strong>📦 Phí đóng gói cố định 5.000 đ/đơn:</strong><br/>
+            Thay vì tính các loại thuế phức tạp, shop áp dụng duy nhất 5k phí đóng gói cho mỗi đơn để trang trải chi phí hộp carton cứng, màng bóng khí chống sốc (bubble wrap), bìa lạnh chống gập card và băng keo niêm phong chắc chắn.
+        </li>
+    </ul>
+
+    <h3 class="mt-4 mb-3 text-dark fw-bold">3. Kênh Tiếp Nhận Khiếu Nại Nhanh</h3>
+    <p>
+        Khi có bất kỳ câu hỏi nào về đơn hàng, các bạn chỉ cần gửi video unbox qua:
+    </p>
+    <ul>
+        <li><strong>Facebook Fanpage:</strong> <a href="https://www.facebook.com/an.na.116565?locale=vi_VN" target="_blank" class="fw-bold text-primary">Manh Dao Dao Goods Anime</a></li>
+        <li><strong>Hoặc Chat trực tiếp:</strong> Bấm nút <em>"Chat tại Web"</em> ở góc phải màn hình để được hỗ trợ tức thì.</li>
+    </ul>
+
+    <div class="alert alert-warning border-0 rounded-3 mt-4">
+        <strong>⚠️ Lưu ý về hàng mddf:</strong> Vì đặc thù goods anime nhập khẩu (card, can badge), các vết lỗi nhỏ (mddf) khó tránh khỏi từ khâu sản xuất shop sẽ luôn note rõ trên web. Mong các bạn thông cảm và đọc kỹ mô tả trước khi chốt đơn nha!
+    </div>
+</div>
+        ]]></field>
+    </record>
+
+</odoo>

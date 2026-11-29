@@ -5,6 +5,74 @@
         và tự động ẩn các thuộc tính / giá trị thuộc tính không có sản phẩm trên Website hiện tại.
         Khóa chặt trong website.wbh_store_type in ('gift', 'fashion') để đảm bảo an toàn Multi-Website.
     -->
+
+    <!-- ========================================== -->
+    <!-- 1. HEADER & NAVBAR                         -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa Cart Link trong Header -->
+    <template id="wbh_header_cart_link_vi" inherit_id="website_sale.header_cart_link" name="WBH — Việt hóa Cart Link Header" priority="25">
+        <xpath expr="//span[@t-if='_text']" position="replace">
+            <span t-if="_text" t-attf-class="#{_text_class}">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Giỏ hàng</t>
+                <t t-else="">My Cart</t>
+            </span>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Wishlist Link trong Header -->
+    <template id="wbh_header_wishlist_link_vi" inherit_id="website_sale_wishlist.header_wishlist_link" name="WBH — Việt hóa Wishlist Link Header" priority="25">
+        <xpath expr="//span[@t-if='_text']" position="replace">
+            <span t-if="_text" t-attf-class="#{_text_class}">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Yêu thích</t>
+                <t t-else="">Wishlist</t>
+            </span>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Searchbox Placeholder & Title -->
+    <template id="wbh_website_search_box_vi" inherit_id="website.website_search_box" name="WBH — Việt hóa Ô tìm kiếm" priority="25">
+        <xpath expr="//input[@name='search']" position="attributes">
+            <attribute name="t-att-placeholder">'Tìm kiếm sản phẩm anime goods...' if website and website.wbh_store_type in ('gift', 'fashion') else (placeholder if placeholder else search_placeholder)</attribute>
+        </xpath>
+        <xpath expr="//button[@type='submit']" position="attributes">
+            <attribute name="t-att-title">'Tìm kiếm' if website and website.wbh_store_type in ('gift', 'fashion') else 'Search'</attribute>
+            <attribute name="t-att-aria-label">'Tìm kiếm' if website and website.wbh_store_type in ('gift', 'fashion') else 'Search'</attribute>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Dropdown Menu Người dùng Portal -->
+    <template id="wbh_portal_user_dropdown_vi" inherit_id="portal.user_dropdown" name="WBH — Việt hóa User Dropdown" priority="25">
+        <xpath expr="//a[@id='o_backend_user_dropdown_link']" position="replace">
+            <a groups="base.group_user" href="/odoo" role="menuitem" class="dropdown-item ps-3" id="o_backend_user_dropdown_link">
+                <i class="fa fa-fw fa-th me-1 small text-primary-emphasis"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Ứng dụng</t>
+                <t t-else="">Apps</t>
+            </a>
+        </xpath>
+        <xpath expr="//a[@id='o_logout']" position="replace">
+            <a t-attf-href="/web/session/logout?redirect=/" role="menuitem" id="o_logout" class="dropdown-item ps-3">
+                <i class="fa fa-fw fa-sign-out me-1 small text-primary-emphasis"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Đăng xuất</t>
+                <t t-else="">Logout</t>
+            </a>
+        </xpath>
+    </template>
+
+    <template id="wbh_my_account_link_vi" inherit_id="portal.my_account_link" name="WBH — Việt hóa My Account Link" priority="25">
+        <xpath expr="//a[@href='/my/home']" position="replace">
+            <a href="/my/home" role="menuitem" class="dropdown-item ps-3">
+                <i class="fa fa-fw fa-id-card-o me-1 small text-primary-emphasis"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Tài khoản của tôi</t>
+                <t t-else="">My Account</t>
+            </a>
+        </xpath>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 2. TRANG SẢN PHẨM & BỘ LỌC                -->
+    <!-- ========================================== -->
+
     <template
         id="wbh_all_products_link_name_vi"
         inherit_id="website_sale.all_products_link_name"
@@ -143,6 +211,51 @@
         </xpath>
     </template>
 
+    <!-- ========================================== -->
+    <!-- 3. GIỎ HÀNG (/shop/cart)                  -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa nút Đặt lại nhanh (Quick reorder) -->
+    <template id="wbh_quick_reorder_button_vi" inherit_id="website_sale.quick_reorder_button" name="WBH — Việt hóa Quick Reorder" priority="25">
+        <xpath expr="//button[@id='quick_reorder_button']" position="replace">
+            <button id="quick_reorder_button" type="button" class="btn btn-sm btn-link" data-bs-toggle="offcanvas" data-bs-target="#quick_reorder_sidebar" aria-controls="quick_reorder_sidebar" t-att-disabled="not order_history">
+                <i class="fa fa-rotate-left me-2"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Đặt lại nhanh</t>
+                <t t-else="">Quick reorder</t>
+            </button>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Nút điều hướng giỏ hàng (Continue shopping / or / Confirm Order) -->
+    <template id="wbh_navigation_buttons_vi" inherit_id="website_sale.navigation_buttons" name="WBH — Việt hóa Navigation Buttons" priority="25">
+        <xpath expr="//div[@t-if='not hide_payment_button']/span" position="replace">
+            <span class="px-3">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">hoặc</t>
+                <t t-else="">or</t>
+            </span>
+        </xpath>
+        <xpath expr="//a[contains(@t-att-href, '/shop')]" position="replace">
+            <a t-att-href="'/shop'" class="mt-2 mt-lg-0 text-center">
+                <i class="fa fa-angle-left me-2 fw-light"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Tiếp tục mua hàng</t>
+                <t t-else="">Continue shopping</t>
+            </a>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Form Mã giảm giá (Coupon / Discount code) -->
+    <template id="wbh_coupon_form_vi" inherit_id="website_sale.coupon_form" name="WBH — Việt hóa Coupon Form" priority="25">
+        <xpath expr="//input[@name='promo']" position="attributes">
+            <attribute name="t-att-placeholder">'Mã giảm giá...' if website and website.wbh_store_type in ('gift', 'fashion') else 'Discount code...'</attribute>
+        </xpath>
+        <xpath expr="//button[@type='submit']" position="replace">
+            <button type="submit" class="btn btn-light border">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Áp dụng</t>
+                <t t-else="">Apply</t>
+            </button>
+        </xpath>
+    </template>
+
     <!-- CR-07: Việt hóa khối Tổng kết giỏ hàng, ẩn dòng Thuế và hiển thị Phí gói cố định trên Web 1 -->
     <template
         id="wbh_cart_total_packaging_fee"
@@ -206,6 +319,381 @@
                     <t t-else="">Total</t>
                 </strong>
             </td>
+        </xpath>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 4. ĐỊA CHỈ & THANH TOÁN (/shop/address, checkout) -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa Badge và nút Thao tác trên Card Địa chỉ -->
+    <template id="wbh_address_card_vi" inherit_id="portal.address_card" name="WBH — Việt hóa Address Card" priority="25">
+        <xpath expr="//span[@t-if='is_user_address']" position="replace">
+            <span t-if="is_user_address" t-att-class="badge_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Địa chỉ chính</t>
+                <t t-else="">Main Address</t>
+            </span>
+        </xpath>
+        <xpath expr="//span[@t-elif=&quot;contact.type=='delivery'&quot;]" position="replace">
+            <span t-elif="contact.type=='delivery'" t-att-class="badge_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Địa chỉ giao hàng</t>
+                <t t-else="">Delivery Address</t>
+            </span>
+        </xpath>
+        <xpath expr="//span[@t-elif=&quot;contact.type=='invoice'&quot;]" position="replace">
+            <span t-elif="contact.type=='invoice'" t-att-class="badge_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Địa chỉ thanh toán</t>
+                <t t-else="">Billing Address</t>
+            </span>
+        </xpath>
+        <xpath expr="//a[@name='card_address_ref']" position="attributes">
+            <attribute name="t-att-title">'Sửa địa chỉ này' if website and website.wbh_store_type in ('gift', 'fashion') else 'Edit this address'</attribute>
+            <attribute name="t-att-aria-label">'Sửa địa chỉ này' if website and website.wbh_store_type in ('gift', 'fashion') else 'Edit this address'</attribute>
+        </xpath>
+        <xpath expr="//a[contains(@class, 'o_remove_address')]" position="attributes">
+            <attribute name="t-att-title">'Xóa địa chỉ này' if website and website.wbh_store_type in ('gift', 'fashion') else 'Remove this address'</attribute>
+            <attribute name="t-att-aria-label">'Xóa địa chỉ này' if website and website.wbh_store_type in ('gift', 'fashion') else 'Remove this address'</attribute>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Danh sách Địa chỉ Giao hàng & Nút Thêm Địa chỉ -->
+    <template id="wbh_delivery_address_list_vi" inherit_id="website_sale.delivery_address_list" name="WBH — Việt hóa Delivery Address List" priority="25">
+        <xpath expr="//h5[@name='delivery_address_title']" position="replace">
+            <h5 name="delivery_address_title" class="mb-0">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Địa chỉ giao hàng</t>
+                <t t-else="">Delivery address</t>
+            </h5>
+        </xpath>
+        <xpath expr="//a[contains(@class, 'o_address_card_add_new')]" position="replace">
+            <a t-if="not order.website_id.is_public_user()" role="button" t-att-href="new_address_url" t-att-data-address-type="address_type" class="o_address_card_add_new btn btn-outline-primary btn-sm" t-att-title="'Thêm địa chỉ' if website and website.wbh_store_type in ('gift', 'fashion') else 'Add an address'" t-att-aria-label="'Thêm địa chỉ' if website and website.wbh_store_type in ('gift', 'fashion') else 'Add an address'">
+                <i class="oi oi-plus me-2"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Thêm địa chỉ</t>
+                <t t-else="">Add Address</t>
+            </a>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Danh sách Địa chỉ Thanh toán & Checkbox Giống địa chỉ giao hàng -->
+    <template id="wbh_billing_address_list_vi" inherit_id="website_sale.billing_address_list" name="WBH — Việt hóa Billing Address List" priority="25">
+        <xpath expr="//div[@id='billing_address_list']//p" position="replace">
+            <p t-attf-class="mb-0 {{only_services and 'h4' or 'h5'}}">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Địa chỉ thanh toán</t>
+                <t t-else="">Billing address</t>
+            </p>
+        </xpath>
+        <xpath expr="//a[contains(@t-attf-class, 'o_add_billing_address_btn')]" position="replace">
+            <a role="button" t-att-href="new_address_url" t-att-data-address-type="address_type" t-attf-class="o_address_card_add_new o_add_billing_address_btn btn btn-outline-primary btn-sm {{'d-none' if use_delivery_as_billing and has_delivery else ''}}" t-att-title="'Thêm địa chỉ' if website and website.wbh_store_type in ('gift', 'fashion') else 'Add an address'" t-att-aria-label="'Thêm địa chỉ' if website and website.wbh_store_type in ('gift', 'fashion') else 'Add an address'">
+                <i class="oi oi-plus me-2"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Thêm địa chỉ</t>
+                <t t-else="">Add Address</t>
+            </a>
+        </xpath>
+        <xpath expr="//span[@name='use_delivery_as_billing_text']" position="replace">
+            <span name="use_delivery_as_billing_text">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Địa chỉ thanh toán giống địa chỉ giao hàng</t>
+                <t t-else="">Same as delivery address</t>
+            </span>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Thẻ Địa chỉ trên Checkout (Delivery & Billing) -->
+    <template id="wbh_address_on_checkout_vi" inherit_id="website_sale.address_on_checkout" name="WBH — Việt hóa Address on Checkout" priority="25">
+        <xpath expr="//div[contains(@class, 'gap-4')]/div[1]//t[@t-if='order.pickup_location_data']/p" position="replace">
+            <p t-att-class="delivery_title_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Giao đến điểm nhận hàng</t>
+                <t t-else="">Deliver to pickup point</t>
+            </p>
+        </xpath>
+        <xpath expr="//div[contains(@class, 'gap-4')]/div[1]//t[@t-else='']/p" position="replace">
+            <p t-att-class="delivery_title_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Giao hàng</t>
+                <t t-else="">Delivery</t>
+            </p>
+        </xpath>
+        <xpath expr="//p[@t-if='use_delivery_as_billing and not only_services']" position="replace">
+            <p t-if="use_delivery_as_billing and not only_services" t-att-class="delivery_title_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Giao hàng &amp; Thanh toán</t>
+                <t t-else="">Delivery &amp; Billing</t>
+            </p>
+        </xpath>
+        <xpath expr="//p[@t-else='']" position="replace">
+            <p t-else="" t-att-class="delivery_title_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Thanh toán</t>
+                <t t-else="">Billing</t>
+            </p>
+        </xpath>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 5. XÁC NHẬN ĐƠN HÀNG (/shop/confirmation) -->
+    <!-- ========================================== -->
+
+    <template id="wbh_confirmation_vi" inherit_id="website_sale.confirmation" name="WBH — Việt hóa Trang Xác Nhận Đơn Hàng" priority="25">
+        <xpath expr="//h3" position="replace">
+            <h3>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Cảm ơn bạn đã đặt hàng!</t>
+                <t t-else="">Thank you for your order.</t>
+            </h3>
+        </xpath>
+        <xpath expr="//a[@href='/shop/print']" position="replace">
+            <a t-att-title="'In đơn hàng' if website and website.wbh_store_type in ('gift', 'fashion') else 'Print'" role="button" class="d-none d-md-inline-block btn btn-light ms-auto" href="/shop/print" target="_blank" t-att-aria-label="'In đơn hàng' if website and website.wbh_store_type in ('gift', 'fashion') else 'Print'">
+                <i class="fa fa-print me-2"/>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">In đơn hàng</t>
+                <t t-else="">Print</t>
+            </a>
+        </xpath>
+        <xpath expr="//div[@id='order_name']//span[1]" position="replace">
+            <span>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Đơn hàng</t>
+                <t t-else="">Order</t>
+            </span>
+        </xpath>
+        <xpath expr="//p[contains(@class, 'alert-info')]//a[contains(@class, 'o_translate_inline')]" position="replace">
+            <a role="button" t-att-href="order.partner_id.signup_prepare() and order.partner_id.with_context(relative_url=True)._get_signup_url()" class="btn btn-primary o_translate_inline">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Đăng ký tài khoản</t>
+                <t t-else="">Sign Up</t>
+            </a>
+        </xpath>
+        <xpath expr="//p[contains(@class, 'alert-info')]//span[contains(@class, 'align-middle')]" position="replace">
+            <span class="align-middle">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">để theo dõi trạng thái đơn hàng của bạn.</t>
+                <t t-else="">to follow your order.</t>
+            </span>
+        </xpath>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 6. YÊU THÍCH (/shop/wishlist)             -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa Wishlist (My Wishlist, Your wishlist is empty!, Shop button) -->
+    <template id="wbh_product_wishlist_vi" inherit_id="website_sale_wishlist.product_wishlist" name="WBH — Việt hóa Trang Yêu Thích" priority="25">
+        <xpath expr="//div[contains(@class, 'o_wishlist_products_header')]//h1" position="replace">
+            <h1 class="h4-fs mb-0">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Danh sách Yêu thích</t>
+                <t t-else="">My Wishlist</t>
+            </h1>
+        </xpath>
+        <xpath expr="//div[@id='empty-wishlist-message']//h5" position="replace">
+            <h5 class="mb-3" style="text-align: center;">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Danh sách yêu thích của bạn đang trống!</t>
+                <t t-else="">Your wishlist is empty!</t>
+            </h5>
+        </xpath>
+        <xpath expr="//div[@id='empty-wishlist-message']//a[@href='/shop']" position="replace">
+            <a href="/shop" class="btn btn-primary">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Khám phá Goods ngay</t>
+                <t t-else="">Shop</t>
+            </a>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa nút Thêm vào Yêu thích trên Chi tiết sản phẩm -->
+    <template id="wbh_product_add_to_wishlist_vi" inherit_id="website_sale_wishlist.product_add_to_wishlist" name="WBH — Việt hóa Nút Wishlist Sản Phẩm" priority="25">
+        <xpath expr="//a[@data-action='o_wishlist']" position="attributes">
+            <attribute name="t-att-title">'Thêm vào yêu thích' if website and website.wbh_store_type in ('gift', 'fashion') else 'Add to wishlist'</attribute>
+        </xpath>
+        <xpath expr="//a[@data-action='o_wishlist']//i" position="attributes">
+            <attribute name="t-att-aria-label">'Thêm vào yêu thích' if website and website.wbh_store_type in ('gift', 'fashion') else 'Add to wishlist'</attribute>
+        </xpath>
+        <xpath expr="//a[@data-action='o_wishlist']//span" position="replace">
+            <span t-att-class="_span_classes">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Thêm vào yêu thích</t>
+                <t t-else="">Add to wishlist</t>
+            </span>
+        </xpath>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 7. QUẢN LÝ ĐƠN HÀNG PORTAL (/my/orders)    -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa Portal Orders: Mã đơn hàng, Ngày đặt, Tổng tiền -->
+    <template id="wbh_portal_my_orders_vi" inherit_id="sale.portal_my_orders" name="WBH — Việt hóa Bảng Đơn Hàng Portal" priority="25">
+        <xpath expr="//t[@t-call='portal.portal_searchbar']" position="before">
+            <t t-set="title" t-value="'Đơn hàng của bạn' if website and website.wbh_store_type in ('gift', 'fashion') else title"/>
+        </xpath>
+        <xpath expr="//div[contains(@class, 'alert-warning')]" position="replace">
+            <div t-if="not orders" class="alert alert-warning" role="alert">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Hiện tại bạn chưa có đơn hàng nào.</t>
+                <t t-else="">There are currently no sales orders for your account.</t>
+            </div>
+        </xpath>
+        <xpath expr="//thead//tr//th[1]" position="replace">
+            <th>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">
+                    <span class="d-none d-md-inline">Mã đơn hàng #</span>
+                    <span class="d-block d-md-none">Mã đơn</span>
+                </t>
+                <t t-else="">
+                    <span class="d-none d-md-inline">Sales Order #</span>
+                    <span class="d-block d-md-none">Ref.</span>
+                </t>
+            </th>
+        </xpath>
+        <xpath expr="//thead//tr//th[2]" position="replace">
+            <th class="text-end">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Ngày đặt</t>
+                <t t-else="">Order Date</t>
+            </th>
+        </xpath>
+        <xpath expr="//thead//tr//th[@name='order_total']" position="replace">
+            <th name="order_total" class="text-end">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Tổng tiền</t>
+                <t t-else="">Total</t>
+            </th>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa Cột Trạng thái Giao hàng (Shipping Status) trong sale_stock -->
+    <template id="wbh_portal_orders_shipping_status_vi" inherit_id="sale_stock.portal_my_orders" name="WBH — Việt hóa Trạng Thái Giao Hàng Portal" priority="25">
+        <xpath expr="//th[@name='order_delivery']" position="replace">
+            <th class="text-end" name="order_delivery">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Trạng thái giao hàng</t>
+                <t t-else="">Shipping Status</t>
+            </th>
+        </xpath>
+        <xpath expr="//td[@name='order_delivery_status']" position="replace">
+            <td class="text-end" name="order_delivery_status">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">
+                    <span t-if="order.delivery_status == 'pending'" class="badge rounded-pill text-bg-warning">
+                        Chưa giao hàng
+                    </span>
+                    <span t-elif="order.delivery_status == 'started'" class="badge rounded-pill text-bg-primary">
+                        Đang giao hàng
+                    </span>
+                    <span t-elif="order.delivery_status == 'partial'" class="badge rounded-pill text-bg-info">
+                        Đã giao một phần
+                    </span>
+                    <span t-elif="order.delivery_status == 'full'" class="badge rounded-pill text-bg-success">
+                        Đã giao thành công
+                    </span>
+                    <span t-else="" class="badge rounded-pill text-bg-secondary">
+                        Không áp dụng
+                    </span>
+                </t>
+                <t t-else="">
+                    <span t-if="order.delivery_status == 'pending'" class="badge rounded-pill text-bg-warning">
+                        Not Delivered
+                    </span>
+                    <span t-elif="order.delivery_status == 'started'" class="badge rounded-pill text-bg-primary">
+                        Started
+                    </span>
+                    <span t-elif="order.delivery_status == 'partial'" class="badge rounded-pill text-bg-info">
+                        Partially Delivered
+                    </span>
+                    <span t-elif="order.delivery_status == 'full'" class="badge rounded-pill text-bg-success">
+                        Delivered
+                    </span>
+                    <span t-else="" class="badge rounded-pill text-bg-danger">
+                        Not Available
+                    </span>
+                </t>
+            </td>
+        </xpath>
+    </template>
+
+    <!-- ========================================== -->
+    <!-- 8. LIÊN HỆ (/contactus)                   -->
+    <!-- ========================================== -->
+
+    <!-- Việt hóa Trang Liên Hệ & Cập nhật thông tin Shop Manh Dao Dao thực tế -->
+    <template id="wbh_contactus_vi" inherit_id="website.contactus" name="WBH — Việt hóa Trang Liên Hệ Manh Dao Dao" priority="25">
+        <xpath expr="//section[contains(@class, 's_title')]//h1" position="replace">
+            <h1>
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Liên hệ với Manh Dao Dao Shop</t>
+                <t t-else="">Contact us</t>
+            </h1>
+        </xpath>
+        <xpath expr="//p[contains(@class, 'lead')]" position="replace">
+            <p class="lead" t-if="website and website.wbh_store_type in ('gift', 'fashion')">
+                Bạn cần tìm Goods Anime hiếm, đặt gấu Boku no Hero Academia hoặc có bất kỳ câu hỏi nào về đơn hàng?<br/>
+                Đội ngũ Manh Dao Dao luôn sẵn sàng hỗ trợ bạn nhanh chóng nhất!
+            </p>
+            <p class="lead" t-else="">
+                Contact us about anything related to our company or services.<br/>
+                We'll do our best to get back to you as soon as possible.
+            </p>
+        </xpath>
+        <!-- Form labels -->
+        <xpath expr="//div[contains(@class, 's_website_form_field') and .//input[@name='name']]//span[@class='s_website_form_label_content']" position="replace">
+            <span class="s_website_form_label_content">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Họ và tên</t>
+                <t t-else="">Name</t>
+            </span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 's_website_form_field') and .//input[@name='phone']]//span[@class='s_website_form_label_content']" position="replace">
+            <span class="s_website_form_label_content">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Số điện thoại</t>
+                <t t-else="">Phone Number</t>
+            </span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 's_website_form_field') and .//input[@name='email_from']]//span[@class='s_website_form_label_content']" position="replace">
+            <span class="s_website_form_label_content">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Email liên hệ</t>
+                <t t-else="">Email</t>
+            </span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 's_website_form_field') and .//input[@name='subject']]//span[@class='s_website_form_label_content']" position="replace">
+            <span class="s_website_form_label_content">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Chủ đề / Tên nhân vật hoặc món Goods cần tìm</t>
+                <t t-else="">Subject</t>
+            </span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 's_website_form_field') and .//textarea[@name='description']]//span[@class='s_website_form_label_content']" position="replace">
+            <span class="s_website_form_label_content">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Nội dung chi tiết</t>
+                <t t-else="">Question</t>
+            </span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 's_website_form_submit')]//a[contains(@class, 's_website_form_send')]" position="replace">
+            <a href="#" role="button" class="btn btn-primary s_website_form_send">
+                <t t-if="website and website.wbh_store_type in ('gift', 'fashion')">Gửi tin nhắn</t>
+                <t t-else="">Submit</t>
+            </a>
+        </xpath>
+        <!-- Cột thông tin liên hệ bên phải (Thay thế 3575 Fake Buena Vista Avenue) -->
+        <xpath expr="//div[contains(@class, 'col-lg-4') and contains(@class, 'offset-lg-1')]" position="replace">
+            <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0" t-if="website and website.wbh_store_type in ('gift', 'fashion')">
+                <h5 class="fw-bold mb-3 text-primary">Manh Dao Dao Anime Goods</h5>
+                <p class="fst-italic text-muted mb-3">
+                    <i class="fa fa-quote-left me-2 text-warning"/>"Tiền trao tay, quýt về ngay"
+                </p>
+                <ul class="list-unstyled mb-4 ps-1">
+                    <li class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-user fa-fw me-2 text-primary"/>
+                        <span>Chủ shop: <strong>ĐÀO DRUH SĨ MẠNH</strong></span>
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-university fa-fw me-2 text-success"/>
+                        <span>Vietcombank: <strong>1044819384</strong></span>
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-phone fa-fw me-2 text-primary"/>
+                        <span>Hotline/Zalo: <strong>098.888.3600</strong></span>
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-facebook-square fa-fw me-2 text-info"/>
+                        <a href="https://facebook.com/manhdaodao" target="_blank" class="text-decoration-none">Fanpage Manh Dao Dao</a>
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-map-marker fa-fw me-2 text-danger"/>
+                        <span>TP. Hồ Chí Minh, Việt Nam</span>
+                    </li>
+                </ul>
+                <div class="p-3 bg-light rounded border">
+                    <div class="fw-bold small text-muted text-uppercase mb-1">Cam kết từ Manh Dao Dao</div>
+                    <div class="small">100% Goods Boku no Hero Academia chính hãng Nhật Bản, đóng gói cẩn thận chống sốc chuẩn collector.</div>
+                </div>
+            </div>
+            <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0" t-else="">
+                <h5>My Company</h5>
+                <ul class="list-unstyled mb-0 ps-2">
+                    <li><i class="fa fa-map-marker fa-fw me-2"/><span class="o_force_ltr">3575 Fake Buena Vista Avenue</span></li>
+                    <li><i class="fa fa-phone fa-fw me-2"/><span class="o_force_ltr">+1 555-555-5556</span></li>
+                    <li><i class="fa fa-1x fa-fw fa-envelope me-2"/><span>info@yourcompany.example.com</span></li>
+                </ul>
+            </div>
         </xpath>
     </template>
 </odoo>

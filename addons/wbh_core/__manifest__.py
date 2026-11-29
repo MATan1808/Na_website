@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
     'category': 'Website/Website',
     'summary': 'Hạ tầng lõi Multi-Website thuần Odoo 19.0 Community cho 2 cửa hàng Quà tặng & Thời trang.',
     'description': """
 WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang — Changelog
 ================================================================
+
+v19.0.1.4.0 (2026-11-29)
+------------------------
+- [NEW] Xây dựng hệ thống Blog / Cẩm nang Otaku cho Web 1 Manh Dao Dao (`website_blog`): Tùy biến blog `Góc Chia Sẻ Otaku · Cẩm Nang Anime Goods` thay thế chữ `Du lịch` mặc định, nạp 4 bài viết chuẩn SEO chuyên sâu về búp bê Cotton Doll 20cm, thuật ngữ sưu tầm (df/mddf/keep), phân biệt card official vs fake và quy định unbox hàng.
+- [NEW] Thêm blog riêng `Lookbook & Xu Hướng Thời Trang` cho Web 2 Thời Trang.
 
 v19.0.1.3.0 (2026-11-28)
 ------------------------
@@ -61,7 +66,9 @@ v19.0.1.0.0 (2026-11-26)
         'website_sale_wishlist',
         'website_sale_comparison',
         'website_sale_stock',
+        'website_blog',
         'sale_management',
+        'sale_stock',
         'stock',
         'product',
         'contacts',
@@ -71,6 +78,7 @@ v19.0.1.0.0 (2026-11-26)
         'security/wbh_security.xml',
         'security/ir.model.access.csv',
         'data/website_data.xml',
+        'data/blog_data.xml',
         'data/wbh_packaging_data.xml',
         'data/product_public_category_data.xml',
         'data/product_attribute_data.xml',
@@ -93,5 +101,6 @@ v19.0.1.0.0 (2026-11-26)
     'installable': True,
     'application': True,
     'auto_install': False,
+    'post_init_hook': 'post_init_hook',
     'uninstall_hook': 'uninstall_hook',
 }

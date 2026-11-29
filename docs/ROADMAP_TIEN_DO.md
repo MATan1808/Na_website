@@ -1,7 +1,7 @@
 # LỘ TRÌNH PHÁT TRIỂN & THEO DÕI TIẾN ĐỘ — 4 GIAI ĐOẠN (`web_ban_hang`)
 
 > **Thương hiệu triển khai**: **Manh Dao Dao — Anime Goods & Quà Tặng** *(hệ sinh thái Multi-Website Odoo 19.0 Community LGPL-3)*  
-> **Phiên bản tài liệu**: `v0.4.3` · **Cập nhật lần cuối**: `2026-11-28`  
+> **Phiên bản tài liệu**: `v0.4.5` · **Cập nhật lần cuối**: `2026-11-29`  
 > **Môi trường đang chạy live**: Local Server `http://100.64.56.52:1901` (LAN: `http://192.168.1.37:1901`)  
 > **Repository GitHub**: `https://github.com/MATan1808/Na_website.git` (nhánh `main`)  
 > **Bộ công cụ UI/UX chuẩn (`360-frontend-polish`)**: `GSAP 3.15.1 (ScrollTrigger)` · `Lucide 1.82.0` · `Impeccable 4.11.1` · `Front-End Checklist` · `UI UX Pro Max`
@@ -55,6 +55,11 @@
 - [x] Chuẩn hóa & nạp live **10 lô sản phẩm + 37 biến thể + 49 ảnh thật** từ Facebook *Manh Dao Dao* (`fb_manhdaodao_products.json`/`.csv` & `import_fb_products.py`).
 - [x] **Tối ưu Form đăng nhanh sản phẩm Anime Goods (`< 60 giây/món`)**: Gom toàn bộ ô cần thiết (*Tên, Giá bán, Giá gốc, Website, Ảnh/Album `product_template_image_ids`, Tồn kho, Nhãn lọc `product_tag_ids`*) vào nhóm `wbh_store_info` ngay tab Thông tin chung, kèm view `Sửa nhanh Giá & Nhãn` (`<list editable="bottom">`).
 - [x] **Hiển thị Giá gốc gạch ngang & Badge `% giảm`** tự động (`wbh_discount_percent`, `wbh_has_discount`) trên thẻ sản phẩm `/shop` và trang chi tiết khi `compare_list_price > list_price`.
+- [x] **Xây dựng hoàn chỉnh Hệ thống Blog & Cẩm nang Otaku (`website_blog` — `v0.4.5`)**:
+  - Chuyên mục chuẩn thương hiệu: **`Góc Chia Sẻ Otaku · Cẩm Nang Anime Goods`** (Web 1) & **`Lookbook & Xu Hướng Thời Trang`** (Web 2), triệt tiêu chữ *"Du lịch"* của Odoo core `vi_VN`.
+  - Tự động gắn menu **`Cẩm Nang Otaku`** và **`Lookbook & Blog`** trên Top Menu điều hướng.
+  - Nạp 4 bài viết thực tế chuẩn SEO: *Hướng dẫn tắm doll bông 20cm, Bảng thuật ngữ Anime Goods (df/mddf/keep), Phân biệt card bo góc thật/giả, Quy định quay video unbox*.
+  - Định dạng giao diện Blog theo chuẩn Blue-Black Design System: thẻ card bo tròn 12px, hover lift, header banner tối màu, typography đạt WCAG AA >= 4.5:1.
 - [x] **Kiểm thử trọn vẹn thao tác CRUD** (Tạo mới ➜ Sửa giá/ảnh ➜ Ẩn/Hiện ➜ Lưu trữ & Xóa nháp + Unit tests) trên môi trường Docker cô lập.
 
 ---

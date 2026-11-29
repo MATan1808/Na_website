@@ -10,6 +10,31 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.5 (2026-11-29)
+
+### Xây Dựng Hệ Thống Blog / Cẩm Nang Otaku Cho Web 1 Manh Dao Dao & Web 2 Thời Trang
+- `[NEW]` **Hệ thống Blog đa website (`wbh_core` `v19.0.1.4.0`, `addons/wbh_core/data/blog_data.xml`)**:
+  - Thêm phụ thuộc `website_blog` vào manifest `wbh_core`.
+  - Tùy biến chuyên mục Blog mặc định `website_blog.blog_blog_1` gán đích danh cho Web 1 `Manh Dao Dao` với tên **`Góc Chia Sẻ Otaku · Cẩm Nang Anime Goods`**, subtitle cẩm nang sưu tầm doll bông và bảo quản card bo góc Boku no Hero Academia, triệt tiêu hoàn toàn chữ *"Du lịch"* mặc định của core Odoo `vi_VN`.
+  - Khởi tạo chuyên mục Blog riêng cho Web 2 `Cửa Hàng Thời Trang`: **`Lookbook & Xu Hướng Thời Trang`**.
+  - Thiết lập 5 Thẻ phân loại (`blog.tag`): `Búp Bê Doll`, `Card Bo Góc`, `Kinh Nghiệm Sưu Tầm`, `Quy Định Shop`, `Lookbook & Streetwear`.
+  - Nạp 4 bài viết thực tế chuẩn SEO chuyên sâu cho cộng đồng Otaku:
+    1. *Hướng Dẫn Tắm & Chăm Sóc Búp Bê Bông Cotton Doll 20cm Chuẩn Spa Tại Nhà*.
+    2. *Thuật Ngữ Sưu Tầm Anime Goods A-Z: Df, Mddf, Keep Hàng, Cond Là Gì?*.
+    3. *Bí Quyết Phân Biệt Card Bo Góc Anime Thật (Official) vs Card Giả (Fake/Fanmade)*.
+    4. *Quy Định Quay Video Unbox & Chính Sách Giao Nhận Tại Manh Dao Dao*.
+  - Bổ sung logic tự động cập nhật trong `post_init_hook` (`addons/wbh_core/__init__.py`) để gán đúng website và tên tiếng Việt cả trong ngữ cảnh `vi_VN` lẫn `en_US`.
+- `[IMPROVE]` **Điều hướng Menu Website (`wbh_core`)**:
+  - Tự động Việt hóa menu `/blog` thành **`Cẩm Nang Otaku`** trên Top Menu Web 1 (thay cho chữ Blog mặc định) và **`Lookbook & Blog`** trên Top Menu Web 2.
+- `[NEW]` **Thiết kế giao diện Blog chuẩn Blue-Black Design System (`theme_gift_store` `v19.0.1.5.0`, `theme_gift.scss`)**:
+  - Định dạng thẻ bài viết danh sách (`.o_wblog_index .o_wblog_post_card`): bo góc 12px, viền mảnh `#DCE4F0`, đổ bóng mềm, hiệu ứng hover nhấc nhẹ (`translateY(-4px)`).
+  - Định dạng trang chi tiết bài viết (`.o_wblog_post_page`): hero cover banner màu xanh đen tương phản cao (`#0B1220`), phủ poster anime mờ sang trọng, typography đạt chuẩn WCAG AA >= 4.5:1.
+  - Hỗ trợ khối bảng thuật ngữ (`table`) và callout lưu ý viền xanh/cam nổi bật cho các bài viết hướng dẫn sưu tầm.
+- `[FIX]` **Sửa lỗi XPath trong template `website_sale_vi_templates.xml`**:
+  - Điều chỉnh XPath `wbh_coupon_form_vi` sang `//button[@type='submit']` và `//input[@name='promo']` tương thích 100% với kiến trúc template `website_sale.coupon_form` trên Odoo 19.0 core.
+
+---
+
 ## v0.4.4 (2026-11-29)
 
 ### Tối Ưu Hóa Cơ Sở Dữ Liệu PostgreSQL 15 Theo Chuẩn AIaC `360-pg-tuning`

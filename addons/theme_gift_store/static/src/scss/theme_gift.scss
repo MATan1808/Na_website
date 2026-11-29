@@ -1252,6 +1252,150 @@
         }
     }
 
+    // -------------------------------------------------------------------------
+    // Blog / Cẩm Nang Otaku Web 1 (.wbh-store-gift)
+    // -------------------------------------------------------------------------
+    .o_wblog_index,
+    .o_wblog_post_page {
+        // Blog Header Hero
+        .o_wblog_post_cover_header {
+            background-color: var(--wbh-gift-topbar-bg) !important;
+            border-bottom: 1px solid var(--wbh-gift-border);
+
+            .o_wblog_post_title,
+            h1, h2 {
+                color: #FFFFFF !important;
+                font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+                font-weight: 700;
+                letter-spacing: -0.015em;
+            }
+
+            .o_wblog_post_subtitle,
+            .lead {
+                color: #CBD5E1 !important;
+                font-weight: 400;
+            }
+
+            .badge {
+                border-radius: var(--wbh-gift-radius-badge);
+                font-weight: 600;
+            }
+        }
+    }
+
+    // Lưới bài viết Blog Card
+    .o_wblog_post_card {
+        background-color: var(--wbh-gift-surface) !important;
+        border: 1px solid var(--wbh-gift-border) !important;
+        border-radius: var(--wbh-gift-radius-card) !important;
+        box-shadow: var(--wbh-gift-shadow-sm);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+        overflow: hidden;
+
+        &:hover {
+            transform: translateY(-3px);
+            border-color: var(--wbh-gift-border-strong) !important;
+            box-shadow: var(--wbh-gift-shadow-hover) !important;
+        }
+
+        .card-body {
+            padding: 1.25rem !important;
+
+            .card-title,
+            .card-title a {
+                color: var(--wbh-gift-ink) !important;
+                font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+                font-weight: 700;
+                font-size: 1.1rem;
+                line-height: 1.4;
+                text-decoration: none;
+                transition: color 0.15s ease;
+
+                &:hover {
+                    color: var(--wbh-gift-primary) !important;
+                }
+            }
+
+            .card-text {
+                color: var(--wbh-gift-secondary);
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+        }
+
+        .badge {
+            background-color: var(--wbh-gift-raised) !important;
+            color: var(--wbh-gift-primary) !important;
+            border: 1px solid var(--wbh-gift-border);
+            border-radius: var(--wbh-gift-radius-badge);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.6rem;
+        }
+    }
+
+    // Nội dung bài viết chi tiết
+    .wbh-blog-article {
+        color: var(--wbh-gift-ink);
+        font-size: 1.05rem;
+        line-height: 1.75;
+
+        p {
+            margin-bottom: 1.25rem;
+        }
+
+        h3 {
+            color: var(--wbh-gift-ink);
+            font-size: 1.35rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--wbh-gift-raised);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            padding: 1rem 1.25rem;
+            background-color: var(--wbh-gift-primary-soft);
+            border-left: 4px solid var(--wbh-gift-primary);
+            border-radius: 0 var(--wbh-gift-radius-card) var(--wbh-gift-radius-card) 0;
+            color: var(--wbh-gift-ink) !important;
+        }
+
+        .table {
+            border-color: var(--wbh-gift-border);
+
+            th {
+                background-color: var(--wbh-gift-raised);
+                color: var(--wbh-gift-ink);
+                font-weight: 700;
+            }
+
+            td {
+                color: var(--wbh-gift-secondary);
+            }
+        }
+
+        .alert-info {
+            background-color: #F0F7FF !important;
+            border: 1px solid #BAE6FD !important;
+            color: #0369A1 !important;
+        }
+
+        .alert-success {
+            background-color: #F0FDF4 !important;
+            border: 1px solid #BBF7D0 !important;
+            color: #15803D !important;
+        }
+
+        .alert-warning {
+            background-color: #FFFBEB !important;
+            border: 1px solid #FDE68A !important;
+            color: #B45309 !important;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
             animation-duration: 0.01ms !important;

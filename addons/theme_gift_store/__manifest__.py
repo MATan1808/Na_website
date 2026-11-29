@@ -3,12 +3,16 @@
 
 {
     'name': 'Theme Web 1 — Manh Dao Dao (Boku no Hero Academia Anime Goods Shop)',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.5.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện Manh Dao Dao - Boku no Hero Academia Anime Goods Shop chuẩn Upgrade-Safe Odoo 19.0 Community',
     'description': """
 Theme Web 1 — Manh Dao Dao — Changelog
 ======================================
+
+v19.0.1.5.0 (2026-11-29)
+------------------------
+- [NEW] Tích hợp bộ quy chuẩn giao diện Blog / Cẩm Nang Otaku (`.o_wblog_index`, `.o_wblog_post_card`, `.wbh-blog-article`): Định dạng thẻ bài viết bo góc 12px viền `#DCE4F0` shadow êm, header banner xanh đen đồng bộ nhận diện, định dạng typography bài viết chuẩn tương phản WCAG AA kèm bảng thuật ngữ và các khối thông báo sinh động.
 
 v19.0.1.4.0 (2026-11-28)
 ------------------------

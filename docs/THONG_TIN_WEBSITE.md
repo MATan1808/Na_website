@@ -1,7 +1,7 @@
 # THÔNG TIN WEBSITE & ĐỊNH HƯỚNG BÁN HÀNG ANIME GOODS
 ## Dự Án: Hệ Sinh Thái 2 Website Bán Hàng — Odoo 19.0 Community (`web_ban_hang`)
 
-> **Ngày cập nhật**: 2026-11-28 (`v0.4.3` — Hoàn thành Giai đoạn 1–4, CR-01..CR-10, VietQR Vietcombank chính thức & Ngân hàng giả lập Sandbox)  
+> **Ngày cập nhật**: 2026-11-29 (`v0.4.5` — Hoàn thành Giai đoạn 1–4, CR-01..CR-10, VietQR Vietcombank chính thức, Ngân hàng giả lập Sandbox & Hệ thống Blog / Cẩm nang Otaku)  
 > **Nền tảng kỹ thuật**: 100% Odoo 19.0 Community (LGPL-3) + PostgreSQL 15 (Docker)  
 > **Cổng truy cập Local Server**: [http://100.64.56.52:1901](http://100.64.56.52:1901) *(LAN: `http://192.168.1.37:1901` · Local Docker: `http://localhost:1901` · Tiền tệ hiển thị chuẩn: **`VNĐ (₫)`**)*  
 > **Lộ trình & Tiến độ 4 giai đoạn**: Xem chi tiết tại [ROADMAP_TIEN_DO.md](file:///F:/BACKUP_LINUX/web_ban_hang/docs/ROADMAP_TIEN_DO.md)  
@@ -93,6 +93,21 @@ Hệ thống đã nạp sẵn 5 dòng sản phẩm chuẩn theo hình ảnh th�
 - **Đặt hàng tối giản, Phí gói 5.000đ, ĐVVC Viettel Post & VietQR + Upload bill CK**: Form `/shop/address` Web 1 rút gọn còn 3 ô (`Tên fb`, `Link fb`, `Thông tin ship`) + 3 cấp địa giới VN; Giỏ hàng cộng **Phí gói `5.000đ/đơn`** thay Thuế; Vận chuyển duy nhất **`ĐVVC VIETTEL POST`** (`12.000đ – 20.000đ`); Thanh toán **chỉ CK trước** qua tài khoản Vietcombank chính thức hoặc QR chủ shop / EMVCo + **Upload ảnh chụp màn hình CK** đính kèm đơn hàng.
 - **Mô phỏng Thanh toán 1-Click (`v0.4.3`)**: Nút test `⚡ Mô phỏng chuyển tiền thành công (Test Local)` trên `/payment/status` hoặc chạy script `scripts/mock_bank_payment.ps1` / `scripts/mock_bank_payment.py` để duyệt đơn tự động ngay tại local.
 - **Triển khai Server Linux 1 lệnh**: File script `scripts/deploy_linux_server.sh` tự động pull code, kiểm tra docker compose, chạy migration `apply_cr_manhdaodao.py`, đồng bộ logo/favicon và xóa sạch cache assets.
+
+### 2.5. Hệ Thống Blog & Cẩm Nang Otaku (`website_blog` — Mới Hoàn Thành `v0.4.5`)
+- **Tên chuyên mục Blog**: **`Góc Chia Sẻ Otaku · Cẩm Nang Anime Goods`** (đã loại bỏ hoàn toàn chữ *"Du lịch"* mặc định của Odoo core vi_VN).
+- **Đường dẫn truy cập**: [http://localhost:1901/blog](http://localhost:1901/blog) (tự động điều hướng SEO-friendly vào `/blog/goc-chia-se-otaku-cam-nang-anime-goods-1`).
+- **Thanh menu điều hướng**: Đã gắn sẵn mục **`Cẩm Nang Otaku`** trên Top Menu Web 1 (Manh Dao Dao) và **`Lookbook & Blog`** trên Top Menu Web 2 (Thời Trang).
+- **Bộ 4 bài viết chuẩn SEO chuyên sâu & thực tế**:
+  1. **Hướng Dẫn Tắm & Chăm Sóc Búp Bê Bông Cotton Doll 20cm Chuẩn Spa Tại Nhà**: Cẩm nang vệ sinh body bông thêu, giặt đồ outfit, sấy mát định hình và mẹo bảo quản má hồng cho doll.
+  2. **Thuật Ngữ Sưu Tầm Anime Goods A-Z: Df, Mddf, Keep Hàng, Cond Là Gì?**: Bảng tra cứu thuật ngữ đầy đủ (df, mddf, keep, cond, split deal, off/fanmade) giúp khách mới hiểu rõ văn hóa giao dịch của shop.
+  3. **Bí Quyết Phân Biệt Card Bo Góc Anime Thật (Official) vs Card Giả (Fake/Fanmade)**: 5 dấu hiệu nhận biết card chính hãng (chất giấy ivory, góc bo CNC mượt, hạt hologram mịn, độ sắc nét bản in, mã vạch copyright sau lưng).
+  4. **Quy Định Quay Video Unbox & Chính Sách Giao Nhận Tại Manh Dao Dao**: Hướng dẫn chi tiết góc quay video 6 mặt bưu kiện còn nguyên tem niêm phong Viettel Post để được hỗ trợ 100% khi phát sinh sự cố giao hàng.
+- **Hệ thống 5 Thẻ phân loại (`blog.tag`)**: `Búp Bê Doll`, `Card Bo Góc`, `Kinh Nghiệm Sưu Tầm`, `Quy Định Shop`, `Lookbook & Streetwear`.
+- **Giao diện & Trải nghiệm đọc (`theme_gift_store`)**:
+  - Thẻ bài viết bo góc tròn 12px, viền mảnh `#DCE4F0`, đổ bóng êm ái, hover nhấc nhẹ theo chuẩn Blue-Black Design System.
+  - Header bài viết dạng banner tối màu tương phản cao, phủ hình nền anime poster sắc nét.
+  - Định dạng Typography bài viết dễ đọc, chuẩn tương phản WCAG AA >= 4.5:1, hỗ trợ khối bảng thuật ngữ so sánh và callout lưu ý nổi bật.
 
 ---
 
