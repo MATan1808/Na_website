@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Giao Hàng Việt Nam & Địa Chỉ 3 Cấp',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Website/Delivery',
     'summary': 'Form /shop/address tối giản cho Web 1, địa giới hành chính VN 3 cấp và ĐVVC VIETTEL POST 12.000đ–20.000đ thuần Odoo 19.0 Community.',
     'description': """
 WBH Giao Hàng Việt Nam & Địa Chỉ 3 Cấp — Changelog
 ==================================================
+
+v19.0.1.2.0 (2026-11-29)
+------------------------
+- [IMPROVE] Áp dụng chuẩn Vercel Web Guidelines cho form checkout: Tách riêng nhãn phụ chú bằng khối trợ giúp chuyên biệt .form-text, thay thế placeholder quá dài bị cắt cụt trên mobile bằng ví dụ trực quan.
 
 v19.0.1.1.0 (2026-11-28)
 ------------------------

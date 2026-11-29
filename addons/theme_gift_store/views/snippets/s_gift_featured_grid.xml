@@ -27,7 +27,10 @@
                                 <span class="wbh-gift-tag mb-2">Doll</span>
                                 <h3 class="h6 fw-semibold mb-1">Cotton Doll &amp; Outfit</h3>
                                 <p class="small wbh-gift-subtext mb-3 flex-grow-1">Doll 20cm kèm outfit, giày mini và phụ kiện nhân vật.</p>
-                                <span class="btn btn-sm wbh-gift-btn-primary w-100">Xem mẫu Doll</span>
+                                <div class="wbh-gift-card-action mt-auto pt-2 d-flex align-items-center justify-content-between text-primary fw-semibold small">
+                                    <span>Xem mẫu Doll</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </div>
                             </div>
                         </a>
                     </div>
@@ -40,7 +43,10 @@
                                 <span class="wbh-gift-tag mb-2">Card &amp; Badge</span>
                                 <h3 class="h6 fw-semibold mb-1">Card, Postcard &amp; Badge</h3>
                                 <p class="small wbh-gift-subtext mb-3 flex-grow-1">Card các loại, postcard (pc) và badge sưu tầm chính hãng.</p>
-                                <span class="btn btn-sm wbh-gift-btn-primary w-100">Xem bộ sưu tập</span>
+                                <div class="wbh-gift-card-action mt-auto pt-2 d-flex align-items-center justify-content-between text-primary fw-semibold small">
+                                    <span>Xem bộ sưu tập</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </div>
                             </div>
                         </a>
                     </div>
@@ -53,7 +59,10 @@
                                 <span class="wbh-gift-tag mb-2">Standee &amp; Key</span>
                                 <h3 class="h6 fw-semibold mb-1">Standee, Key &amp; Figure</h3>
                                 <p class="small wbh-gift-subtext mb-3 flex-grow-1">Standee trưng bày, móc khóa key acrylic và figure.</p>
-                                <span class="btn btn-sm wbh-gift-btn-primary w-100">Chọn phân loại</span>
+                                <div class="wbh-gift-card-action mt-auto pt-2 d-flex align-items-center justify-content-between text-primary fw-semibold small">
+                                    <span>Chọn phân loại</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </div>
                             </div>
                         </a>
                     </div>
@@ -66,7 +75,10 @@
                                 <span class="wbh-gift-tag mb-2">Clear File &amp; Bookmark</span>
                                 <h3 class="h6 fw-semibold mb-1">Clear File &amp; Bookmark</h3>
                                 <p class="small wbh-gift-subtext mb-3 flex-grow-1">Clear file, bookmark, shikishi kèm bọc bảo vệ gọn gàng.</p>
-                                <span class="btn btn-sm wbh-gift-btn-primary w-100">Xem toàn bộ</span>
+                                <div class="wbh-gift-card-action mt-auto pt-2 d-flex align-items-center justify-content-between text-primary fw-semibold small">
+                                    <span>Xem toàn bộ</span>
+                                    <i data-lucide="arrow-right" class="wbh-lucide-icon" aria-hidden="true"/>
+                                </div>
                             </div>
                         </a>
                     </div>

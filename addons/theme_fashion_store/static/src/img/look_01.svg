@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="l1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F3EFEA"/>
+      <stop offset="100%" stop-color="#E2D9CD"/>
+    </linearGradient>
+    <filter id="shadowL1" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#111111" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#l1Bg)"/>
+  <rect x="25" y="25" width="400" height="550" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.08"/>
+  <g filter="url(#shadowL1)" transform="translate(100, 70)">
+    <!-- Look 01: Linen Shirt & Wide Trousers -->
+    <ellipse cx="125" cy="450" rx="100" ry="15" fill="#111111" fill-opacity="0.07"/>
+    <!-- Trousers -->
+    <path d="M 90 230 L 70 430 L 115 430 L 125 300 L 135 430 L 180 430 L 160 230 Z" fill="#2E2B27"/>
+    <!-- Belt -->
+    <rect x="85" y="222" width="80" height="10" rx="2" fill="#1A1816"/>
+    <!-- Linen Shirt relaxed -->
+    <path d="M 60 90 L 40 180 L 70 185 L 80 120 L 80 235 L 170 235 L 170 120 L 180 185 L 210 180 L 190 90 Z" fill="#FFFFFF"/>
+    <!-- Collar & Open V-neck -->
+    <path d="M 100 90 L 125 140 L 95 145 L 80 90 Z" fill="#EAE4DC"/>
+    <path d="M 150 90 L 125 140 L 155 145 L 170 90 Z" fill="#DFD8CE"/>
+    <!-- Head / Silhouette -->
+    <ellipse cx="125" cy="55" rx="16" ry="20" fill="#D9C2AA"/>
+    <path d="M 110 52 C 110 32 140 32 140 52 Z" fill="#221F1C"/>
+  </g>
+  <text x="40" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#7A695B">LOOK 01</text>
+  <text x="40" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600" fill="#111111">EVERYDAY ESSENTIAL</text>
+</svg>

@@ -45,7 +45,7 @@
                                         </div>
                                         <div class="wbh-gift-hero__caption mt-2">
                                             <span class="wbh-gift-hero__caption-title d-block">Doll &amp; Outfit</span>
-                                            <span class="wbh-gift-hero__caption-sub">Boku no Hero Academia sẵn hàng</span>
+                                            <span class="wbh-gift-hero__caption-sub text-muted small">Fullset 20cm có xương &amp; outfit</span>
                                         </div>
                                     </a>
                                 </div>
@@ -56,7 +56,7 @@
                                         </div>
                                         <div class="wbh-gift-hero__caption mt-2">
                                             <span class="wbh-gift-hero__caption-title d-block">Card &amp; Badge</span>
-                                            <span class="wbh-gift-hero__caption-sub">Card, postcard (pc), huy hiệu</span>
+                                            <span class="wbh-gift-hero__caption-sub text-muted small">Chính hãng Bandai / Movic</span>
                                         </div>
                                     </a>
                                     <a href="/shop" class="wbh-gift-hero__gallery-item d-block text-decoration-none">
@@ -64,8 +64,8 @@
                                             <img src="/wbh_core/static/src/img/anime_goods/bakugo_poster.jpg" alt="Standee, Clear File và Poster Boku no Hero" loading="eager"/>
                                         </div>
                                         <div class="wbh-gift-hero__caption mt-2">
-                                            <span class="wbh-gift-hero__caption-title d-block">Standee &amp; Clear File</span>
-                                            <span class="wbh-gift-hero__caption-sub">Bookmark, key, goods sưu tầm</span>
+                                            <span class="wbh-gift-hero__caption-title d-block">Standee &amp; Goods</span>
+                                            <span class="wbh-gift-hero__caption-sub text-muted small">Acrylic standee &amp; clear file</span>
                                         </div>
                                     </a>
                                 </div>

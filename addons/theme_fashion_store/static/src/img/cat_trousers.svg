@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="trouserBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F4F0"/>
+      <stop offset="100%" stop-color="#E5DFD4"/>
+    </linearGradient>
+    <filter id="shadowT" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#111111" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#trouserBg)"/>
+  <rect x="30" y="30" width="390" height="540" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.08"/>
+  <g filter="url(#shadowT)" transform="translate(100, 100)">
+    <!-- Minimalist Tailored Trousers -->
+    <!-- Waistband -->
+    <rect x="55" y="50" width="140" height="20" rx="3" fill="#2B2825"/>
+    <rect x="115" y="47" width="20" height="26" fill="none" stroke="#D1C4B2" stroke-width="2"/>
+    <!-- Belt Loops -->
+    <rect x="75" y="48" width="4" height="24" fill="#3D3A36"/>
+    <rect x="171" y="48" width="4" height="24" fill="#3D3A36"/>
+    <!-- Legs -->
+    <path d="M 55 70 L 40 310 L 110 310 L 125 150 L 140 310 L 210 310 L 195 70 Z" fill="#22201D"/>
+    <!-- Pleats / Creases -->
+    <line x1="75" y1="90" x2="75" y2="305" stroke="#3D3934" stroke-width="1.5"/>
+    <line x1="175" y1="90" x2="175" y2="305" stroke="#3D3934" stroke-width="1.5"/>
+  </g>
+  <text x="225" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#7A695B">CATEGORY 02</text>
+  <text x="225" y="490" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5" fill="#111111">QUẦN TÂY &amp; JEANS</text>
+  <text x="225" y="515" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#5C5C5C">Ống rộng chuẩn form · Đứng dáng</text>
+</svg>

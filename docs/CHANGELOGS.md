@@ -10,7 +10,30 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
-## v0.4.7 (2026-11-29)
+## v0.4.8 (2026-11-29)
+
+### Chuẩn Hóa Toàn Diện UI/UX Theo 5 Tiêu Chuẩn Quốc Tế & AIaC Design Polish (Anti UI Slop, ThinkUI, Taste, Emil Kowalski, Vercel A11y)
+- `[NEW]` **Đóng gói kỹ năng & quy chuẩn quốc tế vào AIaC (`aiac` `v3.8.40`, `360-frontend-polish`, `360-ponytail`, `360-interaction-craft`)**:
+  - Tích hợp 5 bộ tiêu chuẩn công nghiệp: Anti UI Slop (Uizze), ThinkUI Design Tokens, Taste Skill 9 House Rules (Leonxlnx), Emil Kowalski UI Engineering & 60FPS Performance, Vercel Web Design Guidelines.
+  - Cập nhật tài liệu tham chiếu chi tiết tại `F:\BACKUP_LINUX\aiac\360org\plugins\360-frontend-polish\prompts\references\ui-ux-design-standards.md`.
+- `[IMPROVE]` **Xóa sổ UI Slop & Wireframe Placeholders (`theme_fashion_store`)**:
+  - Tạo 8 vector SVG cao cấp phong cách tối giản: `lookbook_hero.svg`, 4 SVG danh mục (`cat_shirt.svg`, `cat_trousers.svg`, `cat_dress.svg`, `cat_set.svg`), 3 SVG lookbook (`look_01.svg`, `look_02.svg`, `look_03.svg`).
+  - Thay thế toàn bộ wireframe placeholder boxes và gradient trống thành hình ảnh vector chân thực.
+  - Thay thế mũi tên Unicode `→` bằng biểu tượng Lucide SVG (`data-lucide="arrow-right"`).
+- `[IMPROVE]` **Áp dụng Taste Skill & Emil Kowalski Tactile Physics (`theme_gift_store`, `theme_fashion_store`)**:
+  - Taste Rule 1: Xóa caption lặp thừa trong `s_gift_hero.xml`.
+  - Taste Rule 4: Nâng nhẹ thẻ 2px (`transform: translateY(-2px)`) và zoom ảnh 1.03x với `overflow: hidden`.
+  - Emil Kowalski Rule 4: Phản hồi cơ học khi click `:active { transform: scale(0.97); }` (100ms) trên các nút và pills.
+  - Emil Kowalski Rule 2: Giới hạn độ dài dòng đọc `max-width: 65ch` cho văn bản mô tả hero lead.
+  - Emil Kowalski Rule 1: Áp dụng `font-variant-numeric: tabular-nums` cho số tiền và mã thanh toán trong `vietqr.scss`.
+- `[FIX]` **Tuân thủ Vercel A11y Guidelines & Accessibility**:
+  - Loại bỏ hoàn toàn faux button `<span class="btn">` bên trong thẻ `<a href>` trong `s_gift_featured_grid.xml`.
+  - Vùng chạm mobile đạt chuẩn tối thiểu 44px x 44px (`min-height: 44px`) trên các nút bấm, ô input, bộ lọc giá và tags.
+  - Đường viền lấy nét trợ năng `:focus-visible { outline: 2px solid; outline-offset: 2px; }`.
+  - Bổ sung văn bản trợ giúp chuyên dụng `<div class="form-text">` thay cho placeholder bị cắt ngắn trong `checkout_vn_address_templates.xml`.
+- `[TEST]` **Bộ 10 ca kiểm thử kiểm toán tiêu chuẩn UI/UX (`scripts/verify_ui_ux_standards.py`)**: Đạt 10/10 test cases PASS (100%).
+
+---
 
 ### Triển Khai Hoàn Thiện Toàn Diện Cửa Hàng 2: Thời Trang & Lookbook (Editorial Storefront)
 - `[NEW]` **Hệ thống Blog & Lookbook Web 2 (`wbh_core` `v19.0.1.5.0`, `addons/wbh_core/data/blog_data.xml`)**:

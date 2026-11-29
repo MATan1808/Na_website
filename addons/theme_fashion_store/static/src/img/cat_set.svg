@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="setBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3EF"/>
+      <stop offset="100%" stop-color="#E4DDD2"/>
+    </linearGradient>
+    <filter id="shadowS" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#111111" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#setBg)"/>
+  <rect x="30" y="30" width="390" height="540" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.08"/>
+  <g filter="url(#shadowS)" transform="translate(100, 90)">
+    <!-- Minimalist Blazer & Short / Set Đồ Lookbook -->
+    <!-- Blazer -->
+    <path d="M 60 70 L 30 180 L 65 185 L 75 120 L 75 220 L 175 220 L 175 120 L 185 185 L 220 180 L 190 70 Z" fill="#2E2C29"/>
+    <!-- Lapels & Inner -->
+    <path d="M 85 70 L 125 150 L 105 160 L 65 95 Z" fill="#3D3A36"/>
+    <path d="M 165 70 L 125 150 L 145 160 L 185 95 Z" fill="#44413D"/>
+    <!-- Button -->
+    <circle cx="125" cy="180" r="3.5" fill="#C8B6A6"/>
+    <!-- Matched Tailored Shorts / Trousers -->
+    <path d="M 75 230 L 65 330 L 115 330 L 125 260 L 135 330 L 185 330 L 175 230 Z" fill="#252321"/>
+    <line x1="90" y1="245" x2="90" y2="325" stroke="#3D3A36" stroke-width="1.5"/>
+    <line x1="160" y1="245" x2="160" y2="325" stroke="#3D3A36" stroke-width="1.5"/>
+  </g>
+  <text x="225" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#7A695B">CATEGORY 04</text>
+  <text x="225" y="490" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5" fill="#111111">SET PHỐI SẴN</text>
+  <text x="225" y="515" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#5C5C5C">Đồng bộ tone màu · Lookbook phối mẫu</text>
+</svg>

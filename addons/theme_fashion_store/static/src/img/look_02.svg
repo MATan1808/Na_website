@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="l2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#EFECE6"/>
+      <stop offset="100%" stop-color="#DCD2C4"/>
+    </linearGradient>
+    <filter id="shadowL2" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#111111" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#l2Bg)"/>
+  <rect x="25" y="25" width="400" height="550" fill="none" stroke="#111111" stroke-width="1" stroke-opacity="0.08"/>
+  <g filter="url(#shadowL2)" transform="translate(100, 70)">
+    <!-- Look 02: Minimal Office - Blazer & Midi Skirt -->
+    <ellipse cx="125" cy="450" rx="90" ry="14" fill="#111111" fill-opacity="0.07"/>
+    <!-- Midi Skirt -->
+    <path d="M 90 220 L 70 380 L 180 380 L 160 220 Z" fill="#1F1D1A"/>
+    <!-- Legs & Minimal Loafers -->
+    <line x1="105" y1="380" x2="105" y2="435" stroke="#D9C2AA" stroke-width="8"/>
+    <line x1="145" y1="380" x2="145" y2="435" stroke="#D9C2AA" stroke-width="8"/>
+    <rect x="95" y="435" width="22" height="12" rx="2" fill="#111111"/>
+    <rect x="135" y="435" width="22" height="12" rx="2" fill="#111111"/>
+    <!-- Structured Blazer -->
+    <path d="M 65 90 L 35 200 L 70 205 L 80 130 L 75 235 L 175 235 L 170 130 L 180 205 L 215 200 L 185 90 Z" fill="#383430"/>
+    <path d="M 85 90 L 125 170 L 105 180 L 70 110 Z" fill="#242220"/>
+    <path d="M 165 90 L 125 170 L 145 180 L 180 110 Z" fill="#2E2B27"/>
+    <!-- Head -->
+    <ellipse cx="125" cy="55" rx="16" ry="20" fill="#D9C2AA"/>
+    <path d="M 110 50 C 110 30 140 30 140 50 Z" fill="#1A1816"/>
+  </g>
+  <text x="40" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#7A695B">LOOK 02</text>
+  <text x="40" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600" fill="#111111">MINIMAL OFFICE</text>
+</svg>

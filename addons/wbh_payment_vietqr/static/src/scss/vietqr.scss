@@ -92,17 +92,19 @@
     font-size: 1rem;
     letter-spacing: 0.03em;
     color: #1F1B16;
+    font-variant-numeric: tabular-nums; // Emil Kowalski: tabular-nums for numeric/account strings
 }
 
 .wbh-vietqr-amount {
     font-size: 1.15rem;
     font-weight: 700;
     color: #B3264B;
+    font-variant-numeric: tabular-nums; // Emil Kowalski: tabular-nums for money
 }
 
 .wbh-vietqr-copy-btn,
 .wbh-vietqr-action-btn {
-    min-height: 44px;
+    min-height: 44px; // Vercel A11y: touch target >= 44px
     min-width: 44px;
     display: inline-flex;
     align-items: center;
@@ -110,6 +112,40 @@
     gap: 0.45rem;
     font-weight: 600;
     padding: 0.5rem 1rem;
+    transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:active {
+        transform: scale(0.96); // Emil Kowalski: physical button feel
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    &:disabled,
+    &.disabled,
+    &[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+        transform: none !important;
+    }
+}
+
+// Anti UI Slop: Shimmer Skeleton state during QR preparation
+.wbh-vietqr-qr-skeleton {
+    width: 256px;
+    height: 256px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #F1EFEA 25%, #E5DFD5 50%, #F1EFEA 75%);
+    background-size: 200% 100%;
+    animation: wbh-vietqr-shimmer 1.5s infinite;
+}
+
+@keyframes wbh-vietqr-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
 /* Cô lập phong cách cho Web 1 (Manh Dao Dao — Xanh dương & Đen) */
