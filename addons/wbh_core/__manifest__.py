@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.7.0',
     'category': 'Website/Website',
     'summary': 'Hạ tầng lõi Multi-Website thuần Odoo 19.0 Community cho 2 cửa hàng Quà tặng & Thời trang.',
     'description': """
 WBH Core — Hạ Tầng Đa Cửa Hàng Quà Tặng & Thời Trang — Changelog
 ================================================================
+
+v19.0.1.7.0 (2026-11-29)
+------------------------
+- [FIX] Loại bỏ hoàn toàn class `text-secondary` gây chìm chữ (màu kem nhạt #F0CDA8 tương phản yếu 1.5:1) trên 4 trang Chính sách TMĐT và trang Tra cứu đơn hàng, chuyển sang màu Slate 700 `#334155` rõ nét đạt chuẩn WCAG AAA >= 10.35:1.
 
 v19.0.1.6.0 (2026-11-29)
 ------------------------

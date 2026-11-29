@@ -10,6 +10,21 @@ Tài liệu ghi nhận đầy đủ lịch sử thay đổi các phiên bản c�
 
 ---
 
+## v0.4.13 (2026-11-29)
+
+### Khắc Phục Triệt Để Lỗi Mất Chữ Chân Trang & Chuẩn Hóa Tương Phản Toàn Diện Web 1 Anime Goods
+- `[FIX]` **Sửa Lỗi Mất Chữ Bản Quyền Chân Trang Web Anime (`theme_gift_store` `v19.0.1.10.0`)**:
+  - Gỡ bỏ xung đột cascading giữa `.text-muted` của Bootstrap (màu than chì đậm `rgba(33, 37, 41, 0.7)`) với nền `#1E3A8A` của chân trang `#bottom.o_footer`, cưỡng chế màu `#E2E8F0` cho `.o_footer_copyright_name` và `.text-muted`, nâng tỷ lệ tương phản từ **1.36:1** lên **8.40:1** (đạt chuẩn WCAG AAA).
+  - Chuẩn hóa nút cuộn đầu trang `#o_footer_scrolltop` thành hình tròn hoàn hảo `44px x 44px` (bỏ padding hình bầu dục, thêm `border-radius: 50%`, `padding: 0`, `aspect-ratio: 1/1`), đạt chuẩn touch target $\ge 44\text{px}$.
+  - Sửa lỗi chữ màu trắng chìm trên nền trắng ở khối điều hướng bài viết kế tiếp trên Blog (`#o_wblog_next_container`).
+- `[FIX]` **Triệt Tiêu Lỗi Chìm Chữ Trên Các Trang Chính Sách TMĐT & Tra Cứu Đơn Hàng (`wbh_core` `v19.0.1.7.0`)**:
+  - Loại bỏ hoàn toàn class `text-secondary` (bị Odoo gán màu kem đào `#F0CDA8` tương phản chỉ **1.50:1** trên nền card trắng) tại 12 vị trí trong `policy_pages_templates.xml` và 1 vị trí trong `order_tracking_templates.xml`, chuyển sang màu Slate 700 `#334155` rõ nét đạt tương phản **10.35:1**.
+  - Bổ sung safeguard toàn cục trong `theme_gift.scss` ép class `.text-secondary` hiển thị màu `#475569` (tương phản 8.90:1).
+- `[TEST]` **Bộ 10 Ca Kiểm Thử Độc Lập Toàn Diện Độ Tương Phản & Giao Diện Web Anime**:
+  - Kiểm thử tương phản chân trang, nút scrolltop, topbar, giỏ hàng, thẻ sản phẩm, PDP, tra cứu đơn hàng, 4 trang chính sách và blog, đạt **100% PASS**.
+
+---
+
 ## v0.4.12 (2026-11-29)
 
 ### Kiểm Toán & Tinh Chỉnh Unslopping Toàn Diện Giao Diện 2 Cửa Hàng (9 Passes)

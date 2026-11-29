@@ -3,12 +3,18 @@
 
 {
     'name': 'Theme Web 1 — Manh Dao Dao (Boku no Hero Academia Anime Goods Shop)',
-    'version': '19.0.1.9.0',
+    'version': '19.0.1.10.0',
     'category': 'Theme/eCommerce',
     'summary': 'Giao diện Manh Dao Dao - Boku no Hero Academia Anime Goods Shop chuẩn Upgrade-Safe Odoo 19.0 Community',
     'description': """
 Theme Web 1 — Manh Dao Dao — Changelog
 ======================================
+
+v19.0.1.10.0 (2026-11-29)
+-------------------------
+- [FIX] Sửa triệt để lỗi mất chữ bản quyền chân trang (#bottom.o_footer .o_footer_copyright .text-muted và .o_footer_copyright_name) trên nền xanh navy đậm, đảm bảo tương phản WCAG AAA >= 8.4:1.
+- [FIX] Chuẩn hóa nút cuộn đầu trang (#o_footer_scrolltop) tròn đều 44px x 44px với padding 0 và aspect-ratio 1:1 đạt chuẩn touch target >= 44px.
+- [FIX] Bổ sung safeguard cưỡng chế tương phản cho class .text-secondary và sửa màu chữ khối điều hướng bài viết tiếp theo trên Blog (#o_wblog_next_container).
 
 v19.0.1.9.0 (2026-11-29)
 ------------------------

@@ -171,10 +171,10 @@
     }
 
     // -------------------------------------------------------------------------
-    // Top Announcement Bar (Kawaii Anime Blue Gradient, 1 dòng gọn trên desktop & mobile)
+    // Top Announcement Bar (Kawaii Anime Blue, 1 dòng gọn trên desktop & mobile)
     // -------------------------------------------------------------------------
     .wbh-gift-topbar {
-        background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
+        background-color: var(--wbh-gift-topbar-bg, #1E3A8A);
         color: #FFFFFF;
         font-size: 0.8125rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.18);
@@ -1267,6 +1267,11 @@
     .wbh-gift-footer-band {
         background-color: var(--wbh-gift-surface);
         border-top: 1px solid var(--wbh-gift-border);
+        color: var(--wbh-gift-ink);
+
+        li {
+            color: var(--wbh-gift-secondary);
+        }
 
         .wbh-gift-footer-band__title {
             color: var(--wbh-gift-ink);
@@ -1289,27 +1294,59 @@
             font-size: 0.9rem;
             font-weight: 500;
 
+            &.text-primary,
+            &.text-primary span {
+                color: var(--wbh-gift-primary, #2563EB) !important;
+            }
+
             &:hover {
                 color: var(--wbh-gift-primary);
             }
         }
     }
 
+    // Đảm bảo class text-secondary của Bootstrap luôn đạt tương phản WCAG AA >= 4.5:1
+    // (Khắc phục triệt để việc Odoo ánh xạ $secondary sang màu kem nhạt #F0CDA8)
+    .text-secondary {
+        color: var(--wbh-gift-secondary, #475569) !important;
+    }
+
     footer.o_footer,
     #bottom.o_footer {
         position: relative;
         z-index: 1;
-        background-color: var(--wbh-gift-topbar-bg);
-        color: #E2E8F0;
+        background-color: var(--wbh-gift-topbar-bg) !important;
+        color: #E2E8F0 !important;
 
         .o_footer_copyright {
             position: relative;
-            background-color: var(--wbh-gift-topbar-bg);
-            color: #CBD5E1;
+            background-color: var(--wbh-gift-topbar-bg) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: #E2E8F0 !important;
 
             > .container {
                 padding-top: 1.25rem;
                 padding-bottom: 1.25rem;
+            }
+
+            // Fix triệt để lỗi mất chữ bản quyền trên nền xanh đậm
+            .text-muted,
+            .o_footer_copyright_name,
+            span,
+            p,
+            div {
+                color: #E2E8F0 !important;
+                opacity: 1 !important;
+            }
+
+            a {
+                color: #FFFFFF !important;
+                text-decoration: underline;
+
+                &:hover,
+                &:focus-visible {
+                    color: #93C5FD !important;
+                }
             }
         }
 
@@ -1321,6 +1358,40 @@
             margin-top: 0 !important;
             margin-bottom: 0 !important;
             padding: 0.75rem 0 !important;
+        }
+
+        // Nút cuộn đầu trang hình tròn hoàn hảo đạt chuẩn xúc giác & touch target >= 44px
+        #o_footer_scrolltop {
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px !important;
+            min-height: 44px !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background-color: #2563EB !important;
+            color: #FFFFFF !important;
+            border: 2px solid rgba(255, 255, 255, 0.3) !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18) !important;
+            transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease !important;
+
+            &:hover {
+                background-color: #1D4ED8 !important;
+                transform: translateY(-2px) !important;
+                color: #FFFFFF !important;
+            }
+
+            &:active {
+                transform: scale(0.94) !important;
+            }
+
+            i {
+                font-size: 1rem !important;
+                line-height: 1 !important;
+                margin: 0 !important;
+            }
         }
     }
 
@@ -1507,6 +1578,22 @@
             background-color: #FFFBEB !important;
             border: 1px solid #FDE68A !important;
             color: #B45309 !important;
+        }
+    }
+
+    // Điều hướng bài viết tiếp theo ở chân trang Blog
+    #o_wblog_next_container {
+        background-color: var(--wbh-gift-surface) !important;
+        border: 1px solid var(--wbh-gift-border) !important;
+        border-radius: var(--wbh-gift-radius-card) !important;
+
+        .o_wblog_post_title,
+        .o_wblog_post_name {
+            color: var(--wbh-gift-ink) !important;
+        }
+
+        .o_wblog_post_subtitle {
+            color: var(--wbh-gift-secondary) !important;
         }
     }
 

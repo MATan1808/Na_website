@@ -175,7 +175,7 @@
                                                             <t t-out="p_phone"/>
                                                         </t>
                                                     </div>
-                                                    <div class="small text-secondary">
+                                                    <div class="small text-body" style="color: #334155;">
                                                         <t t-out="order.partner_shipping_id.contact_address or order.partner_id.contact_address"/>
                                                     </div>
                                                 </div>
